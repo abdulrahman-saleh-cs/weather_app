@@ -19,6 +19,7 @@ class WeatherModel extends WeatherEntity {
     required super.weatherCode,
     required super.isDay,
     required super.image,
+    required super.utcOffsetSeconds,
   });
 
   factory WeatherModel.fromJson(Map<String, dynamic> json, String cityName) {
@@ -35,7 +36,7 @@ class WeatherModel extends WeatherEntity {
       humidity: (current['relative_humidity_2m'] as num).toInt(),
       windSpeed: (current['wind_speed_10m'] as num).toDouble(),
       rainChance: (daily['precipitation_probability_max'][0] as num).toInt(),
-      hourlyForecast: _parseHourly(hourly),
+      hourlyForecast: _parseHourly(hourly, current),
       dailyForecast: _parseDaily(daily),
       weatherCode: current['weather_code'] as int,
       isDay: current['is_day'] == 1,
@@ -43,6 +44,8 @@ class WeatherModel extends WeatherEntity {
         current['weather_code'] as int,
         isDay: current['is_day'] == 1,
       ),
+      utcOffsetSeconds: (json['utc_offset_seconds'] as num?)?.toInt() ??
+          DateTime.now().timeZoneOffset.inSeconds,
     );
   }
 
@@ -60,22 +63,37 @@ class WeatherModel extends WeatherEntity {
     return 'Unknown';
   }
 
-  static List<HourlyForecastModel> _parseHourly(Map<String, dynamic> hourly) {
+  static List<HourlyForecastModel> _parseHourly(
+      Map<String, dynamic> hourly,
+      Map<String, dynamic> current,
+      ) {
     final times = hourly['time'] as List;
     final temps = hourly['temperature_2m'] as List;
     final codes = hourly['weather_code'] as List;
     final isDay = hourly['is_day'] as List;
 
-    return List.generate(24, (i) => HourlyForecastModel(
-      time: times[i].toString().split('T').last,
-      temperature: (temps[i] as num).toDouble(),
-      weatherCode: codes[i] as int,
-      isDay: isDay[i] == 1,
-      image: WeatherCodeMapper.image(
-        codes[i] as int,
-        isDay: isDay[i] == 1,
-      ),
-    ));
+    // "current.time" is the city's own clock, e.g. 2026-12-01T07:30.
+    final nowHour = int.tryParse(
+      current['time'].toString().split('T').last.split(':').first,
+    );
+
+    return List.generate(24, (i) {
+      final time = times[i].toString().split('T').last;
+      // The slot of the current hour uses the live reading, which is newer
+      // than the hourly forecast (they can disagree around sunrise and sunset).
+      final isNow = int.tryParse(time.split(':').first) == nowHour;
+      final temp = (isNow ? current['temperature_2m'] : temps[i]) as num;
+      final code = (isNow ? current['weather_code'] : codes[i]) as int;
+      final day = (isNow ? current['is_day'] : isDay[i]) == 1;
+
+      return HourlyForecastModel(
+        time: time,
+        temperature: temp.toDouble(),
+        weatherCode: code,
+        isDay: day,
+        image: WeatherCodeMapper.image(code, isDay: day),
+      );
+    });
   }
   static List<DailyForecastModel> _parseDaily(Map<String, dynamic> daily) {
     final times = daily['time'] as List;

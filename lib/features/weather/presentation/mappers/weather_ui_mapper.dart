@@ -26,3 +26,9 @@ extension HourlyUi on HourlyForecastEntity {
 extension DailyUi on DailyForecastEntity {
   WeatherCondition get condition => conditionFromWmo(kDebugWeatherCode ?? weatherCode);
 }
+
+extension WeatherTime on WeatherEntity {
+  /// Current date and time in the city (not on the phone).
+  DateTime get cityNow =>
+      DateTime.now().toUtc().add(Duration(seconds: utcOffsetSeconds));
+}

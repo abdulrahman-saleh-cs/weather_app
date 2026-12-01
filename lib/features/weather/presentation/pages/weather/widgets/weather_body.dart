@@ -57,7 +57,7 @@ class _Content extends StatelessWidget {
     final cubit = context.read<WeatherCubit>();
 
     // Wind is only known for "now", so only the current hour can become "windy".
-    final nowHour = DateTime.now().hour;
+    final nowHour = weather.cityNow.hour;
     final isNowSelected = hourOf(hour.time) == nowHour;
     final condition = hour.conditionAt(windKmh: isNowSelected ? weather.windSpeed : 0);
     final theme = themeFor(condition, hour.phase);
@@ -79,6 +79,7 @@ class _Content extends StatelessWidget {
       hours: weather.hourlyForecast,
       onSelected: cubit.selectHour,
       selectedIndex: state.selectedHour,
+      cityNow: weather.cityNow,
     );
     final daily = NextForecastCard(days: weather.dailyForecast);
     // Mouse users cannot pull to refresh, so wide layouts get a refresh button.

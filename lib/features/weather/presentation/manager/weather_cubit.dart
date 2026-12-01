@@ -2,7 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/params/params.dart';
 import 'package:weather_app/features/weather/domain/domain.dart';
 import 'weather_state.dart';
-
+import '../mappers/weather_ui_mapper.dart';
 class WeatherCubit extends Cubit<WeatherState> {
   final GetWeather _getWeatherUseCase;
   WeatherParams? _lastParams;
@@ -51,7 +51,7 @@ class WeatherCubit extends Cubit<WeatherState> {
   }
 
   int _nowIndex(WeatherEntity weather) {
-    final nowHour = DateTime.now().hour;
+    final nowHour = weather.cityNow.hour;
     final index = weather.hourlyForecast.indexWhere(
       (h) => int.parse(h.time.split(':').first) == nowHour,
     );

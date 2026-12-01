@@ -17,7 +17,7 @@ class WeatherEntity extends Equatable {
   final int weatherCode;
   final bool isDay;
   final String image;
-
+  final int utcOffsetSeconds;
   const WeatherEntity({
     required this.cityName,
     required this.temperature,
@@ -32,6 +32,7 @@ class WeatherEntity extends Equatable {
     required this.weatherCode,
     required this.isDay,
     required this.image,
+    required this.utcOffsetSeconds,
   });
 
   @override
@@ -49,5 +50,6 @@ class WeatherEntity extends Equatable {
     weatherCode,
     isDay,
     image,
+    utcOffsetSeconds,
   ];
 }

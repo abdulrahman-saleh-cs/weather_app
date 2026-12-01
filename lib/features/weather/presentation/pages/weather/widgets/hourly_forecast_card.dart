@@ -14,6 +14,7 @@ class HourlyForecastCard extends StatelessWidget {
     required this.hours,
     required this.selectedIndex,
     required this.onSelected,
+    required this.cityNow,
   });
 
   final List<HourlyForecastEntity> hours;
@@ -21,14 +22,15 @@ class HourlyForecastCard extends StatelessWidget {
   /// Index into [hours] (the full list, not the filtered one).
   final int selectedIndex;
   final ValueChanged<int> onSelected;
-
+  /// Current date and time in the city (not on the phone).
+  final DateTime cityNow;
   static const double _listHeight = 150;
 
   int _hourOf(HourlyForecastEntity h) => int.parse(h.time.split(':').first);
 
   /// Indexes (into [hours]) of the current hour and every hour after it.
   List<int> get _upcomingIndexes {
-    final nowHour = DateTime.now().hour;
+    final nowHour = cityNow.hour;
     final indexes = [
       for (var i = 0; i < hours.length; i++)
         if (_hourOf(hours[i]) >= nowHour) i,
@@ -66,7 +68,7 @@ class HourlyForecastCard extends StatelessWidget {
       child: Column(
         spacing: AppDimensions.p10,
         children: [
-          const _HourlyHeader(),
+          _HourlyHeader(date: cityNow),
           if (slots == null)
             _ScrollableHours(
               itemCount: indexes.length,
@@ -85,21 +87,22 @@ class HourlyForecastCard extends StatelessWidget {
 }
 
 class _HourlyHeader extends StatelessWidget {
-  const _HourlyHeader();
+  const _HourlyHeader({required this.date});
+
+  final DateTime date;
 
   @override
   Widget build(BuildContext context) => Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          const Text('Today', style: AppTextStyles.titleLarge),
-          Text(
-            DateFormat('MMM, d').format(DateTime.now()),
-            style: AppTextStyles.bodyMedium,
-          ),
-        ],
-      );
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    children: [
+      const Text('Today', style: AppTextStyles.titleLarge),
+      Text(
+        DateFormat('MMM, d').format(date),
+        style: AppTextStyles.bodyMedium,
+      ),
+    ],
+  );
 }
-
 /// Mobile: horizontally scrolling list.
 class _ScrollableHours extends StatelessWidget {
   const _ScrollableHours({required this.itemCount, required this.itemBuilder});
