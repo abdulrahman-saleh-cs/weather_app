@@ -10,6 +10,7 @@ class WeatherHeader extends StatelessWidget {
     this.onCityTap,
     this.onBellTap,
     this.onRefreshTap,
+    this.alertCount = 0,
   });
   final String cityName;
   final VoidCallback? onCityTap;
@@ -17,6 +18,9 @@ class WeatherHeader extends StatelessWidget {
 
   /// When set, a refresh button is shown (used on tablet / desktop).
   final VoidCallback? onRefreshTap;
+
+  /// Number of active alerts. The bell shows a badge only when this is above 0.
+  final int alertCount;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -45,14 +49,16 @@ class WeatherHeader extends StatelessWidget {
                   child: Icon(Icons.refresh_rounded, color: Colors.white, size: 22),
                 ),
               ),
-            GestureDetector(onTap: onBellTap, child: const _RingingBell()),
+            GestureDetector(onTap: onBellTap, child: _RingingBell(count: alertCount)),
           ]),
         ],
       );
 }
 
 class _RingingBell extends StatefulWidget {
-  const _RingingBell();
+  const _RingingBell({required this.count});
+  final int count;
+
   @override
   State<_RingingBell> createState() => _RingingBellState();
 }
@@ -71,9 +77,10 @@ class _RingingBellState extends State<_RingingBell> with SingleTickerProviderSta
   Widget build(BuildContext context) => AnimatedBuilder(
         animation: _c,
         builder: (_, __) {
+          final hasAlerts = widget.count > 0;
           final v = _c.value;
           final k = ((v - .88) / .11).clamp(0.0, 1.0);
-          final angle = (v > .88 && v < .99) ? math.sin(k * math.pi * 4) * .28 * (1 - k) : 0.0;
+          final angle = (hasAlerts && v > .88 && v < .99) ? math.sin(k * math.pi * 4) * .28 * (1 - k) : 0.0;
           final pulse = (math.sin(v * math.pi * 5) + 1) / 2;
           const red = Color(0xFFFF5A5F);
           return GlassCard(
@@ -85,26 +92,37 @@ class _RingingBellState extends State<_RingingBell> with SingleTickerProviderSta
                 alignment: Alignment.topCenter,
                 child: const Icon(Icons.notifications_rounded, color: Colors.white, size: 22),
               ),
-              Positioned(
-                right: 1,
-                top: 0,
-                child: Container(
-                  width: 10,
-                  height: 10,
-                  decoration: BoxDecoration(
-                    color: red,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: Colors.white54, width: 1.5),
-                    boxShadow: [
-                      BoxShadow(
-                        color: red.withValues(alpha: .6 * (1 - pulse)),
-                        blurRadius: 8 * pulse,
-                        spreadRadius: 5 * pulse,
+              if (hasAlerts)
+                Positioned(
+                  right: -4,
+                  top: -4,
+                  child: Container(
+                    constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: red,
+                      borderRadius: BorderRadius.circular(99),
+                      border: Border.all(color: Colors.white54, width: 1.5),
+                      boxShadow: [
+                        BoxShadow(
+                          color: red.withValues(alpha: .6 * (1 - pulse)),
+                          blurRadius: 8 * pulse,
+                          spreadRadius: 3 * pulse,
+                        ),
+                      ],
+                    ),
+                    child: Text(
+                      widget.count > 9 ? '9+' : '${widget.count}',
+                      style: const TextStyle(
+                        fontSize: 10,
+                        height: 1,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
                       ),
-                    ],
+                    ),
                   ),
                 ),
-              ),
             ]),
           );
         },

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:weather_app/core/core.dart';
+import 'package:weather_app/features/alerts/alerts.dart';
 import 'package:weather_app/features/cities/cities.dart';
 import '../../../manager/manager.dart';
 import '../../../mappers/weather_ui_mapper.dart';
@@ -84,10 +85,20 @@ class _Content extends StatelessWidget {
     final daily = NextForecastCard(days: weather.dailyForecast);
     // Mouse users cannot pull to refresh, so wide layouts get a refresh button.
     final openCities = () => CitiesView.open(context);
+    final alerts = context.watch<AlertsCubit>();
+    final alertCount = alerts.state.live.length;
+    void openAlerts() => AlertsView.open(context);
+    // Pull-to-refresh and the refresh button reload the alerts too.
+    Future<void> refresh() {
+      alerts.refresh();
+      return cubit.refresh();
+    }
     final wideHeader = WeatherHeader(
       cityName: weather.cityName,
       onCityTap: openCities,
-      onRefreshTap: cubit.refresh,
+      onRefreshTap: refresh,
+      onBellTap: openAlerts,
+      alertCount: alertCount,
     );
 
     return Stack(fit: StackFit.expand, children: [
@@ -95,15 +106,20 @@ class _Content extends StatelessWidget {
       SafeArea(
         child: ResponsiveBuilder(
           mobile: (_) => WeatherMobileLayout(
-            onRefresh: cubit.refresh,
-            header: WeatherHeader(cityName: weather.cityName, onCityTap: openCities),
+            onRefresh: refresh,
+            header: WeatherHeader(
+              cityName: weather.cityName,
+              onCityTap: openCities,
+              onBellTap: openAlerts,
+              alertCount: alertCount,
+            ),
             hero: hero,
             metrics: metrics,
             hourly: hourly,
             daily: daily,
           ),
           tablet: (_) => WeatherTabletLayout(
-            onRefresh: cubit.refresh,
+            onRefresh: refresh,
             header: wideHeader,
             hero: hero,
             metrics: metrics,
@@ -111,12 +127,13 @@ class _Content extends StatelessWidget {
             daily: daily,
           ),
           desktop: (_) => WeatherDesktopLayout(
-            onRefresh: cubit.refresh,
+            onRefresh: refresh,
             sidebar: WeatherSidebar(
               cityName: weather.cityName,
               temperature: hour.temperature.round(),
               condition: condition,
               isNight: hour.isNight,
+              onAlertsTap: openAlerts,
             ),
             header: wideHeader,
             hero: hero,

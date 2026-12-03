@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 import 'package:weather_app/core/core.dart';
+import 'package:weather_app/features/alerts/alerts.dart';
 import 'package:weather_app/features/cities/cities.dart';
 import 'package:weather_app/features/weather/data/data.dart';
 import 'package:weather_app/features/weather/domain/domain.dart';
@@ -74,6 +75,24 @@ void setUp() {
   );
   getIt.registerLazySingleton<CitiesLocalDataSource>(
     () => CitiesLocalDataSourceImpl(cache: getIt()),
+  );
+
+  //! Features - Alerts
+
+  // Bloc
+  getIt.registerFactory<AlertsCubit>(() => AlertsCubit(getAlerts: getIt()));
+
+  // Use cases
+  getIt.registerLazySingleton<GetAlerts>(() => GetAlerts(repository: getIt()));
+
+  // Repository
+  getIt.registerLazySingleton<AlertRepository>(
+    () => AlertRepositoryImpl(remoteDataSource: getIt(), networkInfo: getIt()),
+  );
+
+  // Data sources
+  getIt.registerLazySingleton<AlertsRemoteDataSource>(
+    () => AlertsRemoteDataSourceImpl(api: getIt()),
   );
 
   //! Core

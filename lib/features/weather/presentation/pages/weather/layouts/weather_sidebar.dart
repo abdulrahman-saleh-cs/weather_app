@@ -11,12 +11,14 @@ class WeatherSidebar extends StatelessWidget {
     required this.temperature,
     required this.condition,
     required this.isNight,
+    this.onAlertsTap,
   });
 
   final String cityName;
   final int temperature;
   final WeatherCondition condition;
   final bool isNight;
+  final VoidCallback? onAlertsTap;
 
   static const _items = [
     (Icons.home_rounded, 'Today'),
@@ -40,7 +42,12 @@ class WeatherSidebar extends StatelessWidget {
               children: [
                 const _Logo(),
                 for (var i = 0; i < _items.length; i++)
-                  _NavItem(icon: _items[i].$1, label: _items[i].$2, selected: i == 0),
+                  _NavItem(
+                    icon: _items[i].$1,
+                    label: _items[i].$2,
+                    selected: i == 0,
+                    onTap: _items[i].$2 == 'Alerts' ? onAlertsTap : null,
+                  ),
                 const _SectionLabel('Current city'),
                 _CityTile(name: cityName, temperature: temperature, condition: condition, isNight: isNight),
               ],
@@ -77,31 +84,41 @@ class _Logo extends StatelessWidget {
 }
 
 class _NavItem extends StatelessWidget {
-  const _NavItem({required this.icon, required this.label, required this.selected});
+  const _NavItem({
+    required this.icon,
+    required this.label,
+    required this.selected,
+    this.onTap,
+  });
   final IconData icon;
   final String label;
   final bool selected;
+  final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => Container(
-        margin: const EdgeInsets.only(bottom: 4),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
-        decoration: BoxDecoration(
-          color: selected ? Colors.white.withValues(alpha: .22) : null,
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Row(children: [
-          Icon(icon, size: 20, color: Colors.white.withValues(alpha: selected ? 1 : .85)),
-          const SizedBox(width: 12),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-              color: Colors.white.withValues(alpha: selected ? 1 : .85),
-            ),
+  Widget build(BuildContext context) => GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+          decoration: BoxDecoration(
+            color: selected ? Colors.white.withValues(alpha: .22) : null,
+            borderRadius: BorderRadius.circular(14),
           ),
-        ]),
+          child: Row(children: [
+            Icon(icon, size: 20, color: Colors.white.withValues(alpha: selected ? 1 : .85)),
+            const SizedBox(width: 12),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+                color: Colors.white.withValues(alpha: selected ? 1 : .85),
+              ),
+            ),
+          ]),
+        ),
       );
 }
 
