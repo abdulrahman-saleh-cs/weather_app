@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 
-
 class SwipeToDelete extends StatefulWidget {
   const SwipeToDelete({
     super.key,
@@ -23,7 +22,8 @@ class SwipeToDelete extends StatefulWidget {
   State<SwipeToDelete> createState() => _SwipeToDeleteState();
 }
 
-class _SwipeToDeleteState extends State<SwipeToDelete> with TickerProviderStateMixin {
+class _SwipeToDeleteState extends State<SwipeToDelete>
+    with TickerProviderStateMixin {
   static const double _actionWidth = 78;
   static const double _actionGap = 16;
   static const double _revealWidth = _actionWidth + _actionGap;
@@ -31,18 +31,32 @@ class _SwipeToDeleteState extends State<SwipeToDelete> with TickerProviderStateM
   static const double _flingVelocity = 400;
   static const double _commitFlingVelocity = 1800;
   static const double _actionRadius = 26;
-  static const _spring = SpringDescription(mass: 1, stiffness: 320, damping: 28);
+  static const _spring = SpringDescription(
+    mass: 1,
+    stiffness: 320,
+    damping: 28,
+  );
 
-  late final AnimationController _slide = AnimationController.unbounded(vsync: this);
-  late final AnimationController _exit =
-  AnimationController(vsync: this, duration: const Duration(milliseconds: 520));
+  late final AnimationController _slide = AnimationController.unbounded(
+    vsync: this,
+  );
+  late final AnimationController _exit = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 520),
+  );
 
-  late final Animation<double> _fade =
-  Tween<double>(begin: 1, end: 0).chain(CurveTween(curve: const Interval(0, .35))).animate(_exit);
-  late final Animation<double> _scale =
-  Tween<double>(begin: 1, end: .92).chain(CurveTween(curve: const Interval(0, .35))).animate(_exit);
+  late final Animation<double> _fade = Tween<double>(
+    begin: 1,
+    end: 0,
+  ).chain(CurveTween(curve: const Interval(0, .35))).animate(_exit);
+  late final Animation<double> _scale = Tween<double>(
+    begin: 1,
+    end: .92,
+  ).chain(CurveTween(curve: const Interval(0, .35))).animate(_exit);
   late final Animation<double> _size = Tween<double>(begin: 1, end: 0)
-      .chain(CurveTween(curve: const Interval(.3, 1, curve: Curves.easeInOutCubic)))
+      .chain(
+        CurveTween(curve: const Interval(.3, 1, curve: Curves.easeInOutCubic)),
+      )
       .animate(_exit);
 
   double _cardWidth = 0;
@@ -51,7 +65,8 @@ class _SwipeToDeleteState extends State<SwipeToDelete> with TickerProviderStateM
   bool _armed = false;
   bool _committing = false;
 
-  double get _commitDistance => math.max(_revealWidth * 1.4, _cardWidth * _commitFraction);
+  double get _commitDistance =>
+      math.max(_revealWidth * 1.4, _cardWidth * _commitFraction);
 
   @override
   void dispose() {
@@ -63,7 +78,9 @@ class _SwipeToDeleteState extends State<SwipeToDelete> with TickerProviderStateM
   void _onDragUpdate(DragUpdateDetails details) {
     if (_committing) return;
     if (_slide.isAnimating) _slide.stop();
-    final next = (_slide.value + details.delta.dx).clamp(-_cardWidth, 0.0).toDouble();
+    final next = (_slide.value + details.delta.dx)
+        .clamp(-_cardWidth, 0.0)
+        .toDouble();
     _slide.value = next;
 
     final pastHalf = next < -_revealWidth / 2;
@@ -83,7 +100,8 @@ class _SwipeToDeleteState extends State<SwipeToDelete> with TickerProviderStateM
     if (_committing) return;
     final velocity = details.velocity.pixelsPerSecond.dx;
 
-    final hardFling = velocity < -_commitFlingVelocity && _slide.value < -_revealWidth;
+    final hardFling =
+        velocity < -_commitFlingVelocity && _slide.value < -_revealWidth;
     if (_slide.value <= -_commitDistance || hardFling) {
       _commit();
       return;
@@ -101,13 +119,22 @@ class _SwipeToDeleteState extends State<SwipeToDelete> with TickerProviderStateM
   void _snapTo(bool open, {double velocity = 0}) {
     setState(() => _open = open);
     _slide.animateWith(
-      SpringSimulation(_spring, _slide.value, open ? -_revealWidth : 0, velocity),
+      SpringSimulation(
+        _spring,
+        _slide.value,
+        open ? -_revealWidth : 0,
+        velocity,
+      ),
     );
   }
 
   Future<void> _commit() async {
     setState(() => _committing = true);
-    await _slide.animateTo(-_cardWidth, duration: const Duration(milliseconds: 180), curve: Curves.easeOut);
+    await _slide.animateTo(
+      -_cardWidth,
+      duration: const Duration(milliseconds: 180),
+      curve: Curves.easeOut,
+    );
     if (mounted) await _delete();
   }
 
@@ -142,33 +169,43 @@ class _SwipeToDeleteState extends State<SwipeToDelete> with TickerProviderStateM
                     builder: (context, _) {
                       final dx = _slide.value;
                       final progress = (-dx / _revealWidth).clamp(0.0, 1.0);
-                      final blockWidth = dx < -_revealWidth ? -dx - _actionGap : _actionWidth;
+                      final blockWidth = dx < -_revealWidth
+                          ? -dx - _actionGap
+                          : _actionWidth;
                       return GestureDetector(
                         onHorizontalDragUpdate: _onDragUpdate,
                         onHorizontalDragEnd: _onDragEnd,
-                        child: Stack(children: [
-                          Positioned(
-                            top: 0,
-                            bottom: 0,
-                            right: 0,
-                            width: math.max(_actionWidth, blockWidth),
-                            child: Opacity(
-                              opacity: progress,
-                              child: Transform.scale(
-                                scale: .9 + .1 * progress,
-                                alignment: Alignment.centerRight,
-                                child: _DeleteAction(armed: dx <= -_commitDistance, onTap: _delete),
+                        child: Stack(
+                          children: [
+                            Positioned(
+                              top: 0,
+                              bottom: 0,
+                              right: 0,
+                              width: math.max(_actionWidth, blockWidth),
+                              child: Opacity(
+                                opacity: progress,
+                                child: Transform.scale(
+                                  scale: .9 + .1 * progress,
+                                  alignment: Alignment.centerRight,
+                                  child: _DeleteAction(
+                                    armed: dx <= -_commitDistance,
+                                    onTap: _delete,
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                          Transform.translate(
-                            offset: Offset(dx, 0),
-                            child: GestureDetector(
-                              onTap: _open ? () => _snapTo(false) : null,
-                              child: AbsorbPointer(absorbing: _open, child: widget.child),
+                            Transform.translate(
+                              offset: Offset(dx, 0),
+                              child: GestureDetector(
+                                onTap: _open ? () => _snapTo(false) : null,
+                                child: AbsorbPointer(
+                                  absorbing: _open,
+                                  child: widget.child,
+                                ),
+                              ),
                             ),
-                          ),
-                        ]),
+                          ],
+                        ),
                       );
                     },
                   );
@@ -210,8 +247,12 @@ class _DeleteActionState extends State<_DeleteAction> {
       child: Container(
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: widget.armed ? const Color(0xFFF0383E) : const Color(0xFFE5484D),
-          borderRadius: BorderRadius.circular(_SwipeToDeleteState._actionRadius),
+          color: widget.armed
+              ? const Color(0xFFF0383E)
+              : const Color(0xFFE5484D),
+          borderRadius: BorderRadius.circular(
+            _SwipeToDeleteState._actionRadius,
+          ),
         ),
         child: AnimatedScale(
           scale: widget.armed ? 1.15 : 1,
@@ -219,7 +260,11 @@ class _DeleteActionState extends State<_DeleteAction> {
           curve: Curves.easeOutBack,
           child: const Text(
             'Delete',
-            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Colors.white),
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+            ),
           ),
         ),
       ),

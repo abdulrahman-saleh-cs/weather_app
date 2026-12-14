@@ -85,21 +85,21 @@ abstract final class NotificationStyle {
 
   /// Unread rows are bold and bright; read rows are calmer.
   static TextStyle title(bool unread) => TextStyle(
-        fontSize: 16,
-        height: 22 / 16,
-        fontWeight: unread ? FontWeight.w700 : FontWeight.w500,
-        color: unread ? Colors.white : const Color(0xFFE4E8FF),
-      );
+    fontSize: 16,
+    height: 22 / 16,
+    fontWeight: unread ? FontWeight.w700 : FontWeight.w500,
+    color: unread ? Colors.white : const Color(0xFFE4E8FF),
+  );
 
   static TextStyle description(bool unread) => TextStyle(
-        fontSize: 14,
-        height: 20 / 14,
-        color: unread ? const Color(0xFFD6DBF5) : const Color(0xFFAEB6DD),
-      );
+    fontSize: 14,
+    height: 20 / 14,
+    color: unread ? const Color(0xFFD6DBF5) : const Color(0xFFAEB6DD),
+  );
 
   static TextStyle ago(bool unread) => TextStyle(
-        fontSize: 12.5,
-        fontWeight: unread ? FontWeight.w700 : FontWeight.w500,
-        color: unread ? link : const Color(0xFF8A94C4),
-      );
+    fontSize: 12.5,
+    fontWeight: unread ? FontWeight.w700 : FontWeight.w500,
+    color: unread ? link : const Color(0xFF8A94C4),
+  );
 }

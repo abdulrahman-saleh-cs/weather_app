@@ -19,14 +19,14 @@ class DegreeText extends StatelessWidget {
         text: TextSpan(
           style: TextStyle(
             fontSize: 20,
-            color: isMuted ? AppColors.white.withValues(alpha:0.5) : AppColors.white,
+            color: isMuted
+                ? AppColors.white.withValues(alpha: 0.5)
+                : AppColors.white,
           ),
           children: [
             TextSpan(
               text: '$temperature',
-              style: const TextStyle(
-                fontWeight: FontWeight.w500,
-              ),
+              style: const TextStyle(fontWeight: FontWeight.w500),
             ),
             WidgetSpan(
               alignment: PlaceholderAlignment.top,
@@ -35,7 +35,9 @@ class DegreeText extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
-                  color: isMuted ? AppColors.white.withValues(alpha:0.5) : AppColors.white,
+                  color: isMuted
+                      ? AppColors.white.withValues(alpha: 0.5)
+                      : AppColors.white,
                 ),
               ),
             ),

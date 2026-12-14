@@ -19,19 +19,19 @@ enum DayPhase { morning, noon, sunset, night }
 
 extension WeatherConditionX on WeatherCondition {
   String get label => switch (this) {
-        WeatherCondition.clear => 'Clear sky',
-        WeatherCondition.partlyCloudy => 'Partly cloudy',
-        WeatherCondition.cloudy => 'Cloudy',
-        WeatherCondition.fog => 'Foggy',
-        WeatherCondition.drizzle => 'Light drizzle',
-        WeatherCondition.rain => 'Rain',
-        WeatherCondition.heavyRain => 'Heavy rain',
-        WeatherCondition.thunderstorm => 'Thunderstorm',
-        WeatherCondition.snow => 'Snow',
-        WeatherCondition.sleet => 'Sleet',
-        WeatherCondition.hail => 'Hail',
-        WeatherCondition.windy => 'Windy',
-      };
+    WeatherCondition.clear => 'Clear sky',
+    WeatherCondition.partlyCloudy => 'Partly cloudy',
+    WeatherCondition.cloudy => 'Cloudy',
+    WeatherCondition.fog => 'Foggy',
+    WeatherCondition.drizzle => 'Light drizzle',
+    WeatherCondition.rain => 'Rain',
+    WeatherCondition.heavyRain => 'Heavy rain',
+    WeatherCondition.thunderstorm => 'Thunderstorm',
+    WeatherCondition.snow => 'Snow',
+    WeatherCondition.sleet => 'Sleet',
+    WeatherCondition.hail => 'Hail',
+    WeatherCondition.windy => 'Windy',
+  };
 }
 
 /// Maps WMO weather codes (Open-Meteo) to a [WeatherCondition].
@@ -51,7 +51,8 @@ WeatherCondition conditionFromWmo(int code, {double windKmh = 0}) {
     96 || 99 => WeatherCondition.hail,
     _ => WeatherCondition.cloudy,
   };
-  final calm = c == WeatherCondition.clear ||
+  final calm =
+      c == WeatherCondition.clear ||
       c == WeatherCondition.partlyCloudy ||
       c == WeatherCondition.cloudy;
   return (windKmh >= 45 && calm) ? WeatherCondition.windy : c;

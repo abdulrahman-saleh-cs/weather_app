@@ -5,8 +5,15 @@ import '../entities/entities.dart';
 
 const int _hoursAhead = 48;
 
-/// Walks the next 48 hours and joins back-to-back hours into one alert.
-/// An alert takes the highest severity inside its window.
+/// How many hours in a row may be missing inside one alert. The forecast often
+/// flips for a single hour (for example "thunderstorm" to "rain" and back);
+/// that is still the same storm, not a new alert.
+const int _maxGapHours = 2;
+
+/// Walks the next 48 hours and joins matching hours into one alert. Hours that
+/// are back to back are joined, and so are hours with a gap of up to
+/// [_maxGapHours] missing hours between them. An alert takes the highest
+/// severity inside its window and ends at its last matching hour.
 List<AlertEntity> scanHours(
   HourlySeries s,
   DateTime now,
@@ -23,22 +30,25 @@ List<AlertEntity> scanHours(
   int? first;
   var worst = AlertSeverity.notice;
   var peakAt = 0;
+  var lastHit = 0; // the last hour that really matched
 
   void close(int last) {
     final start = first;
     if (start == null) return;
     final lo = start > 0 ? start - 1 : start;
     final hi = last < s.length - 1 ? last + 1 : last;
-    result.add(AlertEntity(
-      type: type,
-      severity: worst,
-      start: s.times[start],
-      end: s.times[last].add(const Duration(hours: 1)),
-      peak: metric(peakAt) ?? 0,
-      extra: extra?.call(peakAt),
-      values: [for (var k = lo; k <= hi; k++) metric(k) ?? 0],
-      stripStart: s.times[lo],
-    ));
+    result.add(
+      AlertEntity(
+        type: type,
+        severity: worst,
+        start: s.times[start],
+        end: s.times[last].add(const Duration(hours: 1)),
+        peak: metric(peakAt) ?? 0,
+        extra: extra?.call(peakAt),
+        values: [for (var k = lo; k <= hi; k++) metric(k) ?? 0],
+        stripStart: s.times[lo],
+      ),
+    );
     first = null;
   }
 
@@ -48,7 +58,9 @@ List<AlertEntity> scanHours(
     final severity = inside ? severityAt(i) : null;
 
     if (severity == null) {
-      if (first != null) close(i - 1);
+      // A short gap does not end the alert, a longer one does. Either way the
+      // alert ends at its last real hour, not at the gap.
+      if (first != null && i - lastHit > _maxGapHours) close(lastHit);
       continue;
     }
     if (first == null) {
@@ -63,8 +75,9 @@ List<AlertEntity> scanHours(
         peakAt = i;
       }
     }
+    lastHit = i;
   }
-  if (first != null) close(s.length - 1);
+  if (first != null) close(lastHit);
   return result;
 }
 

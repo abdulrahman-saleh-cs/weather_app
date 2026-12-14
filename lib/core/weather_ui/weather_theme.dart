@@ -2,7 +2,19 @@ import 'package:flutter/material.dart';
 import 'weather_condition.dart';
 
 /// Ambient effect layers drawn over the gradient.
-enum Fx { clouds, stars, drizzle, rain, heavyRain, snow, sleet, hail, fog, wind, lightning }
+enum Fx {
+  clouds,
+  stars,
+  drizzle,
+  rain,
+  heavyRain,
+  snow,
+  sleet,
+  hail,
+  fog,
+  wind,
+  lightning,
+}
 
 class WeatherTheme {
   const WeatherTheme(this.gradient, this.glow, this.fx);
@@ -70,7 +82,11 @@ WeatherTheme themeFor(WeatherCondition cond, DayPhase p) {
     case WeatherCondition.partlyCloudy:
       return WeatherTheme(pick(clear), _c(clearGlow[i]), {...stars, Fx.clouds});
     case WeatherCondition.windy:
-      return WeatherTheme(pick(clear), _c(clearGlow[i]), {...stars, Fx.wind, Fx.clouds});
+      return WeatherTheme(pick(clear), _c(clearGlow[i]), {
+        ...stars,
+        Fx.wind,
+        Fx.clouds,
+      });
     case WeatherCondition.cloudy:
       return WeatherTheme(pick(grey), _c(0xFFFFFF), {Fx.clouds});
     case WeatherCondition.fog:
@@ -80,14 +96,26 @@ WeatherTheme themeFor(WeatherCondition cond, DayPhase p) {
     case WeatherCondition.rain:
       return WeatherTheme(pick(wet), _c(0x8FB4FF), {Fx.clouds, Fx.rain});
     case WeatherCondition.heavyRain:
-      return WeatherTheme(_darken(pick(wet), .22), _c(0x6F95E8), {Fx.clouds, Fx.heavyRain, Fx.wind});
+      return WeatherTheme(_darken(pick(wet), .22), _c(0x6F95E8), {
+        Fx.clouds,
+        Fx.heavyRain,
+        Fx.wind,
+      });
     case WeatherCondition.thunderstorm:
-      return WeatherTheme(pick(storm), _c(0xB28CFF), {Fx.clouds, Fx.heavyRain, Fx.lightning});
+      return WeatherTheme(pick(storm), _c(0xB28CFF), {
+        Fx.clouds,
+        Fx.heavyRain,
+        Fx.lightning,
+      });
     case WeatherCondition.snow:
       return WeatherTheme(pick(snow), _c(0xFFFFFF), {...stars, Fx.snow});
     case WeatherCondition.sleet:
       return WeatherTheme(pick(wet), _c(0xCFE3FF), {Fx.clouds, Fx.sleet});
     case WeatherCondition.hail:
-      return WeatherTheme(_darken(pick(wet), .15), _c(0xCFE3FF), {Fx.clouds, Fx.hail, Fx.wind});
+      return WeatherTheme(_darken(pick(wet), .15), _c(0xCFE3FF), {
+        Fx.clouds,
+        Fx.hail,
+        Fx.wind,
+      });
   }
 }

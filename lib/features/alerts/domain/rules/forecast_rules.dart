@@ -31,8 +31,7 @@ List<AlertEntity> forecastAlerts(DateTime now, HourlySeries s) {
   double? f(String field, int i) => s.at(field, i);
   int? code(int i) => f('weather_code', i)?.round();
   double? temp(int i) => f('temperature_2m', i);
-  double? gust(int i) =>
-      _maxOf(f('wind_gusts_10m', i), f('wind_speed_10m', i));
+  double? gust(int i) => _maxOf(f('wind_gusts_10m', i), f('wind_speed_10m', i));
   double rain(int i) => f('precipitation', i) ?? 0;
   bool wet(int i) => rain(i) > 0.1 || (f('snowfall', i) ?? 0) > 0;
 
@@ -63,9 +62,15 @@ List<AlertEntity> forecastAlerts(DateTime now, HourlySeries s) {
     double? Function(int i) metric, {
     bool lowIsWorse = false,
     double? Function(int i)? extra,
-  }) =>
-      scanHours(s, now, type, severityAt, metric,
-          lowIsWorse: lowIsWorse, extra: extra);
+  }) => scanHours(
+    s,
+    now,
+    type,
+    severityAt,
+    metric,
+    lowIsWorse: lowIsWorse,
+    extra: extra,
+  );
 
   return [
     // 1. Wind (steady wind counts too: gusts are never lower than it).
@@ -104,7 +109,8 @@ List<AlertEntity> forecastAlerts(DateTime now, HourlySeries s) {
     // 6. Storm potential (CAPE).
     ...scan(
       AlertType.stormPotential,
-      (i) => (f('cape', i) ?? 0) >= 1500 &&
+      (i) =>
+          (f('cape', i) ?? 0) >= 1500 &&
               (f('precipitation_probability', i) ?? 0) >= 40
           ? AlertSeverity.notice
           : null,
@@ -193,8 +199,13 @@ List<AlertEntity> forecastAlerts(DateTime now, HourlySeries s) {
     // 17. Low visibility (metres).
     ...scan(
       AlertType.lowVisibility,
-      (i) => grade(f('visibility', i),
-          notice: 1000, caution: 200, severe: 50, lowIsWorse: true),
+      (i) => grade(
+        f('visibility', i),
+        notice: 1000,
+        caution: 200,
+        severe: 50,
+        lowIsWorse: true,
+      ),
       (i) => f('visibility', i),
       lowIsWorse: true,
     ),

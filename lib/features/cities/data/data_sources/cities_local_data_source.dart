@@ -22,7 +22,9 @@ class CitiesLocalDataSourceImpl implements CitiesLocalDataSource {
     final raw = cache.getString(key: _savedKey);
     if (raw == null) return [];
     final list = jsonDecode(raw) as List;
-    return [for (final e in list) CityModel.fromJson(e as Map<String, dynamic>)];
+    return [
+      for (final e in list) CityModel.fromJson(e as Map<String, dynamic>),
+    ];
   }
 
   @override

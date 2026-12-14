@@ -17,7 +17,8 @@ class AlertSourcesModel extends AlertSources {
     HourlySeries? air,
     HourlySeries? marine,
   }) {
-    final offset = (forecast['utc_offset_seconds'] as num?)?.toInt() ??
+    final offset =
+        (forecast['utc_offset_seconds'] as num?)?.toInt() ??
         DateTime.now().timeZoneOffset.inSeconds;
     return AlertSourcesModel(
       now: DateTime.now().toUtc().add(Duration(seconds: offset)),

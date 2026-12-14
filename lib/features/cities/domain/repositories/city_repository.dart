@@ -6,7 +6,9 @@ abstract class CityRepository {
   Future<Either<Failure, List<CityEntity>>> searchCities(String query);
 
   /// Current weather for each city, in the same order as [cities].
-  Future<Either<Failure, List<CityWeatherEntity>>> getCitiesWeather(List<CityEntity> cities);
+  Future<Either<Failure, List<CityWeatherEntity>>> getCitiesWeather(
+    List<CityEntity> cities,
+  );
 
   Future<Either<Failure, List<CityEntity>>> getSavedCities();
   Future<Either<Failure, Unit>> saveCity(CityEntity city);

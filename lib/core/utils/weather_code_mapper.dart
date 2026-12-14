@@ -1,6 +1,5 @@
 import 'package:weather_app/core/constants/app_images.dart';
 
-
 class WeatherCodeMapper {
   static String image(int code, {bool isDay = true}) {
     // clear sky

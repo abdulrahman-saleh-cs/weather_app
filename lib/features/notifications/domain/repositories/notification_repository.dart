@@ -4,5 +4,7 @@ import '../entities/entities.dart';
 
 abstract class NotificationRepository {
   Future<Either<Failure, List<NotificationEntity>>> getNotifications();
-  Future<Either<Failure, Unit>> saveNotifications(List<NotificationEntity> items);
+  Future<Either<Failure, Unit>> saveNotifications(
+    List<NotificationEntity> items,
+  );
 }

@@ -23,6 +23,7 @@ class WeatherSuccess extends WeatherState {
   @override
   List<Object?> get props => [weather, selectedHour];
 }
+
 class WeatherFailure extends WeatherState {
   final String errMessage;
   const WeatherFailure(this.errMessage);

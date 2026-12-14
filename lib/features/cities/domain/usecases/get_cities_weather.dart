@@ -8,6 +8,7 @@ class GetCitiesWeather {
 
   GetCitiesWeather({required this.repository});
 
-  Future<Either<Failure, List<CityWeatherEntity>>> call(List<CityEntity> cities) =>
-      repository.getCitiesWeather(cities);
+  Future<Either<Failure, List<CityWeatherEntity>>> call(
+    List<CityEntity> cities,
+  ) => repository.getCitiesWeather(cities);
 }

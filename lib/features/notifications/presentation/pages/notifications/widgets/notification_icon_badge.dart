@@ -18,7 +18,10 @@ class NotificationIconBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final shown = dimmed
-        ? [for (final c in colors) Color.lerp(c, NotificationStyle.badgeGrey, .28)!]
+        ? [
+            for (final c in colors)
+              Color.lerp(c, NotificationStyle.badgeGrey, .28)!,
+          ]
         : colors;
     return Opacity(
       opacity: dimmed ? .75 : 1,

@@ -42,8 +42,13 @@ class OpenSkyMarkPainter extends CustomPainter {
   /// (RRect.inflate also grows the corner radius: 48 -> 58 for the gap.)
   static Path _cloudPath(double inflate) => Path()
     ..addRRect(
-      RRect.fromLTRBR(100, 300, 412, 396, const Radius.circular(48))
-          .inflate(inflate),
+      RRect.fromLTRBR(
+        100,
+        300,
+        412,
+        396,
+        const Radius.circular(48),
+      ).inflate(inflate),
     )
     ..addOval(
       Rect.fromCircle(center: const Offset(215, 264), radius: 84 + inflate),
@@ -76,11 +81,10 @@ class OpenSkyMarkPainter extends CustomPainter {
     canvas.drawPath(
       sunPath,
       Paint()
-        ..shader = ui.Gradient.linear(
-          sun.topLeft,
-          sun.bottomRight,
-          const [_sunStart, _sunEnd],
-        ),
+        ..shader = ui.Gradient.linear(sun.topLeft, sun.bottomRight, const [
+          _sunStart,
+          _sunEnd,
+        ]),
     );
 
     // Cloud on top: shade fill, then the big "lit" circle, both clipped to

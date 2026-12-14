@@ -49,7 +49,12 @@ class WeatherSidebar extends StatelessWidget {
                     onTap: _items[i].$2 == 'Alerts' ? onAlertsTap : null,
                   ),
                 const _SectionLabel('Current city'),
-                _CityTile(name: cityName, temperature: temperature, condition: condition, isNight: isNight),
+                _CityTile(
+                  name: cityName,
+                  temperature: temperature,
+                  condition: condition,
+                  isNight: isNight,
+                ),
               ],
             ),
           ),
@@ -64,23 +69,25 @@ class _Logo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const Padding(
-        padding: EdgeInsets.fromLTRB(8, 4, 8, 14),
-        child: Row(children: [
-          DecoratedBox(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(11)),
-              gradient: LinearGradient(colors: [Color(0xFFFFB86B), Accent.coral]),
-            ),
-            child: SizedBox(
-              width: 34,
-              height: 34,
-              child: Icon(Icons.wb_sunny_rounded, color: Colors.white, size: 19),
-            ),
+    padding: EdgeInsets.fromLTRB(8, 4, 8, 14),
+    child: Row(
+      children: [
+        DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.all(Radius.circular(11)),
+            gradient: LinearGradient(colors: [Color(0xFFFFB86B), Accent.coral]),
           ),
-          SizedBox(width: 10),
-          Text('Weather', style: AppTextStyles.titleLarge),
-        ]),
-      );
+          child: SizedBox(
+            width: 34,
+            height: 34,
+            child: Icon(Icons.wb_sunny_rounded, color: Colors.white, size: 19),
+          ),
+        ),
+        SizedBox(width: 10),
+        Text('Weather', style: AppTextStyles.titleLarge),
+      ],
+    ),
+  );
 }
 
 class _NavItem extends StatelessWidget {
@@ -97,29 +104,35 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Container(
-          margin: const EdgeInsets.only(bottom: 4),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
-          decoration: BoxDecoration(
-            color: selected ? Colors.white.withValues(alpha: .22) : null,
-            borderRadius: BorderRadius.circular(14),
+    behavior: HitTestBehavior.opaque,
+    onTap: onTap,
+    child: Container(
+      margin: const EdgeInsets.only(bottom: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+      decoration: BoxDecoration(
+        color: selected ? Colors.white.withValues(alpha: .22) : null,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            icon,
+            size: 20,
+            color: Colors.white.withValues(alpha: selected ? 1 : .85),
           ),
-          child: Row(children: [
-            Icon(icon, size: 20, color: Colors.white.withValues(alpha: selected ? 1 : .85)),
-            const SizedBox(width: 12),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 15,
-                fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-                color: Colors.white.withValues(alpha: selected ? 1 : .85),
-              ),
+          const SizedBox(width: 12),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+              color: Colors.white.withValues(alpha: selected ? 1 : .85),
             ),
-          ]),
-        ),
-      );
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 class _SectionLabel extends StatelessWidget {
@@ -128,12 +141,16 @@ class _SectionLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(8, 16, 8, 6),
-        child: Text(
-          text.toUpperCase(),
-          style: TextStyle(fontSize: 11, letterSpacing: .8, color: Colors.white.withValues(alpha: .65)),
-        ),
-      );
+    padding: const EdgeInsets.fromLTRB(8, 16, 8, 6),
+    child: Text(
+      text.toUpperCase(),
+      style: TextStyle(
+        fontSize: 11,
+        letterSpacing: .8,
+        color: Colors.white.withValues(alpha: .65),
+      ),
+    ),
+  );
 }
 
 class _CityTile extends StatelessWidget {
@@ -151,16 +168,36 @@ class _CityTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: .18),
-          borderRadius: BorderRadius.circular(14),
+    padding: const EdgeInsets.all(10),
+    decoration: BoxDecoration(
+      color: Colors.white.withValues(alpha: .18),
+      borderRadius: BorderRadius.circular(14),
+    ),
+    child: Row(
+      children: [
+        WeatherIcon(
+          condition: condition,
+          isNight: isNight,
+          size: 30,
+          animate: false,
         ),
-        child: Row(children: [
-          WeatherIcon(condition: condition, isNight: isNight, size: 30, animate: false),
-          const SizedBox(width: 10),
-          Expanded(child: Text(name, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, color: Colors.white))),
-          Text('$temperature°', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white)),
-        ]),
-      );
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            name,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 15, color: Colors.white),
+          ),
+        ),
+        Text(
+          '$temperature°',
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+            color: Colors.white,
+          ),
+        ),
+      ],
+    ),
+  );
 }

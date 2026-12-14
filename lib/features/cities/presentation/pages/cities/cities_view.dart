@@ -24,17 +24,22 @@ class CitiesView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Stack(fit: StackFit.expand, children: [
-        AnimatedWeatherBackground(theme: themeFor(WeatherCondition.clear, DayPhase.night)),
-         SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: _maxContentWidth),
-              child: _CitiesContent(),
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          AnimatedWeatherBackground(
+            theme: themeFor(WeatherCondition.clear, DayPhase.night),
+          ),
+          SafeArea(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: _maxContentWidth),
+                child: _CitiesContent(),
+              ),
             ),
           ),
-        ),
-      ]),
+        ],
+      ),
     );
   }
 }
@@ -93,28 +98,35 @@ class _CitiesContentState extends State<_CitiesContent> {
               valueListenable: _controller,
               builder: (_, value, _) => value.text.trim().isEmpty
                   ? SavedCitiesList(onCityChosen: _close)
-                  : SearchResultsList(query: value.text.trim(), onCityChosen: _close),            ),
+                  : SearchResultsList(
+                      query: value.text.trim(),
+                      onCityChosen: _close,
+                    ),
+            ),
           ),
         ],
       ),
     );
   }
 }
+
 class _TopBar extends StatelessWidget {
   const _TopBar({required this.onBack});
   final VoidCallback onBack;
 
   @override
-  Widget build(BuildContext context) => Row(children: [
-        GestureDetector(
-          onTap: onBack,
-          child: const GlassCard(
-            radius: 99,
-            padding: EdgeInsets.all(10),
-            child: Icon(Icons.arrow_back_rounded, color: Colors.white, size: 22),
-          ),
+  Widget build(BuildContext context) => Row(
+    children: [
+      GestureDetector(
+        onTap: onBack,
+        child: const GlassCard(
+          radius: 99,
+          padding: EdgeInsets.all(10),
+          child: Icon(Icons.arrow_back_rounded, color: Colors.white, size: 22),
         ),
-        const SizedBox(width: 14),
-        const Text('Cities', style: AppTextStyles.titleLarge),
-      ]);
+      ),
+      const SizedBox(width: 14),
+      const Text('Cities', style: AppTextStyles.titleLarge),
+    ],
+  );
 }

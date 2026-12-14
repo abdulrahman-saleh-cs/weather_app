@@ -3,6 +3,7 @@ import 'package:weather_app/core/params/params.dart';
 import 'package:weather_app/features/weather/domain/domain.dart';
 import 'weather_state.dart';
 import '../mappers/weather_ui_mapper.dart';
+
 class WeatherCubit extends Cubit<WeatherState> {
   final GetWeather _getWeatherUseCase;
   WeatherParams? _lastParams;
@@ -14,8 +15,8 @@ class WeatherCubit extends Cubit<WeatherState> {
   DateTime? _lastLoaded;
 
   WeatherCubit({required GetWeather getWeatherUseCase})
-      : _getWeatherUseCase = getWeatherUseCase,
-        super(WeatherInitial());
+    : _getWeatherUseCase = getWeatherUseCase,
+      super(WeatherInitial());
 
   /// First load (shows the loading screen).
   Future<void> getWeather({
@@ -52,7 +53,10 @@ class WeatherCubit extends Cubit<WeatherState> {
     await getWeather(lat: p.lat, lon: p.lon, cityName: p.cityName);
   }
 
-  Future<void> _load({required bool showError, bool keepSelectedHour = false}) async {
+  Future<void> _load({
+    required bool showError,
+    bool keepSelectedHour = false,
+  }) async {
     final id = ++_requestId;
     final result = await _getWeatherUseCase(_lastParams!);
     // A newer request (for example another city) replaced this one.
@@ -64,8 +68,9 @@ class WeatherCubit extends Cubit<WeatherState> {
       (weather) {
         _lastLoaded = DateTime.now();
         final current = state;
-        final keep =
-            keepSelectedHour && current is WeatherSuccess ? current.selectedHour : null;
+        final keep = keepSelectedHour && current is WeatherSuccess
+            ? current.selectedHour
+            : null;
         final hour = keep != null && keep < weather.hourlyForecast.length
             ? keep
             : _nowIndex(weather);

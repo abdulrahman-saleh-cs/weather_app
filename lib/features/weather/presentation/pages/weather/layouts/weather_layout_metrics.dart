@@ -37,7 +37,12 @@ class WeatherLayoutMetrics {
   double get tempLetterSpacing => -tempFontSize * .045;
 
   static const _mobile = WeatherLayoutMetrics._(
-    pagePadding: EdgeInsets.fromLTRB(AppDimensions.p20, 10, AppDimensions.p20, 28),
+    pagePadding: EdgeInsets.fromLTRB(
+      AppDimensions.p20,
+      10,
+      AppDimensions.p20,
+      28,
+    ),
     sectionSpacing: AppDimensions.p16,
     columnSpacing: 0,
     heroIconSize: 180,
@@ -68,12 +73,13 @@ class WeatherLayoutMetrics {
   );
 
   static WeatherLayoutMetrics forScreen(ScreenType type) => switch (type) {
-        ScreenType.mobile => _mobile,
-        ScreenType.tablet => _tablet,
-        ScreenType.desktop => _desktop,
-      };
+    ScreenType.mobile => _mobile,
+    ScreenType.tablet => _tablet,
+    ScreenType.desktop => _desktop,
+  };
 }
 
 extension WeatherLayoutContext on BuildContext {
-  WeatherLayoutMetrics get layoutMetrics => WeatherLayoutMetrics.forScreen(screenType);
+  WeatherLayoutMetrics get layoutMetrics =>
+      WeatherLayoutMetrics.forScreen(screenType);
 }

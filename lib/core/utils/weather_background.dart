@@ -9,7 +9,10 @@ class WeatherBackground {
       return _g(const Color(0xFF29B2DD), const Color(0xFF33D0F5)); // sunny
     }
     if (code == 3 || code == 45 || code == 48) {
-      return _g(const Color(0xFF5B7A9D), const Color(0xFF8FA9C4)); // cloudy / fog
+      return _g(
+        const Color(0xFF5B7A9D),
+        const Color(0xFF8FA9C4),
+      ); // cloudy / fog
     }
     if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
       return _g(const Color(0xFF08235E), const Color(0xFF1747B8)); // rain

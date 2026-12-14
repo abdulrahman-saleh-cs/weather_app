@@ -29,16 +29,22 @@ class CitiesState extends Equatable {
     SearchStatus? searchStatus,
     String? errorMessage,
     Map<CityEntity, CityWeatherEntity>? weather,
-  }) =>
-      CitiesState(
-        saved: saved ?? this.saved,
-        selected: selected ?? this.selected,
-        results: results ?? this.results,
-        searchStatus: searchStatus ?? this.searchStatus,
-        errorMessage: errorMessage ?? this.errorMessage,
-        weather: weather ?? this.weather,
-      );
+  }) => CitiesState(
+    saved: saved ?? this.saved,
+    selected: selected ?? this.selected,
+    results: results ?? this.results,
+    searchStatus: searchStatus ?? this.searchStatus,
+    errorMessage: errorMessage ?? this.errorMessage,
+    weather: weather ?? this.weather,
+  );
 
   @override
-  List<Object?> get props => [saved, selected, results, searchStatus, errorMessage, weather];
+  List<Object?> get props => [
+    saved,
+    selected,
+    results,
+    searchStatus,
+    errorMessage,
+    weather,
+  ];
 }

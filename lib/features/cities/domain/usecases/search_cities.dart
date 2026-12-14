@@ -8,5 +8,6 @@ class SearchCities {
 
   SearchCities({required this.repository});
 
-  Future<Either<Failure, List<CityEntity>>> call(String query) => repository.searchCities(query);
+  Future<Either<Failure, List<CityEntity>>> call(String query) =>
+      repository.searchCities(query);
 }

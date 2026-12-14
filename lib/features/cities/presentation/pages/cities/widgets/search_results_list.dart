@@ -5,7 +5,11 @@ import '../../../manager/manager.dart';
 import 'city_tile.dart';
 
 class SearchResultsList extends StatelessWidget {
-  const SearchResultsList({super.key, required this.query, required this.onCityChosen});
+  const SearchResultsList({
+    super.key,
+    required this.query,
+    required this.onCityChosen,
+  });
 
   /// The text typed in the search field.
   final String query;
@@ -21,7 +25,9 @@ class SearchResultsList extends StatelessWidget {
           case SearchStatus.idle:
             return const _Message('Type at least 2 letters');
           case SearchStatus.loading:
-            return const Center(child: CircularProgressIndicator(color: Colors.white));
+            return const Center(
+              child: CircularProgressIndicator(color: Colors.white),
+            );
           case SearchStatus.failure:
             return _Message(state.errorMessage);
           case SearchStatus.success:
@@ -51,7 +57,12 @@ class _Results extends StatelessWidget {
   final String query;
   final VoidCallback onCityChosen;
 
-  Widget _tile(BuildContext context, CityEntity city, {bool best = false, bool last = false}) {
+  Widget _tile(
+    BuildContext context,
+    CityEntity city, {
+    bool best = false,
+    bool last = false,
+  }) {
     return CityTile(
       city: city,
       query: query,
@@ -74,7 +85,8 @@ class _Results extends StatelessWidget {
         _CountLine(count: results.length, query: query),
         _tile(context, results.first, best: true),
         if (others.isNotEmpty) const _SectionLabel('OTHER PLACES'),
-        for (var i = 0; i < others.length; i++) _tile(context, others[i], last: i == others.length - 1),
+        for (var i = 0; i < others.length; i++)
+          _tile(context, others[i], last: i == others.length - 1),
       ],
     );
   }
@@ -87,12 +99,12 @@ class _CountLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(6, 2, 6, 12),
-        child: Text(
-          '$count ${count == 1 ? 'result' : 'results'} for “$query”',
-          style: TextStyle(fontSize: 13, color: Colors.white.withValues(alpha: .6)),
-        ),
-      );
+    padding: const EdgeInsets.fromLTRB(6, 2, 6, 12),
+    child: Text(
+      '$count ${count == 1 ? 'result' : 'results'} for “$query”',
+      style: TextStyle(fontSize: 13, color: Colors.white.withValues(alpha: .6)),
+    ),
+  );
 }
 
 class _SectionLabel extends StatelessWidget {
@@ -101,12 +113,16 @@ class _SectionLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(6, 16, 6, 2),
-        child: Text(
-          text,
-          style: TextStyle(fontSize: 11, letterSpacing: 1, color: Colors.white.withValues(alpha: .5)),
-        ),
-      );
+    padding: const EdgeInsets.fromLTRB(6, 16, 6, 2),
+    child: Text(
+      text,
+      style: TextStyle(
+        fontSize: 11,
+        letterSpacing: 1,
+        color: Colors.white.withValues(alpha: .5),
+      ),
+    ),
+  );
 }
 
 class _Message extends StatelessWidget {
@@ -115,6 +131,10 @@ class _Message extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-        child: Text(text, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white70, fontSize: 15)),
-      );
+    child: Text(
+      text,
+      textAlign: TextAlign.center,
+      style: const TextStyle(color: Colors.white70, fontSize: 15),
+    ),
+  );
 }

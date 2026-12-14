@@ -121,19 +121,19 @@ class _IconTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        width: 52,
-        height: 52,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: colors,
-          ),
-        ),
-        child: Icon(icon, size: 28, color: const Color(0xFF14123F)),
-      );
+    width: 52,
+    height: 52,
+    alignment: Alignment.center,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(16),
+      gradient: LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: colors,
+      ),
+    ),
+    child: Icon(icon, size: 28, color: const Color(0xFF14123F)),
+  );
 }
 
 class _Pill extends StatelessWidget {
@@ -143,20 +143,16 @@ class _Pill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: .18),
-          borderRadius: BorderRadius.circular(99),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-            color: color,
-          ),
-        ),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+    decoration: BoxDecoration(
+      color: color.withValues(alpha: .18),
+      borderRadius: BorderRadius.circular(99),
+    ),
+    child: Text(
+      label,
+      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: color),
+    ),
+  );
 }
 
 class _Strip extends StatelessWidget {
@@ -176,7 +172,9 @@ class _Strip extends StatelessWidget {
           for (final v in values)
             Expanded(
               child: Container(
-                height: top <= 0 ? 4 : (v / top * 36).clamp(4.0, 36.0).toDouble(),
+                height: top <= 0
+                    ? 4
+                    : (v / top * 36).clamp(4.0, 36.0).toDouble(),
                 decoration: BoxDecoration(
                   color: top > 0 && v >= top * .8
                       ? color
@@ -197,7 +195,7 @@ class _StripLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-        text,
-        style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: .66)),
-      );
+    text,
+    style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: .66)),
+  );
 }

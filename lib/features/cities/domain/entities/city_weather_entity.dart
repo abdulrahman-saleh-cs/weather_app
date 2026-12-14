@@ -17,5 +17,11 @@ class CityWeatherEntity extends Equatable {
   });
 
   @override
-  List<Object?> get props => [temperature, maxTemp, minTemp, weatherCode, isDay];
+  List<Object?> get props => [
+    temperature,
+    maxTemp,
+    minTemp,
+    weatherCode,
+    isDay,
+  ];
 }

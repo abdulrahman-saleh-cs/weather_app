@@ -27,7 +27,10 @@ class ResponsiveBuilder extends StatelessWidget {
           ScreenType.tablet => tablet ?? mobile,
           ScreenType.desktop => desktop ?? tablet ?? mobile,
         };
-        return ResponsiveScope(screenType: type, child: Builder(builder: builder));
+        return ResponsiveScope(
+          screenType: type,
+          child: Builder(builder: builder),
+        );
       },
     );
   }
@@ -35,18 +38,26 @@ class ResponsiveBuilder extends StatelessWidget {
 
 /// Provides the current [ScreenType] to descendants of a [ResponsiveBuilder].
 class ResponsiveScope extends InheritedWidget {
-  const ResponsiveScope({super.key, required this.screenType, required super.child});
+  const ResponsiveScope({
+    super.key,
+    required this.screenType,
+    required super.child,
+  });
 
   final ScreenType screenType;
 
   static ScreenType of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<ResponsiveScope>();
-    assert(scope != null, 'No ResponsiveScope found. Wrap the screen in a ResponsiveBuilder.');
+    assert(
+      scope != null,
+      'No ResponsiveScope found. Wrap the screen in a ResponsiveBuilder.',
+    );
     return scope!.screenType;
   }
 
   @override
-  bool updateShouldNotify(ResponsiveScope oldWidget) => oldWidget.screenType != screenType;
+  bool updateShouldNotify(ResponsiveScope oldWidget) =>
+      oldWidget.screenType != screenType;
 }
 
 extension ResponsiveContext on BuildContext {

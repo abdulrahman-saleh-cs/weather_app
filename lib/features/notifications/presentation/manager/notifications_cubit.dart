@@ -12,10 +12,10 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     required GetNotifications getNotifications,
     required SaveNotifications saveNotifications,
     required SyncNotifications syncNotifications,
-  })  : _getNotifications = getNotifications,
-        _saveNotifications = saveNotifications,
-        _syncNotifications = syncNotifications,
-        super(const NotificationsState());
+  }) : _getNotifications = getNotifications,
+       _saveNotifications = saveNotifications,
+       _syncNotifications = syncNotifications,
+       super(const NotificationsState());
 
   Future<void>? _loading;
 
@@ -25,10 +25,9 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   Future<void> _load() async {
     final result = await _getNotifications();
     if (isClosed) return;
-    emit(NotificationsState(
-      items: result.getOrElse(() => const []),
-      loaded: true,
-    ));
+    emit(
+      NotificationsState(items: result.getOrElse(() => const []), loaded: true),
+    );
   }
 
   /// The forecast of one city was (re)calculated: add what is new, update what
@@ -39,13 +38,15 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     required List<AlertEntity> alerts,
   }) async {
     await load();
-    await _apply(_syncNotifications(
-      current: state.items,
-      cityName: cityName,
-      utcOffsetSeconds: utcOffsetSeconds,
-      alerts: alerts,
-      nowUtc: DateTime.now().toUtc(),
-    ));
+    await _apply(
+      _syncNotifications(
+        current: state.items,
+        cityName: cityName,
+        utcOffsetSeconds: utcOffsetSeconds,
+        alerts: alerts,
+        nowUtc: DateTime.now().toUtc(),
+      ),
+    );
   }
 
   /// The user opened the list: the bell number goes away.

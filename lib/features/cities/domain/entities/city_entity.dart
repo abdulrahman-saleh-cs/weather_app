@@ -30,13 +30,16 @@ class CityEntity {
   );
 
   /// "Region, Country" without empty parts.
-  String get subtitle => [region, country].where((e) => e.isNotEmpty).join(', ');
+  String get subtitle =>
+      [region, country].where((e) => e.isNotEmpty).join(', ');
 
   /// Two cities are the same place when their coordinates match, whatever the
   /// concrete class is (CityEntity or CityModel).
   @override
   bool operator ==(Object other) =>
-      other is CityEntity && other.latitude == latitude && other.longitude == longitude;
+      other is CityEntity &&
+      other.latitude == latitude &&
+      other.longitude == longitude;
 
   @override
   int get hashCode => Object.hash(latitude, longitude);

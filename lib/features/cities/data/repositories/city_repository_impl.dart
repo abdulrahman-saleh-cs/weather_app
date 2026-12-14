@@ -15,19 +15,31 @@ class CityRepositoryImpl implements CityRepository {
     required this.networkInfo,
   });
 
-  static const _cacheFailure = Failure(errMessage: 'Could not access saved cities', code: 'cache');
+  static const _cacheFailure = Failure(
+    errMessage: 'Could not access saved cities',
+    code: 'cache',
+  );
 
   /// Runs a network call with the connectivity check and error mapping.
   Future<Either<Failure, T>> _remote<T>(Future<T> Function() call) async {
     if (!await networkInfo.isConnected) {
-      return const Left(Failure(errMessage: 'No internet connection', code: '0'));
+      return const Left(
+        Failure(errMessage: 'No internet connection', code: '0'),
+      );
     }
     try {
       return Right(await call());
     } on ServerException catch (e) {
-      return Left(Failure(errMessage: e.errorModel.errorMessage, code: e.errorModel.status.toString()));
+      return Left(
+        Failure(
+          errMessage: e.errorModel.errorMessage,
+          code: e.errorModel.status.toString(),
+        ),
+      );
     } catch (_) {
-      return const Left(Failure(errMessage: 'An unexpected error occurred', code: '500'));
+      return const Left(
+        Failure(errMessage: 'An unexpected error occurred', code: '500'),
+      );
     }
   }
 
@@ -36,8 +48,11 @@ class CityRepositoryImpl implements CityRepository {
       _remote<List<CityEntity>>(() => remoteDataSource.searchCities(query));
 
   @override
-  Future<Either<Failure, List<CityWeatherEntity>>> getCitiesWeather(List<CityEntity> cities) =>
-      _remote<List<CityWeatherEntity>>(() => remoteDataSource.getCitiesWeather(cities));
+  Future<Either<Failure, List<CityWeatherEntity>>> getCitiesWeather(
+    List<CityEntity> cities,
+  ) => _remote<List<CityWeatherEntity>>(
+    () => remoteDataSource.getCitiesWeather(cities),
+  );
 
   @override
   Future<Either<Failure, List<CityEntity>>> getSavedCities() async {
@@ -53,7 +68,10 @@ class CityRepositoryImpl implements CityRepository {
     try {
       final saved = localDataSource.getSavedCities();
       if (!saved.contains(city)) {
-        await localDataSource.saveCities([CityModel.fromEntity(city), ...saved]);
+        await localDataSource.saveCities([
+          CityModel.fromEntity(city),
+          ...saved,
+        ]);
       }
       return const Right(unit);
     } catch (_) {

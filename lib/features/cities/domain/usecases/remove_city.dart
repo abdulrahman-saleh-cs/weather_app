@@ -8,5 +8,6 @@ class RemoveCity {
 
   RemoveCity({required this.repository});
 
-  Future<Either<Failure, Unit>> call(CityEntity city) => repository.removeCity(city);
+  Future<Either<Failure, Unit>> call(CityEntity city) =>
+      repository.removeCity(city);
 }

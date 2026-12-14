@@ -15,9 +15,27 @@ class WeatherMetricsBar extends StatelessWidget {
   final double windSpeed;
 
   @override
-  Widget build(BuildContext context) => Row(spacing: 10, children: [
-        WeatherMetricItem(icon: Icons.umbrella_rounded, value: '$precipitationChance%', label: 'Rain', color: Accent.sky),
-        WeatherMetricItem(icon: Icons.water_drop_rounded, value: '$humidity%', label: 'Humidity', color: Accent.teal),
-        WeatherMetricItem(icon: Icons.air_rounded, value: '${windSpeed.round()} km/h', label: 'Wind', color: Accent.amber),
-      ]);
+  Widget build(BuildContext context) => Row(
+    spacing: 10,
+    children: [
+      WeatherMetricItem(
+        icon: Icons.umbrella_rounded,
+        value: '$precipitationChance%',
+        label: 'Rain',
+        color: Accent.sky,
+      ),
+      WeatherMetricItem(
+        icon: Icons.water_drop_rounded,
+        value: '$humidity%',
+        label: 'Humidity',
+        color: Accent.teal,
+      ),
+      WeatherMetricItem(
+        icon: Icons.air_rounded,
+        value: '${windSpeed.round()} km/h',
+        label: 'Wind',
+        color: Accent.amber,
+      ),
+    ],
+  );
 }

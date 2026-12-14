@@ -29,13 +29,16 @@ class CitiesRemoteDataSourceImpl implements CitiesRemoteDataSource {
     // The API omits "results" entirely when nothing matches.
     final results = (response['results'] as List?) ?? const [];
     return [
-      for (final item in results) CityModel.fromJson(item as Map<String, dynamic>),
+      for (final item in results)
+        CityModel.fromJson(item as Map<String, dynamic>),
     ];
   }
 
   /// One request for all cities: Open-Meteo accepts comma separated coordinates.
   @override
-  Future<List<CityWeatherModel>> getCitiesWeather(List<CityEntity> cities) async {
+  Future<List<CityWeatherModel>> getCitiesWeather(
+    List<CityEntity> cities,
+  ) async {
     final response = await api.get(
       '${EndPoints.forecastBaseUrl}${EndPoints.forecast}',
       queryParameters: {
@@ -51,7 +54,8 @@ class CitiesRemoteDataSourceImpl implements CitiesRemoteDataSource {
     // One location returns an object, several return a list.
     final items = response is List ? response : [response];
     return [
-      for (final item in items) CityWeatherModel.fromJson(item as Map<String, dynamic>),
+      for (final item in items)
+        CityWeatherModel.fromJson(item as Map<String, dynamic>),
     ];
   }
 }

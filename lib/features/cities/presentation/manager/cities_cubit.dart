@@ -20,14 +20,14 @@ class CitiesCubit extends Cubit<CitiesState> {
     required RemoveCity removeCity,
     required GetSelectedCity getSelectedCity,
     required SelectCity selectCity,
-  })  : _searchCities = searchCities,
-        _getCitiesWeather = getCitiesWeather,
-        _getSavedCities = getSavedCities,
-        _saveCity = saveCity,
-        _removeCity = removeCity,
-        _getSelectedCity = getSelectedCity,
-        _selectCity = selectCity,
-        super(const CitiesState());
+  }) : _searchCities = searchCities,
+       _getCitiesWeather = getCitiesWeather,
+       _getSavedCities = getSavedCities,
+       _saveCity = saveCity,
+       _removeCity = removeCity,
+       _getSelectedCity = getSelectedCity,
+       _selectCity = selectCity,
+       super(const CitiesState());
 
   static const _minQueryLength = 2;
   static const _debounceDuration = Duration(milliseconds: 400);
@@ -37,7 +37,9 @@ class CitiesCubit extends Cubit<CitiesState> {
 
   /// Loads saved cities and the selected one. The first launch saves the default city.
   Future<void> load() async {
-    final selected = (await _getSelectedCity()).getOrElse(() => CityEntity.defaultCity);
+    final selected = (await _getSelectedCity()).getOrElse(
+      () => CityEntity.defaultCity,
+    );
     var saved = (await _getSavedCities()).getOrElse(() => const []);
 
     if (!saved.contains(selected)) {
@@ -56,12 +58,15 @@ class CitiesCubit extends Cubit<CitiesState> {
     final result = await _getCitiesWeather(cities);
     if (isClosed) return;
     result.fold((_) {}, (list) {
-      emit(state.copyWith(
-        weather: {
-          ...state.weather,
-          for (var i = 0; i < cities.length && i < list.length; i++) cities[i]: list[i],
-        },
-      ));
+      emit(
+        state.copyWith(
+          weather: {
+            ...state.weather,
+            for (var i = 0; i < cities.length && i < list.length; i++)
+              cities[i]: list[i],
+          },
+        ),
+      );
     });
   }
 
@@ -81,12 +86,16 @@ class CitiesCubit extends Cubit<CitiesState> {
       final result = await _searchCities(q);
       if (isClosed || q != _lastQuery) return;
       result.fold(
-        (failure) => emit(state.copyWith(
-          results: const [],
-          searchStatus: SearchStatus.failure,
-          errorMessage: failure.errMessage,
-        )),
-        (cities) => emit(state.copyWith(results: cities, searchStatus: SearchStatus.success)),
+        (failure) => emit(
+          state.copyWith(
+            results: const [],
+            searchStatus: SearchStatus.failure,
+            errorMessage: failure.errMessage,
+          ),
+        ),
+        (cities) => emit(
+          state.copyWith(results: cities, searchStatus: SearchStatus.success),
+        ),
       );
     });
   }
@@ -96,12 +105,14 @@ class CitiesCubit extends Cubit<CitiesState> {
     await _saveCity(city);
     await _selectCity(city);
     final saved = (await _getSavedCities()).getOrElse(() => [city]);
-    emit(state.copyWith(
-      saved: saved,
-      selected: city,
-      results: const [],
-      searchStatus: SearchStatus.idle,
-    ));
+    emit(
+      state.copyWith(
+        saved: saved,
+        selected: city,
+        results: const [],
+        searchStatus: SearchStatus.idle,
+      ),
+    );
   }
 
   /// Removes a saved city. The last remaining city cannot be removed.

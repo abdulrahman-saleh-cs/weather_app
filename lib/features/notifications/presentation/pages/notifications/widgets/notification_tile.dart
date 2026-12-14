@@ -24,11 +24,15 @@ class NotificationTile extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: NotificationStyle.cardGap),
       child: Material(
-        color: unread ? NotificationStyle.unreadFill : NotificationStyle.readFill,
+        color: unread
+            ? NotificationStyle.unreadFill
+            : NotificationStyle.readFill,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(NotificationStyle.cardRadius),
           side: BorderSide(
-            color: unread ? NotificationStyle.unreadBorder : NotificationStyle.readBorder,
+            color: unread
+                ? NotificationStyle.unreadBorder
+                : NotificationStyle.readBorder,
           ),
         ),
         clipBehavior: Clip.antiAlias,

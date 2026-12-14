@@ -22,7 +22,10 @@ class NotificationsBackdrop extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [NotificationStyle.scrimTop, NotificationStyle.scrimBottom],
+              colors: [
+                NotificationStyle.scrimTop,
+                NotificationStyle.scrimBottom,
+              ],
             ),
           ),
         ),

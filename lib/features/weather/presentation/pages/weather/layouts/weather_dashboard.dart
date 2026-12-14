@@ -27,8 +27,20 @@ class WeatherDashboard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: m.columnSpacing,
           children: [
-            Expanded(flex: 20, child: Column(spacing: m.sectionSpacing, children: [hero, metrics])),
-            Expanded(flex: 23, child: Column(spacing: m.sectionSpacing, children: [hourly, daily])),
+            Expanded(
+              flex: 20,
+              child: Column(
+                spacing: m.sectionSpacing,
+                children: [hero, metrics],
+              ),
+            ),
+            Expanded(
+              flex: 23,
+              child: Column(
+                spacing: m.sectionSpacing,
+                children: [hourly, daily],
+              ),
+            ),
           ],
         ),
       ],

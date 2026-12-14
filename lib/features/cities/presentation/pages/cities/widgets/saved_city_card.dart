@@ -18,6 +18,7 @@ class SavedCityCard extends StatelessWidget {
   final CityWeatherEntity? weather;
   final bool selected;
   final VoidCallback onTap;
+
   /// Calm blue-violet base shown until the city's weather arrives.
   static const _loadingGradient = [
     Color(0xFF2A3260),
@@ -31,7 +32,10 @@ class SavedCityCard extends StatelessWidget {
     final isDay = w?.isDay ?? false;
     final gradient = w == null
         ? _loadingGradient
-        : themeFor(condition ?? WeatherCondition.clear, isDay ? DayPhase.noon : DayPhase.night).gradient;
+        : themeFor(
+            condition ?? WeatherCondition.clear,
+            isDay ? DayPhase.noon : DayPhase.night,
+          ).gradient;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
@@ -58,50 +62,73 @@ class SavedCityCard extends StatelessWidget {
             ),
           ],
         ),
-        child: Row(children: [
-          Expanded(child: _CityInfo(city: city, condition: condition, selected: selected)),
-          const SizedBox(width: 12),
-          _Reading(weather: w, condition: condition),
-        ]),
+        child: Row(
+          children: [
+            Expanded(
+              child: _CityInfo(
+                city: city,
+                condition: condition,
+                selected: selected,
+              ),
+            ),
+            const SizedBox(width: 12),
+            _Reading(weather: w, condition: condition),
+          ],
+        ),
       ),
     );
   }
 }
 
 class _CityInfo extends StatelessWidget {
-  const _CityInfo({required this.city, required this.condition, required this.selected});
+  const _CityInfo({
+    required this.city,
+    required this.condition,
+    required this.selected,
+  });
   final CityEntity city;
   final WeatherCondition? condition;
   final bool selected;
 
   @override
   Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (selected) const _CurrentTag(),
-          Text(
-            city.name,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: Colors.white),
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      if (selected) const _CurrentTag(),
+      Text(
+        city.name,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(
+          fontSize: 22,
+          fontWeight: FontWeight.w700,
+          color: Colors.white,
+        ),
+      ),
+      if (city.subtitle.isNotEmpty)
+        Text(
+          city.subtitle,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: 13,
+            color: Colors.white.withValues(alpha: .75),
           ),
-          if (city.subtitle.isNotEmpty)
-            Text(
-              city.subtitle,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 13, color: Colors.white.withValues(alpha: .75)),
-            ),
-          const SizedBox(height: 8),
-          _Pulse(
-            active: condition == null,
-            child: Text(
-              condition?.label ?? '--',
-              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Colors.white),
-            ),
+        ),
+      const SizedBox(height: 8),
+      _Pulse(
+        active: condition == null,
+        child: Text(
+          condition?.label ?? '--',
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w500,
+            color: Colors.white,
           ),
-        ],
-      );
+        ),
+      ),
+    ],
+  );
 }
 
 class _CurrentTag extends StatelessWidget {
@@ -109,17 +136,22 @@ class _CurrentTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        margin: const EdgeInsets.only(bottom: 6),
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: .22),
-          borderRadius: BorderRadius.circular(99),
-        ),
-        child: const Text(
-          'CURRENT',
-          style: TextStyle(fontSize: 10, letterSpacing: 1, fontWeight: FontWeight.w700, color: Colors.white),
-        ),
-      );
+    margin: const EdgeInsets.only(bottom: 6),
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+    decoration: BoxDecoration(
+      color: Colors.white.withValues(alpha: .22),
+      borderRadius: BorderRadius.circular(99),
+    ),
+    child: const Text(
+      'CURRENT',
+      style: TextStyle(
+        fontSize: 10,
+        letterSpacing: 1,
+        fontWeight: FontWeight.w700,
+        color: Colors.white,
+      ),
+    ),
+  );
 }
 
 class _Reading extends StatelessWidget {
@@ -130,27 +162,47 @@ class _Reading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final w = weather;
-    return Row(mainAxisSize: MainAxisSize.min, children: [
-      if (w != null && condition != null)
-        WeatherIcon(condition: condition!, isNight: !w.isDay, size: 52, animate: false),
-      const SizedBox(width: 6),
-      _Pulse(
-        active: w == null,
-        child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-          Text(
-            w == null ? '--°' : '${w.temperature}°',
-            style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w600, height: 1, color: Colors.white),
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (w != null && condition != null)
+          WeatherIcon(
+            condition: condition!,
+            isNight: !w.isDay,
+            size: 52,
+            animate: false,
           ),
-          const SizedBox(height: 4),
-          Text(
-            w == null ? 'H:--°  L:--°' : 'H:${w.maxTemp}°  L:${w.minTemp}°',
-            style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: .8)),
+        const SizedBox(width: 6),
+        _Pulse(
+          active: w == null,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                w == null ? '--°' : '${w.temperature}°',
+                style: const TextStyle(
+                  fontSize: 40,
+                  fontWeight: FontWeight.w600,
+                  height: 1,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                w == null ? 'H:--°  L:--°' : 'H:${w.maxTemp}°  L:${w.minTemp}°',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: Colors.white.withValues(alpha: .8),
+                ),
+              ),
+            ],
           ),
-        ]),
-      ),
-    ]);
+        ),
+      ],
+    );
   }
 }
+
 /// Slowly fades its child in and out while [active] (used for the "--" placeholders).
 class _Pulse extends StatefulWidget {
   const _Pulse({required this.active, required this.child});
@@ -162,10 +214,14 @@ class _Pulse extends StatefulWidget {
 }
 
 class _PulseState extends State<_Pulse> with SingleTickerProviderStateMixin {
-  late final AnimationController _controller =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 750));
-  late final Animation<double> _opacity = Tween<double>(begin: 1, end: .45)
-      .animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 750),
+  );
+  late final Animation<double> _opacity = Tween<double>(
+    begin: 1,
+    end: .45,
+  ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
 
   @override
   void initState() {
@@ -195,5 +251,6 @@ class _PulseState extends State<_Pulse> with SingleTickerProviderStateMixin {
   }
 
   @override
-  Widget build(BuildContext context) => FadeTransition(opacity: _opacity, child: widget.child);
+  Widget build(BuildContext context) =>
+      FadeTransition(opacity: _opacity, child: widget.child);
 }

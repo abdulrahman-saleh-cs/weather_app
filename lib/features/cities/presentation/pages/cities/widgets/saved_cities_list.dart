@@ -53,10 +53,26 @@ class _ListHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(26, 0, 26, 8),
-    child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-      const Text('Saved cities', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.white)),
-      if (showHint)
-        Text('Swipe left to remove', style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: .55))),
-    ]),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        const Text(
+          'Saved cities',
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            color: Colors.white,
+          ),
+        ),
+        if (showHint)
+          Text(
+            'Swipe left to remove',
+            style: TextStyle(
+              fontSize: 12,
+              color: Colors.white.withValues(alpha: .55),
+            ),
+          ),
+      ],
+    ),
   );
 }

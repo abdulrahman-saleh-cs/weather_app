@@ -20,7 +20,13 @@ class GlassCard extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: r,
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: .12), blurRadius: 24, offset: const Offset(0, 8))],
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: .12),
+            blurRadius: 24,
+            offset: const Offset(0, 8),
+          ),
+        ],
       ),
       child: ClipRRect(
         borderRadius: r,
@@ -33,7 +39,10 @@ class GlassCard extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [Colors.white.withValues(alpha: .26), Colors.white.withValues(alpha: .08)],
+                colors: [
+                  Colors.white.withValues(alpha: .26),
+                  Colors.white.withValues(alpha: .08),
+                ],
               ),
               border: Border.all(color: Colors.white.withValues(alpha: .3)),
             ),

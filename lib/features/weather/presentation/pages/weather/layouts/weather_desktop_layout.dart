@@ -23,7 +23,9 @@ class WeatherDesktopLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: context.layoutMetrics.maxContentWidth),
+        constraints: BoxConstraints(
+          maxWidth: context.layoutMetrics.maxContentWidth,
+        ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -31,7 +33,13 @@ class WeatherDesktopLayout extends StatelessWidget {
             Expanded(
               child: WeatherScrollView(
                 onRefresh: onRefresh,
-                child: WeatherDashboard(header: header, hero: hero, metrics: metrics, hourly: hourly, daily: daily),
+                child: WeatherDashboard(
+                  header: header,
+                  hero: hero,
+                  metrics: metrics,
+                  hourly: hourly,
+                  daily: daily,
+                ),
               ),
             ),
           ],

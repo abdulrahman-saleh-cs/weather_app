@@ -44,7 +44,8 @@ class WeatherModel extends WeatherEntity {
         current['weather_code'] as int,
         isDay: current['is_day'] == 1,
       ),
-      utcOffsetSeconds: (json['utc_offset_seconds'] as num?)?.toInt() ??
+      utcOffsetSeconds:
+          (json['utc_offset_seconds'] as num?)?.toInt() ??
           DateTime.now().timeZoneOffset.inSeconds,
     );
   }
@@ -64,9 +65,9 @@ class WeatherModel extends WeatherEntity {
   }
 
   static List<HourlyForecastModel> _parseHourly(
-      Map<String, dynamic> hourly,
-      Map<String, dynamic> current,
-      ) {
+    Map<String, dynamic> hourly,
+    Map<String, dynamic> current,
+  ) {
     final times = hourly['time'] as List;
     final temps = hourly['temperature_2m'] as List;
     final codes = hourly['weather_code'] as List;
@@ -95,18 +96,22 @@ class WeatherModel extends WeatherEntity {
       );
     });
   }
+
   static List<DailyForecastModel> _parseDaily(Map<String, dynamic> daily) {
     final times = daily['time'] as List;
     final maxTemps = daily['temperature_2m_max'] as List;
     final minTemps = daily['temperature_2m_min'] as List;
     final codes = daily['weather_code'] as List;
 
-    return List.generate(times.length, (i) => DailyForecastModel(
-      day: times[i].toString(),
-      maxTemp: (maxTemps[i] as num).round(),
-      minTemp: (minTemps[i] as num).round(),
-      image: WeatherCodeMapper.image(codes[i] as int),
-      weatherCode: codes[i] as int,
-    ));
-  }}
-
+    return List.generate(
+      times.length,
+      (i) => DailyForecastModel(
+        day: times[i].toString(),
+        maxTemp: (maxTemps[i] as num).round(),
+        minTemp: (minTemps[i] as num).round(),
+        image: WeatherCodeMapper.image(codes[i] as int),
+        weatherCode: codes[i] as int,
+      ),
+    );
+  }
+}

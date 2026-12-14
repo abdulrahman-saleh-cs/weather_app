@@ -16,5 +16,5 @@ class HourlyForecastEntity extends Equatable {
   final bool isDay;
 
   @override
-  List<Object?> get props => [time, temperature, image,weatherCode,isDay];
+  List<Object?> get props => [time, temperature, image, weatherCode, isDay];
 }

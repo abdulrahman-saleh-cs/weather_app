@@ -8,7 +8,7 @@ class WeatherDataCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        width: double.infinity,
-        child: GlassCard(child: child),
-      );
+    width: double.infinity,
+    child: GlassCard(child: child),
+  );
 }

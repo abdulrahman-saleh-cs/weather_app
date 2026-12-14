@@ -8,5 +8,6 @@ class GetSavedCities {
 
   GetSavedCities({required this.repository});
 
-  Future<Either<Failure, List<CityEntity>>> call() => repository.getSavedCities();
+  Future<Either<Failure, List<CityEntity>>> call() =>
+      repository.getSavedCities();
 }

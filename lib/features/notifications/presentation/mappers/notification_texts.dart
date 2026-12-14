@@ -4,11 +4,11 @@ import 'package:weather_app/features/notifications/domain/domain.dart';
 enum NotificationStatus { upcoming, activeNow, ended, noLongerExpected }
 
 String statusLabel(NotificationStatus s) => switch (s) {
-      NotificationStatus.upcoming => 'Upcoming',
-      NotificationStatus.activeNow => 'Active now',
-      NotificationStatus.ended => 'Ended',
-      NotificationStatus.noLongerExpected => 'No longer expected',
-    };
+  NotificationStatus.upcoming => 'Upcoming',
+  NotificationStatus.activeNow => 'Active now',
+  NotificationStatus.ended => 'Ended',
+  NotificationStatus.noLongerExpected => 'No longer expected',
+};
 
 extension NotificationUi on NotificationEntity {
   /// Current date and time in the notification's city (not on the phone).
@@ -31,8 +31,8 @@ extension NotificationUi on NotificationEntity {
   String get whenText {
     final now = cityNow;
     return switch (status) {
-      NotificationStatus.upcoming || NotificationStatus.activeNow =>
-        alertWhen(alert, now),
+      NotificationStatus.upcoming ||
+      NotificationStatus.activeNow => alertWhen(alert, now),
       NotificationStatus.ended =>
         'Ended ${_dayWord(alert.end.subtract(const Duration(minutes: 1)), now)}, ${clockLabel(alert.end)}',
       NotificationStatus.noLongerExpected => 'The forecast changed',
@@ -47,9 +47,11 @@ extension NotificationUi on NotificationEntity {
 const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 String _dayWord(DateTime day, DateTime now) {
-  final diff = DateTime.utc(now.year, now.month, now.day)
-      .difference(DateTime.utc(day.year, day.month, day.day))
-      .inDays;
+  final diff = DateTime.utc(
+    now.year,
+    now.month,
+    now.day,
+  ).difference(DateTime.utc(day.year, day.month, day.day)).inDays;
   if (diff <= 0) return 'today';
   if (diff == 1) return 'yesterday';
   return _weekdays[day.weekday - 1];

@@ -6,7 +6,10 @@ import 'notification_style.dart';
 
 /// Opens the full alert card (details, hourly strip and advice) for one
 /// notification.
-Future<void> showNotificationDetails(BuildContext context, NotificationEntity item) {
+Future<void> showNotificationDetails(
+  BuildContext context,
+  NotificationEntity item,
+) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,

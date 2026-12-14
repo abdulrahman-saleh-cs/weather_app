@@ -26,10 +26,8 @@ void setUp() {
 
   // Repository
   getIt.registerLazySingleton<WeatherRepository>(
-    () => WeatherRepositoryImpl(
-      remoteDataSource: getIt(),
-      networkInfo: getIt(),
-    ),
+    () =>
+        WeatherRepositoryImpl(remoteDataSource: getIt(), networkInfo: getIt()),
   );
 
   // Data sources
@@ -53,13 +51,25 @@ void setUp() {
   );
 
   // Use cases
-  getIt.registerLazySingleton<SearchCities>(() => SearchCities(repository: getIt()));
-  getIt.registerLazySingleton<GetCitiesWeather>(() => GetCitiesWeather(repository: getIt()));
-  getIt.registerLazySingleton<GetSavedCities>(() => GetSavedCities(repository: getIt()));
+  getIt.registerLazySingleton<SearchCities>(
+    () => SearchCities(repository: getIt()),
+  );
+  getIt.registerLazySingleton<GetCitiesWeather>(
+    () => GetCitiesWeather(repository: getIt()),
+  );
+  getIt.registerLazySingleton<GetSavedCities>(
+    () => GetSavedCities(repository: getIt()),
+  );
   getIt.registerLazySingleton<SaveCity>(() => SaveCity(repository: getIt()));
-  getIt.registerLazySingleton<RemoveCity>(() => RemoveCity(repository: getIt()));
-  getIt.registerLazySingleton<GetSelectedCity>(() => GetSelectedCity(repository: getIt()));
-  getIt.registerLazySingleton<SelectCity>(() => SelectCity(repository: getIt()));
+  getIt.registerLazySingleton<RemoveCity>(
+    () => RemoveCity(repository: getIt()),
+  );
+  getIt.registerLazySingleton<GetSelectedCity>(
+    () => GetSelectedCity(repository: getIt()),
+  );
+  getIt.registerLazySingleton<SelectCity>(
+    () => SelectCity(repository: getIt()),
+  );
 
   // Repository
   getIt.registerLazySingleton<CityRepository>(
@@ -108,9 +118,15 @@ void setUp() {
   );
 
   // Use cases
-  getIt.registerLazySingleton<GetNotifications>(() => GetNotifications(repository: getIt()));
-  getIt.registerLazySingleton<SaveNotifications>(() => SaveNotifications(repository: getIt()));
-  getIt.registerLazySingleton<SyncNotifications>(() => const SyncNotifications());
+  getIt.registerLazySingleton<GetNotifications>(
+    () => GetNotifications(repository: getIt()),
+  );
+  getIt.registerLazySingleton<SaveNotifications>(
+    () => SaveNotifications(repository: getIt()),
+  );
+  getIt.registerLazySingleton<SyncNotifications>(
+    () => const SyncNotifications(),
+  );
 
   // Repository
   getIt.registerLazySingleton<NotificationRepository>(

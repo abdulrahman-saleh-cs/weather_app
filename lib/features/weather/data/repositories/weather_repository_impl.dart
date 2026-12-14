@@ -20,15 +20,28 @@ class WeatherRepositoryImpl implements WeatherRepository {
   }) async {
     if (await networkInfo.isConnected) {
       try {
-        final remoteWeather = await remoteDataSource.getWeather(lat: lat, lon: lon, cityName: cityName);
+        final remoteWeather = await remoteDataSource.getWeather(
+          lat: lat,
+          lon: lon,
+          cityName: cityName,
+        );
         return Right(remoteWeather);
       } on ServerException catch (e) {
-        return Left(Failure(errMessage: e.errorModel.errorMessage, code: e.errorModel.status.toString()));
+        return Left(
+          Failure(
+            errMessage: e.errorModel.errorMessage,
+            code: e.errorModel.status.toString(),
+          ),
+        );
       } catch (e) {
-        return const Left(Failure(errMessage: 'An unexpected error occurred', code: '500'));
+        return const Left(
+          Failure(errMessage: 'An unexpected error occurred', code: '500'),
+        );
       }
     } else {
-      return const Left(Failure(errMessage: 'No internet connection', code: '0'));
+      return const Left(
+        Failure(errMessage: 'No internet connection', code: '0'),
+      );
     }
   }
 }

@@ -17,15 +17,28 @@ class NotificationStatusPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (Color fill, Color text) = switch (status) {
-      NotificationStatus.upcoming => (NotificationStyle.skyFill, NotificationStyle.skyText),
+      NotificationStatus.upcoming => (
+        NotificationStyle.skyFill,
+        NotificationStyle.skyText,
+      ),
       NotificationStatus.activeNow => switch (severity) {
-          AlertSeverity.severe => (NotificationStyle.redFill, NotificationStyle.redText),
-          AlertSeverity.caution => (NotificationStyle.amberFill, NotificationStyle.amberText),
-          AlertSeverity.notice => (NotificationStyle.skyFill, NotificationStyle.skyText),
-        },
-      NotificationStatus.ended ||
-      NotificationStatus.noLongerExpected =>
-        (NotificationStyle.neutralFill, NotificationStyle.neutralText),
+        AlertSeverity.severe => (
+          NotificationStyle.redFill,
+          NotificationStyle.redText,
+        ),
+        AlertSeverity.caution => (
+          NotificationStyle.amberFill,
+          NotificationStyle.amberText,
+        ),
+        AlertSeverity.notice => (
+          NotificationStyle.skyFill,
+          NotificationStyle.skyText,
+        ),
+      },
+      NotificationStatus.ended || NotificationStatus.noLongerExpected => (
+        NotificationStyle.neutralFill,
+        NotificationStyle.neutralText,
+      ),
     };
 
     return DecoratedBox(

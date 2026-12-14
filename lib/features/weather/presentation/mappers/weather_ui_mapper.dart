@@ -19,12 +19,15 @@ extension HourlyUi on HourlyForecastEntity {
   DayPhase get phase => phaseFromHour(hourOf(time), !isNight);
 
   /// Pass [windKmh] only for the current hour (the API gives no hourly wind).
-  WeatherCondition conditionAt({double windKmh = 0}) =>
-      conditionFromWmo(kDebugWeatherCode ?? weatherCode, windKmh: kDebugWindKmh ?? windKmh);
+  WeatherCondition conditionAt({double windKmh = 0}) => conditionFromWmo(
+    kDebugWeatherCode ?? weatherCode,
+    windKmh: kDebugWindKmh ?? windKmh,
+  );
 }
 
 extension DailyUi on DailyForecastEntity {
-  WeatherCondition get condition => conditionFromWmo(kDebugWeatherCode ?? weatherCode);
+  WeatherCondition get condition =>
+      conditionFromWmo(kDebugWeatherCode ?? weatherCode);
 }
 
 extension WeatherTime on WeatherEntity {

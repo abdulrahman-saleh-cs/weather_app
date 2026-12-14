@@ -20,8 +20,14 @@ class NotificationsList extends StatelessWidget {
       builder: (context, state) {
         if (state.items.isEmpty) return const NotificationsEmptyState();
 
-        final fresh = [for (final n in state.items) if (n.isRecent) n];
-        final older = [for (final n in state.items) if (!n.isRecent) n];
+        final fresh = [
+          for (final n in state.items)
+            if (n.isRecent) n,
+        ];
+        final older = [
+          for (final n in state.items)
+            if (!n.isRecent) n,
+        ];
 
         return ListView(
           // Room at the bottom so the last card is not hidden by the footer.
@@ -33,12 +39,19 @@ class NotificationsList extends StatelessWidget {
           ),
           children: [
             if (fresh.isNotEmpty) ...[
-              NotificationSectionHeader(label: 'NEW', count: fresh.length, topGap: 0),
+              NotificationSectionHeader(
+                label: 'NEW',
+                count: fresh.length,
+                topGap: 0,
+              ),
               for (final n in fresh)
                 NotificationTile(item: n, onTap: () => _open(context, n)),
             ],
             if (older.isNotEmpty) ...[
-              NotificationSectionHeader(label: 'EARLIER', topGap: fresh.isEmpty ? 0 : 8),
+              NotificationSectionHeader(
+                label: 'EARLIER',
+                topGap: fresh.isEmpty ? 0 : 8,
+              ),
               for (final n in older)
                 NotificationTile(item: n, onTap: () => _open(context, n)),
             ],

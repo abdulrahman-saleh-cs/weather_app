@@ -18,7 +18,10 @@ class WeatherView extends StatelessWidget {
         BlocProvider(create: (_) => getIt<WeatherCubit>()),
         BlocProvider(create: (_) => getIt<CitiesCubit>()..load()),
         BlocProvider(create: (_) => getIt<AlertsCubit>()),
-        BlocProvider(lazy: false, create: (_) => getIt<NotificationsCubit>()..load()),
+        BlocProvider(
+          lazy: false,
+          create: (_) => getIt<NotificationsCubit>()..load(),
+        ),
       ],
       child: MultiBlocListener(
         listeners: [
@@ -26,19 +29,20 @@ class WeatherView extends StatelessWidget {
           // user), load the weather for it.
           BlocListener<CitiesCubit, CitiesState>(
             listenWhen: (previous, current) =>
-                current.selected != null && previous.selected != current.selected,
+                current.selected != null &&
+                previous.selected != current.selected,
             listener: (context, state) {
               final city = state.selected!;
               context.read<WeatherCubit>().getWeather(
-                    lat: city.latitude,
-                    lon: city.longitude,
-                    cityName: city.name,
-                  );
+                lat: city.latitude,
+                lon: city.longitude,
+                cityName: city.name,
+              );
               context.read<AlertsCubit>().load(
-                    lat: city.latitude,
-                    lon: city.longitude,
-                    cityName: city.name,
-                  );
+                lat: city.latitude,
+                lon: city.longitude,
+                cityName: city.name,
+              );
             },
           ),
           // Whenever the alerts of a city are (re)calculated, update the
@@ -46,7 +50,8 @@ class WeatherView extends StatelessWidget {
           BlocListener<AlertsCubit, AlertsState>(
             listenWhen: (previous, current) =>
                 current.status == AlertsStatus.ready && previous != current,
-            listener: (context, state) => context.read<NotificationsCubit>().sync(
+            listener: (context, state) =>
+                context.read<NotificationsCubit>().sync(
                   cityName: state.cityName,
                   utcOffsetSeconds: state.utcOffsetSeconds,
                   alerts: state.alerts,
@@ -62,9 +67,7 @@ class WeatherView extends StatelessWidget {
               statusBarIconBrightness: Brightness.light,
               statusBarBrightness: Brightness.dark,
             ),
-            child: const Scaffold(
-              body: WeatherBody(),
-            ),
+            child: const Scaffold(body: WeatherBody()),
           ),
         ),
       ),

@@ -8,5 +8,6 @@ class SaveCity {
 
   SaveCity({required this.repository});
 
-  Future<Either<Failure, Unit>> call(CityEntity city) => repository.saveCity(city);
+  Future<Either<Failure, Unit>> call(CityEntity city) =>
+      repository.saveCity(city);
 }

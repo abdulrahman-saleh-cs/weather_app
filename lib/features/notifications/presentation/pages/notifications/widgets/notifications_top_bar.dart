@@ -34,7 +34,10 @@ class NotificationsTopBar extends StatelessWidget {
             if (state.unreadCount == 0) return const SizedBox.shrink();
             return TextButton(
               onPressed: context.read<NotificationsCubit>().markAllRead,
-              child: const Text('Mark all as read', style: NotificationStyle.markAll),
+              child: const Text(
+                'Mark all as read',
+                style: NotificationStyle.markAll,
+              ),
             );
           },
         ),

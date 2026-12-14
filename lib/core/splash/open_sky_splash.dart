@@ -225,8 +225,7 @@ class _OpenSkySplashState extends State<OpenSkySplash>
                   final dy = _reduceMotion
                       ? 0.0
                       : 12 * (1 - _mark.value) - 6 * _exitT.value;
-                  final scale =
-                      _reduceMotion ? 1.0 : 0.98 + 0.02 * _mark.value;
+                  final scale = _reduceMotion ? 1.0 : 0.98 + 0.02 * _mark.value;
                   // 512-space units: 14 (about 8 dp) -> 0.
                   final sunDy = _reduceMotion ? 0.0 : 14 * (1 - _sun.value);
                   return Transform.translate(

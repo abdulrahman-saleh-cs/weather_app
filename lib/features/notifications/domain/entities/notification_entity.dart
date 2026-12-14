@@ -13,6 +13,7 @@ class NotificationEntity extends Equatable {
     this.seen = false,
     this.read = false,
     this.active = true,
+    this.inactiveAt,
   });
 
   /// Unique and stable, used to find the notification again.
@@ -44,6 +45,11 @@ class NotificationEntity extends Equatable {
   /// The latest forecast of this city still contains this alert.
   final bool active;
 
+  /// When the app saw that the forecast dropped this alert before it ended
+  /// (UTC). Such a card ("No longer expected") is removed a day later.
+  /// Null for alerts that are still expected or that simply ended.
+  final DateTime? inactiveAt;
+
   NotificationEntity copyWith({
     AlertEntity? alert,
     int? utcOffsetSeconds,
@@ -52,20 +58,32 @@ class NotificationEntity extends Equatable {
     bool? seen,
     bool? read,
     bool? active,
-  }) =>
-      NotificationEntity(
-        id: id,
-        cityName: cityName,
-        utcOffsetSeconds: utcOffsetSeconds ?? this.utcOffsetSeconds,
-        alert: alert ?? this.alert,
-        foundAt: foundAt ?? this.foundAt,
-        notified: notified ?? this.notified,
-        seen: seen ?? this.seen,
-        read: read ?? this.read,
-        active: active ?? this.active,
-      );
+    DateTime? inactiveAt,
+    bool clearInactiveAt = false,
+  }) => NotificationEntity(
+    id: id,
+    cityName: cityName,
+    utcOffsetSeconds: utcOffsetSeconds ?? this.utcOffsetSeconds,
+    alert: alert ?? this.alert,
+    foundAt: foundAt ?? this.foundAt,
+    notified: notified ?? this.notified,
+    seen: seen ?? this.seen,
+    read: read ?? this.read,
+    active: active ?? this.active,
+    inactiveAt: clearInactiveAt ? null : (inactiveAt ?? this.inactiveAt),
+  );
 
   @override
-  List<Object?> get props =>
-      [id, cityName, utcOffsetSeconds, alert, foundAt, notified, seen, read, active];
+  List<Object?> get props => [
+    id,
+    cityName,
+    utcOffsetSeconds,
+    alert,
+    foundAt,
+    notified,
+    seen,
+    read,
+    active,
+    inactiveAt,
+  ];
 }

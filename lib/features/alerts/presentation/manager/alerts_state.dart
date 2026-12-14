@@ -25,7 +25,10 @@ class AlertsState extends Equatable {
   /// Alerts that have not ended yet.
   List<AlertEntity> get live {
     final now = cityNow;
-    return [for (final a in alerts) if (a.end.isAfter(now)) a];
+    return [
+      for (final a in alerts)
+        if (a.end.isAfter(now)) a,
+    ];
   }
 
   AlertsState copyWith({AlertsStatus? status, String? errMessage}) =>
@@ -38,6 +41,11 @@ class AlertsState extends Equatable {
       );
 
   @override
-  List<Object?> get props =>
-      [status, cityName, alerts, utcOffsetSeconds, errMessage];
+  List<Object?> get props => [
+    status,
+    cityName,
+    alerts,
+    utcOffsetSeconds,
+    errMessage,
+  ];
 }

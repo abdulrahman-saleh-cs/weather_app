@@ -16,11 +16,13 @@ class NotificationsState extends Equatable {
   /// Not tapped yet: highlighted in the list.
   int get unreadCount => items.where((n) => !n.read).length;
 
-  NotificationsState copyWith({List<NotificationEntity>? items, bool? loaded}) =>
-      NotificationsState(
-        items: items ?? this.items,
-        loaded: loaded ?? this.loaded,
-      );
+  NotificationsState copyWith({
+    List<NotificationEntity>? items,
+    bool? loaded,
+  }) => NotificationsState(
+    items: items ?? this.items,
+    loaded: loaded ?? this.loaded,
+  );
 
   @override
   List<Object?> get props => [items, loaded];

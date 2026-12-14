@@ -14,7 +14,11 @@ class CitySearchField extends StatelessWidget {
   final VoidCallback onClear;
 
   static const double _height = 52;
-  static const _textStyle = TextStyle(color: Colors.white, fontSize: 16, height: 1.25);
+  static const _textStyle = TextStyle(
+    color: Colors.white,
+    fontSize: 16,
+    height: 1.25,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +42,11 @@ class CitySearchField extends StatelessWidget {
                 // centred by the Row and lines up with the icons.
                 decoration: const InputDecoration.collapsed(
                   hintText: 'Search city',
-                  hintStyle: TextStyle(color: Colors.white54, fontSize: 16, height: 1.25),
+                  hintStyle: TextStyle(
+                    color: Colors.white54,
+                    fontSize: 16,
+                    height: 1.25,
+                  ),
                 ),
               ),
             ),
@@ -51,7 +59,11 @@ class CitySearchField extends StatelessWidget {
                       onTap: onClear,
                       child: const Padding(
                         padding: EdgeInsets.all(8),
-                        child: Icon(Icons.close_rounded, color: Colors.white70, size: 20),
+                        child: Icon(
+                          Icons.close_rounded,
+                          color: Colors.white70,
+                          size: 20,
+                        ),
                       ),
                     ),
             ),

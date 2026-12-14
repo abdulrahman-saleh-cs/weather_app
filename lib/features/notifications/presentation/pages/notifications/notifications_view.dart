@@ -38,8 +38,9 @@ class NotificationsView extends StatelessWidget {
     // Something new arrived while the list is open: it is being seen right now.
     return BlocListener<NotificationsCubit, NotificationsState>(
       listenWhen: (_, current) => current.unseenCount > 0,
-      listener: (context, _) => context.read<NotificationsCubit>().markAllSeen(),
-      child:  Scaffold(
+      listener: (context, _) =>
+          context.read<NotificationsCubit>().markAllSeen(),
+      child: Scaffold(
         body: NotificationsBackdrop(
           child: SafeArea(
             child: Center(
@@ -51,7 +52,9 @@ class NotificationsView extends StatelessWidget {
                     spacing: AppDimensions.p16,
                     children: [
                       Padding(
-                        padding: EdgeInsets.symmetric(horizontal: AppDimensions.p20),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: AppDimensions.p20,
+                        ),
                         child: NotificationsTopBar(),
                       ),
                       NotificationsForecastBanner(),
@@ -77,7 +80,12 @@ class _ListWithFooter extends StatelessWidget {
     return const Stack(
       children: [
         Positioned.fill(child: NotificationsList()),
-        Positioned(left: 0, right: 0, bottom: 0, child: NotificationsDisclaimer()),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          child: NotificationsDisclaimer(),
+        ),
       ],
     );
   }

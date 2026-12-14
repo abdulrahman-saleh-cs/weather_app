@@ -25,7 +25,11 @@ class NextForecastCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Next Forecast', style: AppTextStyles.titleLarge),
-              Icon(Icons.calendar_month_rounded, color: Colors.white70, size: AppDimensions.iconS),
+              Icon(
+                Icons.calendar_month_rounded,
+                color: Colors.white70,
+                size: AppDimensions.iconS,
+              ),
             ],
           ),
           for (final day in next)

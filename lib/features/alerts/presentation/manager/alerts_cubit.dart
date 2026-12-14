@@ -11,8 +11,8 @@ class AlertsCubit extends Cubit<AlertsState> {
   DateTime? _lastLoaded;
 
   AlertsCubit({required GetAlerts getAlerts})
-      : _getAlerts = getAlerts,
-        super(const AlertsState());
+    : _getAlerts = getAlerts,
+      super(const AlertsState());
 
   /// A new city: forget the old alerts and load the new ones.
   Future<void> load({
@@ -58,20 +58,24 @@ class AlertsCubit extends Cubit<AlertsState> {
     result.fold(
       (failure) {
         if (state.status != AlertsStatus.ready) {
-          emit(state.copyWith(
-            status: AlertsStatus.failed,
-            errMessage: failure.errMessage,
-          ));
+          emit(
+            state.copyWith(
+              status: AlertsStatus.failed,
+              errMessage: failure.errMessage,
+            ),
+          );
         }
       },
       (report) {
         _lastLoaded = DateTime.now();
-        emit(AlertsState(
-          status: AlertsStatus.ready,
-          cityName: params.cityName,
-          alerts: report.alerts,
-          utcOffsetSeconds: report.utcOffsetSeconds,
-        ));
+        emit(
+          AlertsState(
+            status: AlertsStatus.ready,
+            cityName: params.cityName,
+            alerts: report.alerts,
+            utcOffsetSeconds: report.utcOffsetSeconds,
+          ),
+        );
       },
     );
   }

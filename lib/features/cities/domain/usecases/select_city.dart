@@ -8,5 +8,6 @@ class SelectCity {
 
   SelectCity({required this.repository});
 
-  Future<Either<Failure, Unit>> call(CityEntity city) => repository.selectCity(city);
+  Future<Either<Failure, Unit>> call(CityEntity city) =>
+      repository.selectCity(city);
 }

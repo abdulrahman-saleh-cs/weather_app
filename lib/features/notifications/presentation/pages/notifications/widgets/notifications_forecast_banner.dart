@@ -28,7 +28,11 @@ class NotificationsForecastBanner extends StatelessWidget {
               child: Row(
                 spacing: 10,
                 children: [
-                  const Icon(Icons.cloud_off_rounded, size: 22, color: Color(0xB3FFFFFF)),
+                  const Icon(
+                    Icons.cloud_off_rounded,
+                    size: 22,
+                    color: Color(0xB3FFFFFF),
+                  ),
                   Expanded(
                     child: Text(
                       "Couldn't check the forecast. ${state.errMessage}",
@@ -41,7 +45,10 @@ class NotificationsForecastBanner extends StatelessWidget {
                   ),
                   TextButton(
                     onPressed: context.read<AlertsCubit>().retry,
-                    child: const Text('Retry', style: NotificationStyle.markAll),
+                    child: const Text(
+                      'Retry',
+                      style: NotificationStyle.markAll,
+                    ),
                   ),
                 ],
               ),

@@ -21,10 +21,12 @@ class AlertRepositoryImpl implements AlertRepository {
       try {
         return Right(await remoteDataSource.getSources(lat: lat, lon: lon));
       } on ServerException catch (e) {
-        return Left(Failure(
-          errMessage: e.errorModel.errorMessage,
-          code: e.errorModel.status.toString(),
-        ));
+        return Left(
+          Failure(
+            errMessage: e.errorModel.errorMessage,
+            code: e.errorModel.status.toString(),
+          ),
+        );
       } catch (_) {
         return const Left(
           Failure(errMessage: 'An unexpected error occurred', code: '500'),

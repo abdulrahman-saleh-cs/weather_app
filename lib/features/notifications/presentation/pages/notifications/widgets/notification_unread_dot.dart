@@ -13,7 +13,9 @@ class NotificationUnreadDot extends StatelessWidget {
       decoration: const BoxDecoration(
         color: NotificationStyle.dot,
         shape: BoxShape.circle,
-        boxShadow: [BoxShadow(color: NotificationStyle.dotHalo, spreadRadius: 4)],
+        boxShadow: [
+          BoxShadow(color: NotificationStyle.dotHalo, spreadRadius: 4),
+        ],
       ),
     );
   }

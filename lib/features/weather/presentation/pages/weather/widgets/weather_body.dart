@@ -24,25 +24,43 @@ class WeatherBody extends StatelessWidget {
         if (state is WeatherSuccess) return _Content(state: state);
 
         // Loading / error / initial: night background + message.
-        return Stack(fit: StackFit.expand, children: [
-          AnimatedWeatherBackground(theme: themeFor(WeatherCondition.clear, DayPhase.night)),
-          Center(
-            child: state is WeatherFailure
-                ? Column(mainAxisSize: MainAxisSize.min, children: [
-                    const Icon(Icons.cloud_off_rounded, size: 64, color: Colors.white70),
-                    const SizedBox(height: 12),
-                    Text(state.errMessage, textAlign: TextAlign.center, style: AppTextStyles.bodyMedium),
-                    const SizedBox(height: 16),
-                    FilledButton.icon(
-                      style: FilledButton.styleFrom(backgroundColor: Accent.coral),
-                      onPressed: context.read<WeatherCubit>().retry,
-                      icon: const Icon(Icons.refresh_rounded),
-                      label: const Text('Retry'),
-                    ),
-                  ])
-                : const CircularProgressIndicator(color: Colors.white),
-          ),
-        ]);
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            AnimatedWeatherBackground(
+              theme: themeFor(WeatherCondition.clear, DayPhase.night),
+            ),
+            Center(
+              child: state is WeatherFailure
+                  ? Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.cloud_off_rounded,
+                          size: 64,
+                          color: Colors.white70,
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          state.errMessage,
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.bodyMedium,
+                        ),
+                        const SizedBox(height: 16),
+                        FilledButton.icon(
+                          style: FilledButton.styleFrom(
+                            backgroundColor: Accent.coral,
+                          ),
+                          onPressed: context.read<WeatherCubit>().retry,
+                          icon: const Icon(Icons.refresh_rounded),
+                          label: const Text('Retry'),
+                        ),
+                      ],
+                    )
+                  : const CircularProgressIndicator(color: Colors.white),
+            ),
+          ],
+        );
       },
     );
   }
@@ -61,7 +79,9 @@ class _Content extends StatelessWidget {
     // Wind is only known for "now", so only the current hour can become "windy".
     final nowHour = weather.cityNow.hour;
     final isNowSelected = hourOf(hour.time) == nowHour;
-    final condition = hour.conditionAt(windKmh: isNowSelected ? weather.windSpeed : 0);
+    final condition = hour.conditionAt(
+      windKmh: isNowSelected ? weather.windSpeed : 0,
+    );
     final theme = themeFor(condition, hour.phase);
 
     // Sections are built once; each layout only decides where they go.
@@ -87,7 +107,9 @@ class _Content extends StatelessWidget {
     // Mouse users cannot pull to refresh, so wide layouts get a refresh button.
     final openCities = () => CitiesView.open(context);
     // The bell number counts notifications the user has not seen yet.
-    final alertCount = context.select((NotificationsCubit c) => c.state.unseenCount);
+    final alertCount = context.select(
+      (NotificationsCubit c) => c.state.unseenCount,
+    );
     void openAlerts() => NotificationsView.open(context);
     final alerts = context.read<AlertsCubit>();
     // Pull-to-refresh and the refresh button reload the alerts too.
@@ -95,6 +117,7 @@ class _Content extends StatelessWidget {
       alerts.refresh();
       return cubit.refresh();
     }
+
     final wideHeader = WeatherHeader(
       cityName: weather.cityName,
       onCityTap: openCities,
@@ -103,48 +126,51 @@ class _Content extends StatelessWidget {
       alertCount: alertCount,
     );
 
-    return Stack(fit: StackFit.expand, children: [
-      AnimatedWeatherBackground(theme: theme),
-      SafeArea(
-        child: ResponsiveBuilder(
-          mobile: (_) => WeatherMobileLayout(
-            onRefresh: refresh,
-            header: WeatherHeader(
-              cityName: weather.cityName,
-              onCityTap: openCities,
-              onBellTap: openAlerts,
-              alertCount: alertCount,
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        AnimatedWeatherBackground(theme: theme),
+        SafeArea(
+          child: ResponsiveBuilder(
+            mobile: (_) => WeatherMobileLayout(
+              onRefresh: refresh,
+              header: WeatherHeader(
+                cityName: weather.cityName,
+                onCityTap: openCities,
+                onBellTap: openAlerts,
+                alertCount: alertCount,
+              ),
+              hero: hero,
+              metrics: metrics,
+              hourly: hourly,
+              daily: daily,
             ),
-            hero: hero,
-            metrics: metrics,
-            hourly: hourly,
-            daily: daily,
-          ),
-          tablet: (_) => WeatherTabletLayout(
-            onRefresh: refresh,
-            header: wideHeader,
-            hero: hero,
-            metrics: metrics,
-            hourly: hourly,
-            daily: daily,
-          ),
-          desktop: (_) => WeatherDesktopLayout(
-            onRefresh: refresh,
-            sidebar: WeatherSidebar(
-              cityName: weather.cityName,
-              temperature: hour.temperature.round(),
-              condition: condition,
-              isNight: hour.isNight,
-              onAlertsTap: openAlerts,
+            tablet: (_) => WeatherTabletLayout(
+              onRefresh: refresh,
+              header: wideHeader,
+              hero: hero,
+              metrics: metrics,
+              hourly: hourly,
+              daily: daily,
             ),
-            header: wideHeader,
-            hero: hero,
-            metrics: metrics,
-            hourly: hourly,
-            daily: daily,
+            desktop: (_) => WeatherDesktopLayout(
+              onRefresh: refresh,
+              sidebar: WeatherSidebar(
+                cityName: weather.cityName,
+                temperature: hour.temperature.round(),
+                condition: condition,
+                isNight: hour.isNight,
+                onAlertsTap: openAlerts,
+              ),
+              header: wideHeader,
+              hero: hero,
+              metrics: metrics,
+              hourly: hourly,
+              daily: daily,
+            ),
           ),
         ),
-      ),
-    ]);
+      ],
+    );
   }
 }

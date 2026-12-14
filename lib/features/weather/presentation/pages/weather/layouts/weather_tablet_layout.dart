@@ -21,7 +21,13 @@ class WeatherTabletLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     return WeatherScrollView(
       onRefresh: onRefresh,
-      child: WeatherDashboard(header: header, hero: hero, metrics: metrics, hourly: hourly, daily: daily),
+      child: WeatherDashboard(
+        header: header,
+        hero: hero,
+        metrics: metrics,
+        hourly: hourly,
+        daily: daily,
+      ),
     );
   }
 }

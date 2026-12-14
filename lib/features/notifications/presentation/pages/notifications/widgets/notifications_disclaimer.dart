@@ -17,16 +17,20 @@ class NotificationsDisclaimer extends StatelessWidget {
             end: Alignment.bottomCenter,
             colors: [
               NotificationStyle.footerFade.withValues(alpha: 0),
-              NotificationStyle.footerFade,
+              NotificationStyle.footerFade.withValues(alpha: .96),
             ],
-            stops: const [0, .6],
+            stops: const [0, .45],
           ),
         ),
         child: const Row(
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: 8,
           children: [
-            Icon(Icons.info_outline_rounded, size: 14, color: NotificationStyle.disclaimerText),
+            Icon(
+              Icons.info_outline_rounded,
+              size: 14,
+              color: NotificationStyle.disclaimerText,
+            ),
             Flexible(
               child: Text(
                 'Based on the forecast, not official warnings.',

@@ -4,7 +4,11 @@ import 'weather_layout_metrics.dart';
 
 /// Pull-to-refresh + scrolling + responsive page padding.
 class WeatherScrollView extends StatelessWidget {
-  const WeatherScrollView({super.key, required this.onRefresh, required this.child});
+  const WeatherScrollView({
+    super.key,
+    required this.onRefresh,
+    required this.child,
+  });
 
   final Future<void> Function() onRefresh;
   final Widget child;
@@ -16,7 +20,9 @@ class WeatherScrollView extends StatelessWidget {
       backgroundColor: Colors.white,
       onRefresh: onRefresh,
       child: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+        physics: const AlwaysScrollableScrollPhysics(
+          parent: BouncingScrollPhysics(),
+        ),
         padding: context.layoutMetrics.pagePadding,
         child: child,
       ),

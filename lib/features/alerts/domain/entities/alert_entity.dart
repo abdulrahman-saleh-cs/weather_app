@@ -59,6 +59,14 @@ class AlertEntity extends Equatable {
   final DateTime stripStart;
 
   @override
-  List<Object?> get props =>
-      [type, severity, start, end, peak, extra, values, stripStart];
+  List<Object?> get props => [
+    type,
+    severity,
+    start,
+    end,
+    peak,
+    extra,
+    values,
+    stripStart,
+  ];
 }

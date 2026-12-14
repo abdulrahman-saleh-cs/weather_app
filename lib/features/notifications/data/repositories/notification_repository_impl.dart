@@ -24,7 +24,9 @@ class NotificationRepositoryImpl implements NotificationRepository {
   }
 
   @override
-  Future<Either<Failure, Unit>> saveNotifications(List<NotificationEntity> items) async {
+  Future<Either<Failure, Unit>> saveNotifications(
+    List<NotificationEntity> items,
+  ) async {
     try {
       await localDataSource.saveNotifications([
         for (final n in items) NotificationModel.fromEntity(n),

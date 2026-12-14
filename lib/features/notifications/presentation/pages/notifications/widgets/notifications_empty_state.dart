@@ -19,7 +19,11 @@ class NotificationsEmptyState extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           spacing: 10,
           children: [
-            const Icon(Icons.notifications_none_rounded, size: 56, color: Color(0xB3FFFFFF)),
+            const Icon(
+              Icons.notifications_none_rounded,
+              size: 56,
+              color: Color(0xB3FFFFFF),
+            ),
             Text(
               allClear ? 'All clear' : 'No notifications yet',
               style: const TextStyle(
@@ -34,7 +38,11 @@ class NotificationsEmptyState extends StatelessWidget {
                   ? 'Nothing to plan around in ${alerts.cityName} for the next two days.'
                   : 'When the forecast shows rain, wind, heat or anything else worth planning around, it will appear here.',
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 15, height: 22 / 15, color: Color(0xBFFFFFFF)),
+              style: const TextStyle(
+                fontSize: 15,
+                height: 22 / 15,
+                color: Color(0xBFFFFFFF),
+              ),
             ),
           ],
         ),

@@ -22,6 +22,7 @@ class HourlyForecastCard extends StatelessWidget {
   /// Index into [hours] (the full list, not the filtered one).
   final int selectedIndex;
   final ValueChanged<int> onSelected;
+
   /// Current date and time in the city (not on the phone).
   final DateTime cityNow;
   static const double _listHeight = 150;
@@ -35,9 +36,7 @@ class HourlyForecastCard extends StatelessWidget {
       for (var i = 0; i < hours.length; i++)
         if (_hourOf(hours[i]) >= nowHour) i,
     ];
-    return indexes.isEmpty
-        ? List.generate(hours.length, (i) => i)
-        : indexes;
+    return indexes.isEmpty ? List.generate(hours.length, (i) => i) : indexes;
   }
 
   /// One tappable hour. [position] is its place in the visible list.
@@ -96,13 +95,11 @@ class _HourlyHeader extends StatelessWidget {
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     children: [
       const Text('Today', style: AppTextStyles.titleLarge),
-      Text(
-        DateFormat('MMM, d').format(date),
-        style: AppTextStyles.bodyMedium,
-      ),
+      Text(DateFormat('MMM, d').format(date), style: AppTextStyles.bodyMedium),
     ],
   );
 }
+
 /// Mobile: horizontally scrolling list.
 class _ScrollableHours extends StatelessWidget {
   const _ScrollableHours({required this.itemCount, required this.itemBuilder});
@@ -111,37 +108,43 @@ class _ScrollableHours extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        height: HourlyForecastCard._listHeight,
-        child: ListView.separated(
-          clipBehavior: Clip.none,
-          scrollDirection: Axis.horizontal,
-          itemCount: itemCount,
-          separatorBuilder: (_, __) => const SizedBox(width: 8),
-          itemBuilder: (_, position) => itemBuilder(position),
-        ),
-      );
+    height: HourlyForecastCard._listHeight,
+    child: ListView.separated(
+      clipBehavior: Clip.none,
+      scrollDirection: Axis.horizontal,
+      itemCount: itemCount,
+      separatorBuilder: (_, __) => const SizedBox(width: 8),
+      itemBuilder: (_, position) => itemBuilder(position),
+    ),
+  );
 }
 
 /// Tablet / desktop: a fixed number of equal slots filling the card.
 /// Unused slots stay empty so tiles keep the same width late in the day.
 class _SpreadHours extends StatelessWidget {
-  const _SpreadHours({required this.slots, required this.itemCount, required this.itemBuilder});
+  const _SpreadHours({
+    required this.slots,
+    required this.itemCount,
+    required this.itemBuilder,
+  });
   final int slots;
   final int itemCount;
   final Widget Function(int position) itemBuilder;
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        height: HourlyForecastCard._listHeight,
-        child: Row(
-          spacing: 8,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (var position = 0; position < slots; position++)
-              Expanded(
-                child: position < itemCount ? itemBuilder(position) : const SizedBox.shrink(),
-              ),
-          ],
-        ),
-      );
+    height: HourlyForecastCard._listHeight,
+    child: Row(
+      spacing: 8,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var position = 0; position < slots; position++)
+          Expanded(
+            child: position < itemCount
+                ? itemBuilder(position)
+                : const SizedBox.shrink(),
+          ),
+      ],
+    ),
+  );
 }
