@@ -4,6 +4,7 @@ import 'package:internet_connection_checker_plus/internet_connection_checker_plu
 import 'package:weather_app/core/core.dart';
 import 'package:weather_app/features/alerts/alerts.dart';
 import 'package:weather_app/features/cities/cities.dart';
+import 'package:weather_app/features/notifications/notifications.dart';
 import 'package:weather_app/features/weather/data/data.dart';
 import 'package:weather_app/features/weather/domain/domain.dart';
 import 'package:weather_app/features/weather/presentation/manager/manager.dart';
@@ -93,6 +94,32 @@ void setUp() {
   // Data sources
   getIt.registerLazySingleton<AlertsRemoteDataSource>(
     () => AlertsRemoteDataSourceImpl(api: getIt()),
+  );
+
+  //! Features - Notifications
+
+  // Bloc
+  getIt.registerFactory<NotificationsCubit>(
+    () => NotificationsCubit(
+      getNotifications: getIt(),
+      saveNotifications: getIt(),
+      syncNotifications: getIt(),
+    ),
+  );
+
+  // Use cases
+  getIt.registerLazySingleton<GetNotifications>(() => GetNotifications(repository: getIt()));
+  getIt.registerLazySingleton<SaveNotifications>(() => SaveNotifications(repository: getIt()));
+  getIt.registerLazySingleton<SyncNotifications>(() => const SyncNotifications());
+
+  // Repository
+  getIt.registerLazySingleton<NotificationRepository>(
+    () => NotificationRepositoryImpl(localDataSource: getIt()),
+  );
+
+  // Data sources
+  getIt.registerLazySingleton<NotificationsLocalDataSource>(
+    () => NotificationsLocalDataSourceImpl(cache: getIt()),
   );
 
   //! Core

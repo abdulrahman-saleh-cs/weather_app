@@ -7,6 +7,12 @@ class WeatherCubit extends Cubit<WeatherState> {
   final GetWeather _getWeatherUseCase;
   WeatherParams? _lastParams;
 
+  /// Counts requests, so a slow old answer can never replace a newer one.
+  int _requestId = 0;
+
+  /// When the weather was last loaded successfully.
+  DateTime? _lastLoaded;
+
   WeatherCubit({required GetWeather getWeatherUseCase})
       : _getWeatherUseCase = getWeatherUseCase,
         super(WeatherInitial());
@@ -18,6 +24,7 @@ class WeatherCubit extends Cubit<WeatherState> {
     required String cityName,
   }) async {
     _lastParams = WeatherParams(lat: lat, lon: lon, cityName: cityName);
+    _lastLoaded = null; // a new city: nothing is loaded yet
     emit(WeatherLoading());
     await _load(showError: true);
   }
@@ -28,6 +35,16 @@ class WeatherCubit extends Cubit<WeatherState> {
     await _load(showError: state is! WeatherSuccess);
   }
 
+  /// Automatic refresh (the app comes back to the foreground, or a timer):
+  /// only reloads when the data is older than [maxAge], and keeps the hour the
+  /// user has selected.
+  Future<void> refreshIfStale(Duration maxAge) async {
+    if (_lastParams == null) return;
+    final last = _lastLoaded;
+    if (last != null && DateTime.now().difference(last) < maxAge) return;
+    await _load(showError: state is! WeatherSuccess, keepSelectedHour: true);
+  }
+
   /// "Retry" button on the error screen.
   Future<void> retry() async {
     final p = _lastParams;
@@ -35,13 +52,25 @@ class WeatherCubit extends Cubit<WeatherState> {
     await getWeather(lat: p.lat, lon: p.lon, cityName: p.cityName);
   }
 
-  Future<void> _load({required bool showError}) async {
+  Future<void> _load({required bool showError, bool keepSelectedHour = false}) async {
+    final id = ++_requestId;
     final result = await _getWeatherUseCase(_lastParams!);
+    // A newer request (for example another city) replaced this one.
+    if (isClosed || id != _requestId) return;
     result.fold(
       (failure) {
         if (showError) emit(WeatherFailure(failure.errMessage));
       },
-      (weather) => emit(WeatherSuccess(weather, selectedHour: _nowIndex(weather))),
+      (weather) {
+        _lastLoaded = DateTime.now();
+        final current = state;
+        final keep =
+            keepSelectedHour && current is WeatherSuccess ? current.selectedHour : null;
+        final hour = keep != null && keep < weather.hourlyForecast.length
+            ? keep
+            : _nowIndex(weather);
+        emit(WeatherSuccess(weather, selectedHour: hour));
+      },
     );
   }
 

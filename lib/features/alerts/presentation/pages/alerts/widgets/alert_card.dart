@@ -3,10 +3,18 @@ import 'package:weather_app/features/alerts/domain/entities/entities.dart';
 import '../../../mappers/alert_texts.dart';
 
 class AlertCard extends StatelessWidget {
-  const AlertCard({super.key, required this.alert, required this.now});
+  const AlertCard({
+    super.key,
+    required this.alert,
+    required this.now,
+    this.whenOverride,
+  });
 
   final AlertEntity alert;
   final DateTime now;
+
+  /// Replaces the time text (used for alerts that are already over).
+  final String? whenOverride;
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +55,7 @@ class AlertCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      alertWhen(alert, now),
+                      whenOverride ?? alertWhen(alert, now),
                       style: TextStyle(
                         fontSize: 13,
                         color: Colors.white.withValues(alpha: .68),

@@ -7,6 +7,9 @@ class AlertsCubit extends Cubit<AlertsState> {
   final GetAlerts _getAlerts;
   WeatherParams? _last;
 
+  /// When the alerts were last calculated successfully.
+  DateTime? _lastLoaded;
+
   AlertsCubit({required GetAlerts getAlerts})
       : _getAlerts = getAlerts,
         super(const AlertsState());
@@ -18,12 +21,23 @@ class AlertsCubit extends Cubit<AlertsState> {
     required String cityName,
   }) async {
     _last = WeatherParams(lat: lat, lon: lon, cityName: cityName);
+    _lastLoaded = null; // a new city: nothing is loaded yet
     emit(AlertsState(cityName: cityName));
     await _fetch();
   }
 
   /// Same city again (pull-to-refresh): keeps the current alerts visible.
   Future<void> refresh() => _fetch();
+
+  /// Automatic refresh (the app comes back to the foreground, or a timer):
+  /// only reloads when the alerts are older than [maxAge].
+  Future<void> refreshIfStale(Duration maxAge) {
+    final last = _lastLoaded;
+    if (last != null && DateTime.now().difference(last) < maxAge) {
+      return Future.value();
+    }
+    return _fetch();
+  }
 
   /// "Retry" button on the error message.
   Future<void> retry() async {
@@ -50,12 +64,15 @@ class AlertsCubit extends Cubit<AlertsState> {
           ));
         }
       },
-      (report) => emit(AlertsState(
-        status: AlertsStatus.ready,
-        cityName: params.cityName,
-        alerts: report.alerts,
-        utcOffsetSeconds: report.utcOffsetSeconds,
-      )),
+      (report) {
+        _lastLoaded = DateTime.now();
+        emit(AlertsState(
+          status: AlertsStatus.ready,
+          cityName: params.cityName,
+          alerts: report.alerts,
+          utcOffsetSeconds: report.utcOffsetSeconds,
+        ));
+      },
     );
   }
 }

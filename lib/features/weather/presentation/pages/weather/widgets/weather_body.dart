@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/core.dart';
 import 'package:weather_app/features/alerts/alerts.dart';
 import 'package:weather_app/features/cities/cities.dart';
+import 'package:weather_app/features/notifications/notifications.dart';
 import '../../../manager/manager.dart';
 import '../../../mappers/weather_ui_mapper.dart';
 import '../layouts/layouts.dart';
@@ -85,9 +86,10 @@ class _Content extends StatelessWidget {
     final daily = NextForecastCard(days: weather.dailyForecast);
     // Mouse users cannot pull to refresh, so wide layouts get a refresh button.
     final openCities = () => CitiesView.open(context);
-    final alerts = context.watch<AlertsCubit>();
-    final alertCount = alerts.state.live.length;
-    void openAlerts() => AlertsView.open(context);
+    // The bell number counts notifications the user has not seen yet.
+    final alertCount = context.select((NotificationsCubit c) => c.state.unseenCount);
+    void openAlerts() => NotificationsView.open(context);
+    final alerts = context.read<AlertsCubit>();
     // Pull-to-refresh and the refresh button reload the alerts too.
     Future<void> refresh() {
       alerts.refresh();
