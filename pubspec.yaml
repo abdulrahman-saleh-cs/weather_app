@@ -27,6 +27,8 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.7
 
 flutter:
   uses-material-design: true
@@ -35,3 +37,23 @@ flutter:
     - assets/images/weather_icons/
     - assets/icons/
     - assets/animations/
+flutter_launcher_icons:
+  image_path: "assets/icon/app_icon.png"
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  adaptive_icon_background: "assets/icon/app_icon_background.png"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  adaptive_icon_foreground_inset: 0
+  adaptive_icon_monochrome: "assets/icon/app_icon_monochrome.png"
+  web:
+    generate: true
+    image_path: "assets/icon/app_icon.png"
+    background_color: "#3F6FB5"
+    theme_color: "#3F6FB5"
+
+flutter_native_splash:
+  color: "#5F8CC7"
+  android_12:
+    color: "#5F8CC7"
+    image: assets/splash/blank.png

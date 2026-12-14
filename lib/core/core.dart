@@ -7,6 +7,7 @@ export 'errors/errors.dart';
 export 'params/params.dart';
 export 'responsive/responsive.dart';
 export 'services/services.dart';
+export 'splash/splash.dart';
 export 'theme/theme.dart';
 export 'utils/utils.dart';
 export 'weather_ui/weather_ui.dart';
