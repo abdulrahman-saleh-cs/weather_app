@@ -27,9 +27,9 @@ class CitiesView extends StatelessWidget {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          AnimatedWeatherBackground(
-            theme: themeFor(WeatherCondition.clear, DayPhase.night),
-          ),
+          // The sky of the selected city, with a light veil so the title and
+          // the search field stay readable on bright skies.
+          const SkyBackground(scrim: SkyScrim.soft),
           SafeArea(
             child: Center(
               child: ConstrainedBox(

@@ -26,7 +26,7 @@ class WeatherCubit extends Cubit<WeatherState> {
   }) async {
     _lastParams = WeatherParams(lat: lat, lon: lon, cityName: cityName);
     _lastLoaded = null; // a new city: nothing is loaded yet
-    emit(WeatherLoading());
+    emit(WeatherLoading(cityName: cityName));
     await _load(showError: true);
   }
 
@@ -63,7 +63,14 @@ class WeatherCubit extends Cubit<WeatherState> {
     if (isClosed || id != _requestId) return;
     result.fold(
       (failure) {
-        if (showError) emit(WeatherFailure(failure.errMessage));
+        if (showError) {
+          emit(
+            WeatherFailure(
+              failure.errMessage,
+              cityName: _lastParams?.cityName ?? '',
+            ),
+          );
+        }
       },
       (weather) {
         _lastLoaded = DateTime.now();

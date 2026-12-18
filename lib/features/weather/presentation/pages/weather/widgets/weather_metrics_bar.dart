@@ -1,16 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:weather_app/core/weather_ui/weather_ui.dart';
+import '../../../mappers/precipitation_kind.dart';
 import 'weather_metric_item.dart';
 
 class WeatherMetricsBar extends StatelessWidget {
   const WeatherMetricsBar({
     super.key,
     required this.precipitationChance,
+    required this.precipitationKind,
     required this.humidity,
     required this.windSpeed,
   });
 
-  final int precipitationChance;
+  /// Null when the weather service has no value ("--" is shown).
+  final int? precipitationChance;
+
+  /// What the chance is about: rain, snow, hail ...
+  final PrecipitationKind precipitationKind;
   final int humidity;
   final double windSpeed;
 
@@ -19,10 +25,10 @@ class WeatherMetricsBar extends StatelessWidget {
     spacing: 10,
     children: [
       WeatherMetricItem(
-        icon: Icons.umbrella_rounded,
-        value: '$precipitationChance%',
-        label: 'Rain',
-        color: Accent.sky,
+        icon: precipitationKind.icon,
+        value: precipitationChance == null ? '--' : '$precipitationChance%',
+        label: precipitationKind.label,
+        color: precipitationKind.color,
       ),
       WeatherMetricItem(
         icon: Icons.water_drop_rounded,

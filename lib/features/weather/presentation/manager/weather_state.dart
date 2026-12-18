@@ -10,7 +10,15 @@ abstract class WeatherState extends Equatable {
 
 class WeatherInitial extends WeatherState {}
 
-class WeatherLoading extends WeatherState {}
+class WeatherLoading extends WeatherState {
+  const WeatherLoading({this.cityName = ''});
+
+  /// The city being loaded, so the screen can show its name at once.
+  final String cityName;
+
+  @override
+  List<Object?> get props => [cityName];
+}
 
 class WeatherSuccess extends WeatherState {
   const WeatherSuccess(this.weather, {this.selectedHour = 0});
@@ -26,8 +34,11 @@ class WeatherSuccess extends WeatherState {
 
 class WeatherFailure extends WeatherState {
   final String errMessage;
-  const WeatherFailure(this.errMessage);
+
+  /// The city that could not be loaded.
+  final String cityName;
+  const WeatherFailure(this.errMessage, {this.cityName = ''});
 
   @override
-  List<Object?> get props => [errMessage];
+  List<Object?> get props => [errMessage, cityName];
 }

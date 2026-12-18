@@ -142,6 +142,8 @@ void setUp() {
   getIt.registerLazySingleton<ApiConsumer>(() => DioConsumer(dio: getIt()));
   getIt.registerLazySingleton<NetworkInfo>(() => NetworkInfoImpl(getIt()));
   getIt.registerLazySingleton<CacheHelper>(() => CacheHelper());
+  // The sky shared by every screen. One instance for the whole app.
+  getIt.registerLazySingleton<SkyCubit>(() => SkyCubit(cache: getIt()));
 
   //! External
   getIt.registerLazySingleton(() => Dio());

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:weather_app/core/weather_ui/weather_ui.dart';
-import 'notification_style.dart';
+import 'package:weather_app/core/sky/sky.dart';
 
-/// The animated night sky with a dark scrim on top, so the stars no longer
-/// cut into the text. The [child] is drawn above both.
+/// The sky of the selected city with a stronger dark veil on top, so the
+/// section headers and the title stay readable even on a bright sky. The cards
+/// are nearly solid and do not depend on it. The [child] is drawn above both.
 class NotificationsBackdrop extends StatelessWidget {
   const NotificationsBackdrop({super.key, required this.child});
 
@@ -14,21 +14,7 @@ class NotificationsBackdrop extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        AnimatedWeatherBackground(
-          theme: themeFor(WeatherCondition.clear, DayPhase.night),
-        ),
-        const DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                NotificationStyle.scrimTop,
-                NotificationStyle.scrimBottom,
-              ],
-            ),
-          ),
-        ),
+        const SkyBackground(scrim: SkyScrim.strong),
         child,
       ],
     );

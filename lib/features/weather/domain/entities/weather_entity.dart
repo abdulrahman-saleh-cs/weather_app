@@ -11,7 +11,7 @@ class WeatherEntity extends Equatable {
   final double tempMin;
   final int humidity;
   final double windSpeed;
-  final int rainChance;
+  final int? rainChance; // null when the weather service has no value
   final List<HourlyForecastEntity> hourlyForecast;
   final List<DailyForecastEntity> dailyForecast;
   final int weatherCode;

@@ -32,8 +32,23 @@ List<AlertEntity> forecastAlerts(DateTime now, HourlySeries s) {
   int? code(int i) => f('weather_code', i)?.round();
   double? temp(int i) => f('temperature_2m', i);
   double? gust(int i) => _maxOf(f('wind_gusts_10m', i), f('wind_speed_10m', i));
-  double rain(int i) => f('precipitation', i) ?? 0;
-  bool wet(int i) => rain(i) > 0.1 || (f('snowfall', i) ?? 0) > 0;
+
+  // Everything that falls: rain, showers and snow (as water).
+  double precipitation(int i) => f('precipitation', i) ?? 0;
+
+  // Liquid rain only. "precipitation" also counts snow, so using it for the
+  // rain alerts made "Heavy rain" and "Lots of rain" fire during snowfall.
+  double rain(int i) {
+    final liquid = f('rain', i);
+    final showers = f('showers', i);
+    if (liquid != null || showers != null) return (liquid ?? 0) + (showers ?? 0);
+    // No rain figures for this hour: when it snows none of it is rain,
+    // otherwise all of it is.
+    return (f('snowfall', i) ?? 0) > 0 ? 0 : precipitation(i);
+  }
+
+  // Wet roads, of any kind (this one is meant to include snow).
+  bool wet(int i) => precipitation(i) > 0.1 || (f('snowfall', i) ?? 0) > 0;
 
   double rainLast24h(int i) {
     var sum = 0.0;

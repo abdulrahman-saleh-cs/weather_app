@@ -35,7 +35,7 @@ class WeatherModel extends WeatherEntity {
       tempMin: (daily['temperature_2m_min'][0] as num).toDouble(),
       humidity: (current['relative_humidity_2m'] as num).toInt(),
       windSpeed: (current['wind_speed_10m'] as num).toDouble(),
-      rainChance: (daily['precipitation_probability_max'][0] as num).toInt(),
+      rainChance: _firstInt(daily['precipitation_probability_max']),
       hourlyForecast: _parseHourly(hourly, current),
       dailyForecast: _parseDaily(daily),
       weatherCode: current['weather_code'] as int,
@@ -48,6 +48,15 @@ class WeatherModel extends WeatherEntity {
           (json['utc_offset_seconds'] as num?)?.toInt() ??
           DateTime.now().timeZoneOffset.inSeconds,
     );
+  }
+
+  /// The first value of a list from the weather service as a whole number, or
+  /// null when there is none. The chance of precipitation can be left empty
+  /// for some places, and that must not break the whole screen.
+  static int? _firstInt(dynamic list) {
+    if (list is! List || list.isEmpty) return null;
+    final value = list.first;
+    return value is num ? value.toInt() : null;
   }
 
   static String _mapWeatherCodeToCondition(int code) {

@@ -6,68 +6,76 @@ import 'package:weather_app/features/alerts/alerts.dart';
 import 'package:weather_app/features/cities/cities.dart';
 import 'package:weather_app/features/notifications/notifications.dart';
 import '../../../manager/manager.dart';
+import '../../../mappers/precipitation_kind.dart';
+import '../../../mappers/weather_sky.dart';
 import '../../../mappers/weather_ui_mapper.dart';
 import '../layouts/layouts.dart';
 import 'current_weather_section.dart';
 import 'hourly_forecast_card.dart';
 import 'next_forecast_card.dart';
+import 'weather_error_view.dart';
 import 'weather_header.dart';
 import 'weather_metrics_bar.dart';
+import 'weather_skeleton.dart';
 
 class WeatherBody extends StatelessWidget {
   const WeatherBody({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<WeatherCubit, WeatherState>(
-      builder: (context, state) {
-        if (state is WeatherSuccess) return _Content(state: state);
-
-        // Loading / error / initial: night background + message.
-        return Stack(
-          fit: StackFit.expand,
-          children: [
-            AnimatedWeatherBackground(
-              theme: themeFor(WeatherCondition.clear, DayPhase.night),
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        // One sky for the whole screen. It is never rebuilt when the state
+        // changes, so a new city or hour morphs it instead of cutting.
+        const SkyBackground(),
+        BlocListener<WeatherCubit, WeatherState>(
+          // Tell every screen which sky to paint: the selected hour of the city.
+          listenWhen: (_, current) => current is WeatherSuccess,
+          listener: (context, state) {
+            final sky = skyFor(state as WeatherSuccess);
+            context.read<SkyCubit>().show(
+              sky.condition,
+              sky.phase,
+              remember: sky.isNow,
+            );
+          },
+          child: BlocBuilder<WeatherCubit, WeatherState>(
+            builder: (context, state) => AnimatedSwitcher(
+              duration: const Duration(milliseconds: 350),
+              layoutBuilder: (current, previous) => Stack(
+                fit: StackFit.expand,
+                children: [...previous, if (current != null) current],
+              ),
+              child: switch (state) {
+                final WeatherSuccess success => _Content(
+                  key: const ValueKey('content'),
+                  state: success,
+                ),
+                final WeatherFailure failure => WeatherErrorView(
+                  key: const ValueKey('error'),
+                  message: failure.errMessage,
+                  cityName: failure.cityName,
+                ),
+                final WeatherLoading loading => WeatherSkeleton(
+                  key: const ValueKey('skeleton'),
+                  cityName: loading.cityName,
+                ),
+                _ => const WeatherSkeleton(
+                  key: ValueKey('skeleton'),
+                  cityName: '',
+                ),
+              },
             ),
-            Center(
-              child: state is WeatherFailure
-                  ? Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(
-                          Icons.cloud_off_rounded,
-                          size: 64,
-                          color: Colors.white70,
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          state.errMessage,
-                          textAlign: TextAlign.center,
-                          style: AppTextStyles.bodyMedium,
-                        ),
-                        const SizedBox(height: 16),
-                        FilledButton.icon(
-                          style: FilledButton.styleFrom(
-                            backgroundColor: Accent.coral,
-                          ),
-                          onPressed: context.read<WeatherCubit>().retry,
-                          icon: const Icon(Icons.refresh_rounded),
-                          label: const Text('Retry'),
-                        ),
-                      ],
-                    )
-                  : const CircularProgressIndicator(color: Colors.white),
-            ),
-          ],
-        );
-      },
+          ),
+        ),
+      ],
     );
   }
 }
 
 class _Content extends StatelessWidget {
-  const _Content({required this.state});
+  const _Content({super.key, required this.state});
   final WeatherSuccess state;
 
   @override
@@ -76,13 +84,8 @@ class _Content extends StatelessWidget {
     final hour = weather.hourlyForecast[state.selectedHour];
     final cubit = context.read<WeatherCubit>();
 
-    // Wind is only known for "now", so only the current hour can become "windy".
-    final nowHour = weather.cityNow.hour;
-    final isNowSelected = hourOf(hour.time) == nowHour;
-    final condition = hour.conditionAt(
-      windKmh: isNowSelected ? weather.windSpeed : 0,
-    );
-    final theme = themeFor(condition, hour.phase);
+    // The look of the selected hour (the same one the sky is showing).
+    final condition = skyFor(state).condition;
 
     // Sections are built once; each layout only decides where they go.
     final hero = CurrentWeatherSection(
@@ -92,8 +95,14 @@ class _Content extends StatelessWidget {
       maxDegree: weather.tempMax.round(),
       minDegree: weather.tempMin.round(),
     );
+    // The chance is the day's highest, so the tile names what the DAY brings
+    // (rain, snow, hail ...), not what falls this minute.
+    final dayCode = weather.dailyForecast.isNotEmpty
+        ? weather.dailyForecast.first.weatherCode
+        : weather.weatherCode;
     final metrics = WeatherMetricsBar(
       precipitationChance: weather.rainChance,
+      precipitationKind: precipitationKindFor(kDebugWeatherCode ?? dayCode),
       humidity: weather.humidity,
       windSpeed: weather.windSpeed,
     );
@@ -126,11 +135,8 @@ class _Content extends StatelessWidget {
       alertCount: alertCount,
     );
 
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        AnimatedWeatherBackground(theme: theme),
-        SafeArea(
+    // The sky is painted by WeatherBody, behind this.
+    return SafeArea(
           child: ResponsiveBuilder(
             mobile: (_) => WeatherMobileLayout(
               onRefresh: refresh,
@@ -169,8 +175,6 @@ class _Content extends StatelessWidget {
               daily: daily,
             ),
           ),
-        ),
-      ],
     );
   }
 }

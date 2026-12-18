@@ -16,8 +16,8 @@ class AlertsRemoteDataSourceImpl implements AlertsRemoteDataSource {
 
   static const _forecastHourly =
       'temperature_2m,weather_code,is_day,apparent_temperature,'
-      'precipitation_probability,precipitation,snowfall,wind_speed_10m,'
-      'wind_gusts_10m,uv_index,visibility,pressure_msl,cape';
+      'precipitation_probability,precipitation,rain,showers,snowfall,'
+      'wind_speed_10m,wind_gusts_10m,uv_index,visibility,pressure_msl,cape';
 
   @override
   Future<AlertSourcesModel> getSources({
