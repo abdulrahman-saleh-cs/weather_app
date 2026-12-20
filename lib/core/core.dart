@@ -6,6 +6,7 @@ export 'databases/databases.dart';
 export 'errors/errors.dart';
 export 'location/location.dart';
 export 'params/params.dart';
+export 'platform/platform.dart';
 export 'responsive/responsive.dart';
 export 'services/services.dart';
 export 'sky/sky.dart';

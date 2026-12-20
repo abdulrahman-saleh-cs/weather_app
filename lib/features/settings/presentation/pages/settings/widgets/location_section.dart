@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:weather_app/core/platform/platform.dart';
 import '../../../manager/manager.dart';
 import 'settings_row.dart';
 import 'settings_section.dart';
@@ -86,13 +87,10 @@ class _Locating extends StatelessWidget {
     width: 52,
     height: 32,
     child: Center(
-      child: SizedBox(
-        width: 20,
-        height: 20,
-        child: CircularProgressIndicator(
-          strokeWidth: 2.2,
-          color: SettingsStyle.valueText,
-        ),
+      child: AdaptiveSpinner(
+        size: 20,
+        strokeWidth: 2.2,
+        color: SettingsStyle.valueText,
       ),
     ),
   );

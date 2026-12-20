@@ -1,9 +1,12 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:weather_app/core/platform/platform.dart';
 import 'settings_style.dart';
 
 /// A small two-button dialog in the look of the settings screen. Returns `true`
 /// when the user taps the confirm button, `false` on cancel, `null` when it is
-/// dismissed. With [destructive] the confirm button is red.
+/// dismissed. With [destructive] the confirm button is red. On iPhones it is
+/// the standard iOS alert; on Android it is the custom dialog below.
 Future<bool?> showSettingsConfirmDialog(
   BuildContext context, {
   required String title,
@@ -12,6 +15,28 @@ Future<bool?> showSettingsConfirmDialog(
   required String confirmLabel,
   bool destructive = false,
 }) {
+  if (useIosStyle(context)) {
+    return showCupertinoDialog<bool>(
+      context: context,
+      barrierDismissible: true,
+      builder: (dialogContext) => CupertinoAlertDialog(
+        title: Text(title),
+        content: Text(message),
+        actions: [
+          CupertinoDialogAction(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(cancelLabel),
+          ),
+          CupertinoDialogAction(
+            isDefaultAction: !destructive,
+            isDestructiveAction: destructive,
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(confirmLabel),
+          ),
+        ],
+      ),
+    );
+  }
   return showDialog<bool>(
     context: context,
     builder: (_) => _ConfirmDialog(

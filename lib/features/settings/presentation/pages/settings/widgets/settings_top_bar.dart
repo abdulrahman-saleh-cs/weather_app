@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:weather_app/core/platform/platform.dart';
 import 'settings_style.dart';
 
 /// Back button and the title.
@@ -12,7 +13,10 @@ class SettingsTopBar extends StatelessWidget {
         IconButton(
           tooltip: 'Back',
           onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.chevron_left_rounded, size: 26),
+          icon: Icon(
+            adaptiveBackIcon(context, material: Icons.chevron_left_rounded),
+            size: 26,
+          ),
           color: Colors.white,
           style: IconButton.styleFrom(
             fixedSize: const Size(44, 44),

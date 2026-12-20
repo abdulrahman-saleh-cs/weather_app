@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:weather_app/core/platform/platform.dart';
 import '../../../manager/manager.dart';
 import 'notification_style.dart';
 
@@ -14,7 +15,7 @@ class NotificationsTopBar extends StatelessWidget {
         IconButton(
           tooltip: 'Back',
           onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.arrow_back_rounded, size: 22),
+          icon: Icon(adaptiveBackIcon(context), size: 22),
           color: Colors.white,
           style: IconButton.styleFrom(
             fixedSize: const Size(44, 44),

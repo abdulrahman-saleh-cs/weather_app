@@ -1,15 +1,28 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:weather_app/core/platform/platform.dart';
 import 'package:weather_app/features/alerts/alerts.dart';
 import 'package:weather_app/features/notifications/domain/domain.dart';
 import '../../../mappers/notification_texts.dart';
 import 'notification_style.dart';
 
 /// Opens the full alert card (details, hourly strip and advice) for one
-/// notification.
+/// notification. iPhones get the iOS popup sheet (slides up over a dimmed
+/// screen); Android keeps the Material bottom sheet.
 Future<void> showNotificationDetails(
   BuildContext context,
   NotificationEntity item,
 ) {
+  if (useIosStyle(context)) {
+    return showCupertinoModalPopup<void>(
+      context: context,
+      // The popup has no Material around it, which the texts need.
+      builder: (_) => Material(
+        type: MaterialType.transparency,
+        child: _DetailSheet(item: item),
+      ),
+    );
+  }
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,

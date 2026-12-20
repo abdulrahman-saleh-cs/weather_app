@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:weather_app/core/platform/platform.dart';
 import 'package:weather_app/core/sky/sky.dart';
 import 'package:weather_app/features/alerts/alerts.dart';
 import 'package:weather_app/features/location/location.dart';
@@ -88,17 +89,13 @@ class _SettingsViewState extends State<SettingsView> {
     }
   }
 
-  void _say(String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(message),
-          behavior: SnackBarBehavior.floating,
-          backgroundColor: SettingsStyle.dialogFill,
-        ),
-      );
-  }
+  /// A short message: a small alert on iPhones, a snack bar on Android.
+  void _say(String message) => showAdaptiveMessage(
+    context,
+    message,
+    title: 'Location',
+    snackBarColor: SettingsStyle.dialogFill,
+  );
 
   @override
   Widget build(BuildContext context) {

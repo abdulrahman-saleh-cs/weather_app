@@ -51,9 +51,7 @@ class AlertsView extends StatelessWidget {
                         child: BlocBuilder<AlertsCubit, AlertsState>(
                           builder: (context, state) => switch (state.status) {
                             AlertsStatus.loading => const Center(
-                              child: CircularProgressIndicator(
-                                color: Colors.white,
-                              ),
+                              child: AdaptiveSpinner(),
                             ),
                             AlertsStatus.failed => _Failed(
                               message: state.errMessage,
@@ -84,10 +82,14 @@ class _TopBar extends StatelessWidget {
     children: [
       GestureDetector(
         onTap: onBack,
-        child: const GlassCard(
+        child: GlassCard(
           radius: 99,
-          padding: EdgeInsets.all(10),
-          child: Icon(Icons.arrow_back_rounded, color: Colors.white, size: 22),
+          padding: const EdgeInsets.all(10),
+          child: Icon(
+            adaptiveBackIcon(context),
+            color: Colors.white,
+            size: 22,
+          ),
         ),
       ),
       const SizedBox(width: 14),

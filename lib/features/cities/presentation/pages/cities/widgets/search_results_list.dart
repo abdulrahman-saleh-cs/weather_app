@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:weather_app/core/platform/platform.dart';
 import 'package:weather_app/features/cities/domain/domain.dart';
 import 'package:weather_app/features/settings/settings.dart';
 import '../../../manager/manager.dart';
@@ -26,9 +27,7 @@ class SearchResultsList extends StatelessWidget {
           case SearchStatus.idle:
             return const _Message('Type at least 2 letters');
           case SearchStatus.loading:
-            return const Center(
-              child: CircularProgressIndicator(color: Colors.white),
-            );
+            return const Center(child: AdaptiveSpinner());
           case SearchStatus.failure:
             return _Message(state.errorMessage);
           case SearchStatus.success:
