@@ -154,6 +154,7 @@ void setUp() {
       getCurrentLocation: getIt(),
       requestCurrentLocation: getIt(),
       openLocationSettings: getIt(),
+      checkLocationAccess: getIt(),
     ),
   );
 
@@ -201,6 +202,9 @@ void setUp() {
   );
   getIt.registerLazySingleton<RequestCurrentLocation>(
     () => RequestCurrentLocation(repository: getIt()),
+  );
+  getIt.registerLazySingleton<CheckLocationAccess>(
+    () => CheckLocationAccess(repository: getIt()),
   );
   getIt.registerLazySingleton<OpenLocationSettings>(
     () => OpenLocationSettings(repository: getIt()),

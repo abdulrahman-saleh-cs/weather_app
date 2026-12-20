@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/features/alerts/alerts.dart';
+import 'package:weather_app/features/settings/settings.dart';
 import '../../../manager/manager.dart';
 
 /// Keeps the screen fresh without pull-to-refresh: when the app comes back to
@@ -35,7 +36,10 @@ class _AutoRefreshState extends State<AutoRefresh> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) _refreshIfStale();
+    if (state != AppLifecycleState.resumed) return;
+    // The location permission may have been changed in the phone's settings.
+    context.read<SettingsCubit>().recheckLocationPermission();
+    _refreshIfStale();
   }
 
   void _refreshIfStale() {

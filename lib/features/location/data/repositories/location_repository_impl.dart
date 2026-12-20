@@ -24,6 +24,26 @@ class LocationRepositoryImpl implements LocationRepository {
   Future<LocationResult> requestCurrentLocation() => _locate(ask: true);
 
   @override
+  Future<LocationAccess> checkAccess() async {
+    try {
+      // Location turned off for the whole phone is temporary: not a refusal.
+      if (!await service.isServiceEnabled()) {
+        return LocationAccess.serviceDisabled;
+      }
+      final permission = await service.checkPermission();
+      debugPrint('[location] permission re-check: $permission');
+      return switch (permission) {
+        DevicePermission.granted => LocationAccess.granted,
+        DevicePermission.denied => LocationAccess.denied,
+        DevicePermission.deniedForever => LocationAccess.deniedForever,
+      };
+    } catch (error) {
+      debugPrint('[location] could not re-check the permission: $error');
+      return LocationAccess.failed;
+    }
+  }
+
+  @override
   Future<bool> openAppSettings() async {
     try {
       return await service.openAppSettings();

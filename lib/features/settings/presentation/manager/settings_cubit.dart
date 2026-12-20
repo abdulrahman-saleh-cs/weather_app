@@ -18,6 +18,7 @@ class SettingsCubit extends Cubit<SettingsState> {
   final GetCurrentLocation _getCurrentLocation;
   final RequestCurrentLocation _requestCurrentLocation;
   final OpenLocationSettings _openLocationSettings;
+  final CheckLocationAccess _checkLocationAccess;
 
   SettingsCubit({
     required GetSettings getSettings,
@@ -29,6 +30,7 @@ class SettingsCubit extends Cubit<SettingsState> {
     required GetCurrentLocation getCurrentLocation,
     required RequestCurrentLocation requestCurrentLocation,
     required OpenLocationSettings openLocationSettings,
+    required CheckLocationAccess checkLocationAccess,
   }) : _saveSettings = saveSettings,
        _saveLastUpdated = saveLastUpdated,
        _clearCachedData = clearCachedData,
@@ -36,6 +38,7 @@ class SettingsCubit extends Cubit<SettingsState> {
        _getCurrentLocation = getCurrentLocation,
        _requestCurrentLocation = requestCurrentLocation,
        _openLocationSettings = openLocationSettings,
+       _checkLocationAccess = checkLocationAccess,
        super(_initialState(getSettings, getLastUpdated));
 
   /// The saved values. When a location step is due at start-up, the state says
@@ -166,6 +169,26 @@ class SettingsCubit extends Cubit<SettingsState> {
     );
     await _saveSettings(next);
     return LocationAccess.granted;
+  }
+
+  /// The app came back to the foreground. If "Use current location" is on but
+  /// the permission was taken away in the phone's settings meanwhile, the
+  /// switch goes off and the app returns to the selected city. Shows no dialog
+  /// and does not read the position. Location services being off is temporary,
+  /// so the switch stays on then.
+  Future<void> recheckLocationPermission() async {
+    if (!state.settings.useCurrentLocation || state.locating) return;
+    if (state.startupPending) return;
+
+    final access = await _checkLocationAccess();
+    if (isClosed) return;
+    // The user may have changed the switch while the check ran.
+    if (!state.settings.useCurrentLocation || state.locating) return;
+
+    if (access == LocationAccess.denied ||
+        access == LocationAccess.deniedForever) {
+      await disableCurrentLocation();
+    }
   }
 
   /// The user turned "Use current location" OFF, or picked a city by hand. The

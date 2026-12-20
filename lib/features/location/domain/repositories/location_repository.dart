@@ -7,6 +7,10 @@ abstract class LocationRepository {
   /// Asks for permission when it can still be asked, then reads the position.
   Future<LocationResult> requestCurrentLocation();
 
+  /// Only checks that location can still be used: no dialog and no position
+  /// read. [LocationAccess.granted] here carries no location.
+  Future<LocationAccess> checkAccess();
+
   /// Opens this app's page in the phone's settings.
   Future<bool> openAppSettings();
 }
