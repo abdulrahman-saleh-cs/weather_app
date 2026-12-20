@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/sky/sky.dart';
 import 'package:weather_app/features/alerts/alerts.dart';
+import 'package:weather_app/features/location/location.dart';
 import 'package:weather_app/features/notifications/notifications.dart';
 import 'package:weather_app/features/weather/weather.dart';
 import '../../manager/manager.dart';
@@ -54,6 +55,51 @@ class _SettingsViewState extends State<SettingsView> {
     context.read<WeatherCubit>().refresh();
   }
 
+  /// The switch was tapped. Turning it off is immediate; turning it on checks
+  /// the permission first, and says why when it cannot be turned on.
+  Future<void> _onLocationChanged(bool on) async {
+    final cubit = context.read<SettingsCubit>();
+    if (!on) {
+      cubit.disableCurrentLocation();
+      return;
+    }
+    final access = await cubit.enableCurrentLocation();
+    if (!mounted) return;
+    switch (access) {
+      case LocationAccess.granted:
+        break; // the home screen is already loading the new weather
+      case LocationAccess.deniedForever:
+        final open = await showSettingsConfirmDialog(
+          context,
+          title: 'Location is turned off for this app',
+          message:
+              'To show the weather where you are, allow location for this '
+              'app in your phone settings.',
+          cancelLabel: 'Not now',
+          confirmLabel: 'Open Settings',
+        );
+        if (open == true) await cubit.openAppSettings();
+      case LocationAccess.denied:
+        _say('Location permission was denied, so the switch stays off.');
+      case LocationAccess.serviceDisabled:
+        _say('Location services are off. Turn them on and try again.');
+      case LocationAccess.failed:
+        _say('Could not find your location. Check your signal and try again.');
+    }
+  }
+
+  void _say(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(message),
+          behavior: SnackBarBehavior.floating,
+          backgroundColor: SettingsStyle.dialogFill,
+        ),
+      );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -79,7 +125,10 @@ class _SettingsViewState extends State<SettingsView> {
                         children: [
                           const UnitsSection(),
                           const SizedBox(height: 20),
-                          LocationSection(onClearTap: _confirmClear),
+                          LocationSection(
+                            onLocationChanged: _onLocationChanged,
+                            onClearTap: _confirmClear,
+                          ),
                           const SizedBox(height: 20),
                           NotificationsSection(
                             onOpenNotifications: () =>

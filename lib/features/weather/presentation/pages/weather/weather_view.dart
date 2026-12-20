@@ -4,9 +4,54 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/features/alerts/alerts.dart';
 import 'package:weather_app/features/cities/cities.dart';
 import 'package:weather_app/features/notifications/notifications.dart';
+import 'package:weather_app/features/settings/settings.dart';
 import 'package:weather_app/features/weather/weather.dart';
 import 'package:weather_app/core/services/services.dart';
 import 'widgets/auto_refresh.dart';
+
+/// The place whose weather the home screen shows.
+typedef _Place = ({double lat, double lon, String name});
+
+/// The label of the phone's position (there is no street or city lookup yet).
+const _currentLocationName = 'Current location';
+
+/// - While the start-up location step is running: `null` (wait, so the home
+///   screen never shows one city and then jumps to another).
+/// - "Use current location" on and a position known: the phone's position.
+/// - Otherwise: the selected city (`null` until the saved cities are loaded).
+_Place? _placeFor(SettingsState settings, CityEntity? selected) {
+  if (settings.startupPending) return null;
+  final gps = settings.settings.useCurrentLocation
+      ? settings.deviceLocation
+      : null;
+  if (gps != null) {
+    return (
+      lat: gps.latitude,
+      lon: gps.longitude,
+      name: _currentLocationName,
+    );
+  }
+  if (selected == null) return null;
+  return (lat: selected.latitude, lon: selected.longitude, name: selected.name);
+}
+
+void _showPlace(BuildContext context) {
+  final place = _placeFor(
+    context.read<SettingsCubit>().state,
+    context.read<CitiesCubit>().state.selected,
+  );
+  if (place == null) return;
+  context.read<WeatherCubit>().getWeather(
+    lat: place.lat,
+    lon: place.lon,
+    cityName: place.name,
+  );
+  context.read<AlertsCubit>().load(
+    lat: place.lat,
+    lon: place.lon,
+    cityName: place.name,
+  );
+}
 
 class WeatherView extends StatelessWidget {
   const WeatherView({super.key});
@@ -25,25 +70,28 @@ class WeatherView extends StatelessWidget {
       ],
       child: MultiBlocListener(
         listeners: [
-          // Whenever the selected city changes (first load, or picked by the
-          // user), load the weather for it.
+          // Whenever the place on screen changes (the selected city, or the
+          // phone's position), load the weather for it. Both listeners ask the
+          // same question, `_placeFor`, so a change that does not move the
+          // place (a city picked while the GPS is on) loads nothing.
           BlocListener<CitiesCubit, CitiesState>(
             listenWhen: (previous, current) =>
-                current.selected != null &&
-                previous.selected != current.selected,
-            listener: (context, state) {
-              final city = state.selected!;
-              context.read<WeatherCubit>().getWeather(
-                lat: city.latitude,
-                lon: city.longitude,
-                cityName: city.name,
-              );
-              context.read<AlertsCubit>().load(
-                lat: city.latitude,
-                lon: city.longitude,
-                cityName: city.name,
-              );
-            },
+                _placeFor(
+                  context.read<SettingsCubit>().state,
+                  previous.selected,
+                ) !=
+                _placeFor(context.read<SettingsCubit>().state, current.selected),
+            listener: (context, _) => _showPlace(context),
+          ),
+          BlocListener<SettingsCubit, SettingsState>(
+            // Only what can move the place (CitiesCubit is not readable from
+            // here, so `_showPlace` does the rest with the real selected city).
+            listenWhen: (previous, current) =>
+                previous.startupPending != current.startupPending ||
+                previous.settings.useCurrentLocation !=
+                    current.settings.useCurrentLocation ||
+                previous.deviceLocation != current.deviceLocation,
+            listener: (context, _) => _showPlace(context),
           ),
           // Whenever the alerts of a city are (re)calculated, update the
           // notifications: add the new ones, mark the finished ones.

@@ -23,6 +23,7 @@ dependencies:
   intl: ^0.20.3
   lottie: ^3.7.0
   package_info_plus: ^10.2.2
+  geolocator: ^14.1.2
 
 dev_dependencies:
   flutter_test:

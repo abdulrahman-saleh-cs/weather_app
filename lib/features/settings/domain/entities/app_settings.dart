@@ -55,14 +55,20 @@ class AppSettings extends Equatable {
     this.language = AppLanguage.english,
     this.useCurrentLocation = false,
     this.weatherAlertsEnabled = true,
+    this.hasAskedLocationOnFirstLaunch = false,
   });
 
   final TemperatureUnit temperatureUnit;
   final WindSpeedUnit windSpeedUnit;
   final AppLanguage language;
 
-  /// Saved only for now. Reading the phone's location comes later.
+  /// The weather of the phone's position instead of the selected city. Only
+  /// ever `true` after the position was read once with permission.
   final bool useCurrentLocation;
+
+  /// The location permission is asked on its own once, at the very first
+  /// launch. After that it is only asked when the user turns the switch on.
+  final bool hasAskedLocationOnFirstLaunch;
 
   /// Saved only for now. Push notifications come later; while this is off the
   /// bell on the home screen does nothing and shows no number.
@@ -74,12 +80,15 @@ class AppSettings extends Equatable {
     AppLanguage? language,
     bool? useCurrentLocation,
     bool? weatherAlertsEnabled,
+    bool? hasAskedLocationOnFirstLaunch,
   }) => AppSettings(
     temperatureUnit: temperatureUnit ?? this.temperatureUnit,
     windSpeedUnit: windSpeedUnit ?? this.windSpeedUnit,
     language: language ?? this.language,
     useCurrentLocation: useCurrentLocation ?? this.useCurrentLocation,
     weatherAlertsEnabled: weatherAlertsEnabled ?? this.weatherAlertsEnabled,
+    hasAskedLocationOnFirstLaunch:
+        hasAskedLocationOnFirstLaunch ?? this.hasAskedLocationOnFirstLaunch,
   );
 
   @override
@@ -89,5 +98,6 @@ class AppSettings extends Equatable {
     language,
     useCurrentLocation,
     weatherAlertsEnabled,
+    hasAskedLocationOnFirstLaunch,
   ];
 }

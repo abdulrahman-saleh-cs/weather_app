@@ -20,13 +20,21 @@ class CityEntity {
   });
 
   /// City shown on first launch, before the user picks one.
-  static const defaultCity = CityEntity(
-    name: 'Benghazi',
-    country: 'Libya',
-    countryCode: 'LY',
-    region: 'Banghazi',
-    latitude: 32.11486,
-    longitude: 20.06859,
+  // static const defaultCity = CityEntity(
+  //   name: 'Benghazi',
+  //   country: 'Libya',
+  //   countryCode: 'LY',
+  //   region: 'Banghazi',
+  //   latitude: 32.11486,
+  //   longitude: 20.06859,
+  // );
+static const defaultCity = CityEntity(
+    name: 'Rome',
+    country: 'Italy',
+    countryCode: 'IT',
+    region: 'Lazio',
+    latitude: 41.90278,
+    longitude: 12.49637,
   );
 
   /// "Region, Country" without empty parts.

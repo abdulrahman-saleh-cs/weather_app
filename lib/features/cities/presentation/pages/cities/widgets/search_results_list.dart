@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/features/cities/domain/domain.dart';
+import 'package:weather_app/features/settings/settings.dart';
 import '../../../manager/manager.dart';
 import 'city_tile.dart';
 
@@ -69,9 +70,13 @@ class _Results extends StatelessWidget {
       best: best,
       saved: saved.contains(city),
       showDivider: !last,
-      onTap: () {
-        context.read<CitiesCubit>().choose(city);
+      onTap: () async {
+        final settings = context.read<SettingsCubit>();
+        final chosen = context.read<CitiesCubit>().choose(city);
         onCityChosen();
+        // A city picked by hand replaces "Use current location".
+        await chosen;
+        settings.disableCurrentLocation();
       },
     );
   }

@@ -7,6 +7,7 @@ class AppSettingsModel extends AppSettings {
     super.language,
     super.useCurrentLocation,
     super.weatherAlertsEnabled,
+    super.hasAskedLocationOnFirstLaunch,
   });
 
   factory AppSettingsModel.fromEntity(AppSettings e) => AppSettingsModel(
@@ -15,6 +16,7 @@ class AppSettingsModel extends AppSettings {
     language: e.language,
     useCurrentLocation: e.useCurrentLocation,
     weatherAlertsEnabled: e.weatherAlertsEnabled,
+    hasAskedLocationOnFirstLaunch: e.hasAskedLocationOnFirstLaunch,
   );
 
   /// Every field is optional: a missing or unknown value becomes its default,
@@ -35,6 +37,9 @@ class AppSettingsModel extends AppSettings {
       weatherAlertsEnabled:
           json['weatherAlertsEnabled'] as bool? ??
           defaults.weatherAlertsEnabled,
+      hasAskedLocationOnFirstLaunch:
+          json['hasAskedLocationOnFirstLaunch'] as bool? ??
+          defaults.hasAskedLocationOnFirstLaunch,
     );
   }
 
@@ -44,5 +49,6 @@ class AppSettingsModel extends AppSettings {
     'language': language.name,
     'useCurrentLocation': useCurrentLocation,
     'weatherAlertsEnabled': weatherAlertsEnabled,
+    'hasAskedLocationOnFirstLaunch': hasAskedLocationOnFirstLaunch,
   };
 }

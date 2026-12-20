@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:weather_app/features/settings/settings.dart';
 import '../../../manager/manager.dart';
 import 'saved_city_card.dart';
 import 'swipe_to_delete.dart';
@@ -33,9 +34,13 @@ class SavedCitiesList extends StatelessWidget {
                 city: city,
                 weather: state.weather[city],
                 selected: isSelected,
-                onTap: () {
-                  context.read<CitiesCubit>().choose(city);
+                onTap: () async {
+                  final settings = context.read<SettingsCubit>();
+                  final chosen = context.read<CitiesCubit>().choose(city);
                   onCityChosen();
+                  // A city picked by hand replaces "Use current location".
+                  await chosen;
+                  settings.disableCurrentLocation();
                 },
               ),
             );

@@ -8,10 +8,19 @@ import 'settings_style.dart';
 import 'settings_switch.dart';
 
 /// "Use current location", "Last updated" and the button that clears the
-/// cached weather. The button only reports a tap; the screen asks to confirm.
+/// cached weather. The section only reports taps; the screen checks the
+/// permission, shows messages and asks to confirm.
 class LocationSection extends StatelessWidget {
-  const LocationSection({super.key, required this.onClearTap});
+  const LocationSection({
+    super.key,
+    required this.onLocationChanged,
+    required this.onClearTap,
+  });
 
+  /// The switch was turned on (`true`) or off (`false`). The switch itself
+  /// only changes when the settings change, so a refused permission leaves it
+  /// off.
+  final ValueChanged<bool> onLocationChanged;
   final VoidCallback onClearTap;
 
   @override
@@ -19,6 +28,7 @@ class LocationSection extends StatelessWidget {
     final useLocation = context.select(
       (SettingsCubit c) => c.state.settings.useCurrentLocation,
     );
+    final locating = context.select((SettingsCubit c) => c.state.locating);
     final lastUpdated = context.select((SettingsCubit c) => c.state.lastUpdated);
     return SettingsSection(
       title: 'Location & cache',
@@ -26,10 +36,11 @@ class LocationSection extends StatelessWidget {
         SettingsRow(
           title: 'Use current location',
           subtitle: 'Shows the weather where you are. Asks for permission once.',
-          trailing: SettingsSwitch(
-            value: useLocation,
-            onChanged: context.read<SettingsCubit>().setUseCurrentLocation,
-          ),
+          // While the position is being read the switch is replaced by a small
+          // spinner of the same size, so nothing moves.
+          trailing: locating
+              ? const _Locating()
+              : SettingsSwitch(value: useLocation, onChanged: onLocationChanged),
         ),
         SettingsRow(
           title: 'Last updated',
@@ -65,6 +76,26 @@ class LocationSection extends StatelessWidget {
       _ => '${DateFormat('MMM d').format(local)}, $clock',
     };
   }
+}
+
+class _Locating extends StatelessWidget {
+  const _Locating();
+
+  @override
+  Widget build(BuildContext context) => const SizedBox(
+    width: 52,
+    height: 32,
+    child: Center(
+      child: SizedBox(
+        width: 20,
+        height: 20,
+        child: CircularProgressIndicator(
+          strokeWidth: 2.2,
+          color: SettingsStyle.valueText,
+        ),
+      ),
+    ),
+  );
 }
 
 class _ClearButton extends StatelessWidget {

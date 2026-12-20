@@ -10,6 +10,12 @@ Future<void> main() async {
   setUp();
   await getIt<CacheHelper>().init();
   runApp(const MyApp());
+  // The location step (first-launch permission, or reading the GPS when
+  // "Use current location" is on) starts once the first frame is on screen.
+  // The home screen waits for it before it loads any weather.
+  WidgetsBinding.instance.addPostFrameCallback(
+    (_) => getIt<SettingsCubit>().resolveLocationOnStartup(),
+  );
 }
 
 class MyApp extends StatelessWidget {

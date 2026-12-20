@@ -4,6 +4,7 @@ import 'package:internet_connection_checker_plus/internet_connection_checker_plu
 import 'package:weather_app/core/core.dart';
 import 'package:weather_app/features/alerts/alerts.dart';
 import 'package:weather_app/features/cities/cities.dart';
+import 'package:weather_app/features/location/location.dart';
 import 'package:weather_app/features/notifications/notifications.dart';
 import 'package:weather_app/features/settings/settings.dart';
 import 'package:weather_app/features/weather/data/data.dart';
@@ -150,6 +151,9 @@ void setUp() {
       saveLastUpdated: getIt(),
       clearCachedData: getIt(),
       getAppVersion: getIt(),
+      getCurrentLocation: getIt(),
+      requestCurrentLocation: getIt(),
+      openLocationSettings: getIt(),
     ),
   );
 
@@ -189,7 +193,28 @@ void setUp() {
     () => AppInfoDataSourceImpl(),
   );
 
+  //! Features - Location
+
+  // Use cases
+  getIt.registerLazySingleton<GetCurrentLocation>(
+    () => GetCurrentLocation(repository: getIt()),
+  );
+  getIt.registerLazySingleton<RequestCurrentLocation>(
+    () => RequestCurrentLocation(repository: getIt()),
+  );
+  getIt.registerLazySingleton<OpenLocationSettings>(
+    () => OpenLocationSettings(repository: getIt()),
+  );
+
+  // Repository
+  getIt.registerLazySingleton<LocationRepository>(
+    () => LocationRepositoryImpl(service: getIt()),
+  );
+
   //! Core
+  getIt.registerLazySingleton<LocationService>(
+    () => GeolocatorLocationService(),
+  );
   getIt.registerLazySingleton<ApiConsumer>(() => DioConsumer(dio: getIt()));
   getIt.registerLazySingleton<NetworkInfo>(() => NetworkInfoImpl(getIt()));
   getIt.registerLazySingleton<CacheHelper>(() => CacheHelper());
