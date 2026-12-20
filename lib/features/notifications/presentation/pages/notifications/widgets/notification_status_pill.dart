@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:weather_app/features/alerts/domain/entities/entities.dart';
 import '../../../mappers/notification_texts.dart';
@@ -53,7 +54,7 @@ class NotificationStatusPill extends StatelessWidget {
           child: Center(
             widthFactor: 1,
             child: Text(
-              statusLabel(status),
+              statusLabel(context.l10n, status),
               style: TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w600,

@@ -60,7 +60,7 @@ class WeatherBody extends StatelessWidget {
                 ),
                 final WeatherFailure failure => WeatherErrorView(
                   key: const ValueKey('error'),
-                  message: failure.errMessage,
+                  message: localizedError(context.l10n, failure.errMessage),
                   cityName: failure.cityName,
                 ),
                 final WeatherLoading loading => WeatherSkeleton(

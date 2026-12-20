@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'notification_style.dart';
 
@@ -22,18 +23,18 @@ class NotificationsDisclaimer extends StatelessWidget {
             stops: const [0, .45],
           ),
         ),
-        child: const Row(
+        child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: 8,
           children: [
-            Icon(
+            const Icon(
               Icons.info_outline_rounded,
               size: 14,
               color: NotificationStyle.disclaimerText,
             ),
             Flexible(
               child: Text(
-                'Based on the forecast, not official warnings.',
+                context.l10n.basedOnForecast,
                 style: NotificationStyle.disclaimer,
               ),
             ),

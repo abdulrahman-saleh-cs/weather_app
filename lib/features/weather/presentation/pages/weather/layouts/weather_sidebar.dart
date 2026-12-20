@@ -22,18 +22,18 @@ class WeatherSidebar extends StatelessWidget {
   final VoidCallback? onAlertsTap;
   final VoidCallback? onSettingsTap;
 
-  static const _items = [
-    (Icons.home_rounded, 'Today'),
-    (Icons.calendar_month_rounded, 'Forecast'),
-    (Icons.map_rounded, 'Map'),
-    (Icons.notifications_rounded, 'Alerts'),
-    (Icons.settings_rounded, 'Settings'),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
+    final items = <(IconData, String, VoidCallback?)>[
+      (Icons.home_rounded, l.today, null),
+      (Icons.calendar_month_rounded, l.forecast, null),
+      (Icons.map_rounded, l.map, null),
+      (Icons.notifications_rounded, l.alerts, onAlertsTap),
+      (Icons.settings_rounded, l.settings, onSettingsTap),
+    ];
     return Padding(
-      padding: const EdgeInsets.fromLTRB(18, 18, 0, 18),
+      padding: const EdgeInsetsDirectional.fromSTEB(18, 18, 0, 18),
       child: SizedBox(
         width: context.layoutMetrics.sidebarWidth,
         child: GlassCard(
@@ -43,18 +43,14 @@ class WeatherSidebar extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const _Logo(),
-                for (var i = 0; i < _items.length; i++)
+                for (var i = 0; i < items.length; i++)
                   _NavItem(
-                    icon: _items[i].$1,
-                    label: _items[i].$2,
+                    icon: items[i].$1,
+                    label: items[i].$2,
                     selected: i == 0,
-                    onTap: switch (_items[i].$2) {
-                      'Alerts' => onAlertsTap,
-                      'Settings' => onSettingsTap,
-                      _ => null,
-                    },
+                    onTap: items[i].$3,
                   ),
-                const _SectionLabel('Current city'),
+                _SectionLabel(l.currentCity),
                 _CityTile(
                   name: cityName,
                   temperature: temperature,
@@ -74,11 +70,11 @@ class _Logo extends StatelessWidget {
   const _Logo();
 
   @override
-  Widget build(BuildContext context) => const Padding(
-    padding: EdgeInsets.fromLTRB(8, 4, 8, 14),
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(8, 4, 8, 14),
     child: Row(
       children: [
-        DecoratedBox(
+        const DecoratedBox(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.all(Radius.circular(11)),
             gradient: LinearGradient(colors: [Color(0xFFFFB86B), Accent.coral]),
@@ -89,8 +85,8 @@ class _Logo extends StatelessWidget {
             child: Icon(Icons.wb_sunny_rounded, color: Colors.white, size: 19),
           ),
         ),
-        SizedBox(width: 10),
-        Text('Weather', style: AppTextStyles.titleLarge),
+        const SizedBox(width: 10),
+        Text(context.l10n.weather, style: AppTextStyles.titleLarge),
       ],
     ),
   );
@@ -154,7 +150,7 @@ class _SectionLabel extends StatelessWidget {
         fontSize: 11,
         letterSpacing: .8,
         color: Colors.white.withValues(alpha: .65),
-      ),
+      ).arabicSafe(context),
     ),
   );
 }

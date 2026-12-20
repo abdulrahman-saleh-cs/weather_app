@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/platform/platform.dart';
@@ -25,13 +26,15 @@ class SearchResultsList extends StatelessWidget {
       builder: (context, state) {
         switch (state.searchStatus) {
           case SearchStatus.idle:
-            return const _Message('Type at least 2 letters');
+            return _Message(context.l10n.typeAtLeast2);
           case SearchStatus.loading:
             return const Center(child: AdaptiveSpinner());
           case SearchStatus.failure:
-            return _Message(state.errorMessage);
+            return _Message(localizedError(context.l10n, state.errorMessage));
           case SearchStatus.success:
-            if (state.results.isEmpty) return const _Message('No cities found');
+            if (state.results.isEmpty) {
+              return _Message(context.l10n.noCitiesFound);
+            }
             return _Results(
               results: state.results,
               saved: state.saved,
@@ -88,7 +91,7 @@ class _Results extends StatelessWidget {
       children: [
         _CountLine(count: results.length, query: query),
         _tile(context, results.first, best: true),
-        if (others.isNotEmpty) const _SectionLabel('OTHER PLACES'),
+        if (others.isNotEmpty) _SectionLabel(context.l10n.otherPlaces),
         for (var i = 0; i < others.length; i++)
           _tile(context, others[i], last: i == others.length - 1),
       ],
@@ -105,7 +108,7 @@ class _CountLine extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(6, 2, 6, 12),
     child: Text(
-      '$count ${count == 1 ? 'result' : 'results'} for “$query”',
+      context.l10n.searchResultsFor(count, query),
       style: TextStyle(fontSize: 13, color: Colors.white.withValues(alpha: .6)),
     ),
   );
@@ -124,7 +127,7 @@ class _SectionLabel extends StatelessWidget {
         fontSize: 11,
         letterSpacing: 1,
         color: Colors.white.withValues(alpha: .5),
-      ),
+      ).arabicSafe(context),
     ),
   );
 }

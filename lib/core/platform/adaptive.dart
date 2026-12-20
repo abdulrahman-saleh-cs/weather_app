@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:weather_app/core/l10n/l10n.dart';
 
 /// Set this to `true` to get the iOS look on EVERY device (handy to see the iOS
 /// widgets on an Android emulator). Keep it `false` for the normal behaviour:
@@ -71,7 +72,7 @@ void showAdaptiveMessage(
           CupertinoDialogAction(
             isDefaultAction: true,
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('OK'),
+            child: Text(dialogContext.l10n.ok),
           ),
         ],
       ),

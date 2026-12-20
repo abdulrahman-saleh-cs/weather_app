@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../manager/manager.dart';
@@ -16,19 +17,20 @@ class NotificationsSection extends StatelessWidget {
     final alertsOn = context.select(
       (SettingsCubit c) => c.state.settings.weatherAlertsEnabled,
     );
+    final l = context.l10n;
     return SettingsSection(
-      title: 'Notifications',
+      title: l.notifications,
       children: [
         SettingsRow(
-          title: 'Weather alerts',
-          subtitle: 'Rain, wind, heat and other warnings from the forecast.',
+          title: l.settingsWeatherAlerts,
+          subtitle: l.settingsWeatherAlertsNote,
           trailing: SettingsSwitch(
             value: alertsOn,
             onChanged: context.read<SettingsCubit>().setWeatherAlerts,
           ),
         ),
         SettingsRow(
-          title: 'Open notifications',
+          title: l.settingsOpenNotifications,
           trailing: const Icon(
             Icons.chevron_right_rounded,
             size: 22,

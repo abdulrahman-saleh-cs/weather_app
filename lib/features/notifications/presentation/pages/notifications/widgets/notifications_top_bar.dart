@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/platform/platform.dart';
@@ -13,7 +14,7 @@ class NotificationsTopBar extends StatelessWidget {
     return Row(
       children: [
         IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.back,
           onPressed: () => Navigator.of(context).pop(),
           icon: Icon(adaptiveBackIcon(context), size: 22),
           color: Colors.white,
@@ -25,8 +26,11 @@ class NotificationsTopBar extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 14),
-        const Expanded(
-          child: Text('Notifications', style: NotificationStyle.screenTitle),
+        Expanded(
+          child: Text(
+            context.l10n.notifications,
+            style: NotificationStyle.screenTitle,
+          ),
         ),
         BlocBuilder<NotificationsCubit, NotificationsState>(
           buildWhen: (previous, current) =>
@@ -35,8 +39,8 @@ class NotificationsTopBar extends StatelessWidget {
             if (state.unreadCount == 0) return const SizedBox.shrink();
             return TextButton(
               onPressed: context.read<NotificationsCubit>().markAllRead,
-              child: const Text(
-                'Mark all as read',
+              child: Text(
+                context.l10n.markAllRead,
                 style: NotificationStyle.markAll,
               ),
             );

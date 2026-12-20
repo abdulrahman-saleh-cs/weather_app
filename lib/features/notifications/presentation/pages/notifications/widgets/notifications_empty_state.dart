@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/features/alerts/alerts.dart';
@@ -9,6 +10,7 @@ class NotificationsEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final alerts = context.watch<AlertsCubit>().state;
     final allClear = alerts.status == AlertsStatus.ready;
 
@@ -25,7 +27,7 @@ class NotificationsEmptyState extends StatelessWidget {
               color: Color(0xB3FFFFFF),
             ),
             Text(
-              allClear ? 'All clear' : 'No notifications yet',
+              allClear ? l.alertsAllClear : l.notificationsEmptyTitle,
               style: const TextStyle(
                 fontSize: 22,
                 height: 28 / 22,
@@ -35,8 +37,8 @@ class NotificationsEmptyState extends StatelessWidget {
             ),
             Text(
               allClear
-                  ? 'Nothing to plan around in ${alerts.cityName} for the next two days.'
-                  : 'When the forecast shows rain, wind, heat or anything else worth planning around, it will appear here.',
+                  ? l.notificationsAllClearBody(alerts.cityName)
+                  : l.notificationsEmptyBody,
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 15,

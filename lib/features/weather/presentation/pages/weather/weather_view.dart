@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,15 +13,18 @@ import 'widgets/auto_refresh.dart';
 /// The place whose weather the home screen shows.
 typedef _Place = ({double lat, double lon, String name});
 
-/// The label of the phone's position, used only when the name of the city
-/// could not be found.
-const _currentLocationName = 'Current location';
-
 /// - While the start-up location step is running: `null` (wait, so the home
 ///   screen never shows one city and then jumps to another).
 /// - "Use current location" on and a position known: the phone's position.
 /// - Otherwise: the selected city (`null` until the saved cities are loaded).
-_Place? _placeFor(SettingsState settings, CityEntity? selected) {
+///
+/// [currentLocationLabel] names the phone's position when the name of the city
+/// could not be found.
+_Place? _placeFor(
+  SettingsState settings,
+  CityEntity? selected,
+  String currentLocationLabel,
+) {
   if (settings.startupPending) return null;
   final gps = settings.settings.useCurrentLocation
       ? settings.deviceLocation
@@ -29,7 +33,7 @@ _Place? _placeFor(SettingsState settings, CityEntity? selected) {
     return (
       lat: gps.latitude,
       lon: gps.longitude,
-      name: gps.name ?? _currentLocationName,
+      name: gps.name ?? currentLocationLabel,
     );
   }
   if (selected == null) return null;
@@ -40,6 +44,7 @@ void _showPlace(BuildContext context) {
   final place = _placeFor(
     context.read<SettingsCubit>().state,
     context.read<CitiesCubit>().state.selected,
+    context.l10n.currentLocation,
   );
   if (place == null) return;
   context.read<WeatherCubit>().getWeather(
@@ -80,8 +85,13 @@ class WeatherView extends StatelessWidget {
                 _placeFor(
                   context.read<SettingsCubit>().state,
                   previous.selected,
+                  context.l10n.currentLocation,
                 ) !=
-                _placeFor(context.read<SettingsCubit>().state, current.selected),
+                _placeFor(
+                  context.read<SettingsCubit>().state,
+                  current.selected,
+                  context.l10n.currentLocation,
+                ),
             listener: (context, _) => _showPlace(context),
           ),
           BlocListener<SettingsCubit, SettingsState>(

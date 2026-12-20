@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:weather_app/core/platform/platform.dart';
@@ -37,8 +38,12 @@ class _DetailSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ago = timeAgo(item.foundAt);
-    final found = ago == 'Just now' ? 'Found just now' : 'Found $ago ago';
+    final l = context.l10n;
+    final justNow =
+        DateTime.now().toUtc().difference(item.foundAt).inMinutes < 1;
+    final found = justNow
+        ? l.foundJustNow
+        : l.foundAgo(timeAgo(l, item.foundAt));
 
     return SafeArea(
       child: Container(
@@ -78,7 +83,7 @@ class _DetailSheet extends StatelessWidget {
                 alert: item.alert,
                 now: item.cityNow,
                 // An alert that is over must not say "Until 7 PM".
-                whenOverride: item.isOver ? item.whenText : null,
+                whenOverride: item.isOver ? item.whenText(l) : null,
               ),
             ],
           ),

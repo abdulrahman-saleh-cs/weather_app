@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/features/settings/settings.dart';
@@ -61,9 +62,9 @@ class _ListHeader extends StatelessWidget {
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text(
-          'Saved cities',
-          style: TextStyle(
+        Text(
+          context.l10n.savedCities,
+          style: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w600,
             color: Colors.white,
@@ -71,7 +72,7 @@ class _ListHeader extends StatelessWidget {
         ),
         if (showHint)
           Text(
-            'Swipe left to remove',
+            context.l10n.swipeToRemove,
             style: TextStyle(
               fontSize: 12,
               color: Colors.white.withValues(alpha: .55),

@@ -170,34 +170,37 @@ class _CityTexts extends StatelessWidget {
   }
 
   /// 8300000 -> "8.3M people", 1400 -> "1.4k people".
-  String? get _population {
+  String? _population(AppLocalizations l) {
     final p = city.population;
     if (p == null || p <= 0) return null;
-    if (p >= 1000000) return '${(p / 1000000).toStringAsFixed(1)}M people';
-    if (p >= 1000) return '${(p / 1000).toStringAsFixed(1)}k people';
-    return '$p people';
+    if (p >= 1000000) {
+      return l.peopleMillions((p / 1000000).toStringAsFixed(1));
+    }
+    if (p >= 1000) return l.peopleThousands((p / 1000).toStringAsFixed(1));
+    return l.peopleCount(p.round());
   }
 
   @override
   Widget build(BuildContext context) {
+    final population = _population(context.l10n);
     final details = [
       if (city.subtitle.isNotEmpty) city.subtitle,
-      if (_population != null) _population!,
+      if (population != null) population,
     ].join(' · ');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (best)
-          const Padding(
-            padding: EdgeInsets.only(bottom: 3),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 3),
             child: Text(
-              'BEST MATCH',
-              style: TextStyle(
+              context.l10n.bestMatch,
+              style: const TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 1,
                 color: Color(0xFFFF9A7E),
-              ),
+              ).arabicSafe(context),
             ),
           ),
         Text.rich(
@@ -235,13 +238,13 @@ class _SavedTag extends StatelessWidget {
       color: Colors.white.withValues(alpha: .12),
       borderRadius: BorderRadius.circular(99),
     ),
-    child: const Row(
+    child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(Icons.check_rounded, size: 14, color: Colors.white70),
-        SizedBox(width: 5),
+        const Icon(Icons.check_rounded, size: 14, color: Colors.white70),
+        const SizedBox(width: 5),
         Text(
-          'Saved',
+          context.l10n.saved,
           style: TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w600,

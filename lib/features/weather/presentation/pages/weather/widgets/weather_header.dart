@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -75,7 +76,7 @@ class WeatherHeader extends StatelessWidget {
           _AlertsBell(onTap: onBellTap, count: alertCount),
           Semantics(
             button: true,
-            label: 'Settings',
+            label: context.l10n.settings,
             child: GestureDetector(
               onTap: onSettingsTap,
               child: const GlassCard(

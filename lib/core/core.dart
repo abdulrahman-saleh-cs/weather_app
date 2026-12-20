@@ -4,6 +4,7 @@ export 'connection/connection.dart';
 export 'constants/constants.dart';
 export 'databases/databases.dart';
 export 'errors/errors.dart';
+export 'l10n/l10n.dart';
 export 'location/location.dart';
 export 'params/params.dart';
 export 'platform/platform.dart';

@@ -130,7 +130,7 @@ class _TopBar extends StatelessWidget {
         ),
       ),
       const SizedBox(width: 14),
-      const Text('Cities', style: AppTextStyles.titleLarge),
+      Text(context.l10n.cities, style: AppTextStyles.titleLarge),
     ],
   );
 }

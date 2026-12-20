@@ -1,6 +1,6 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 import 'package:weather_app/core/platform/platform.dart';
 import '../../../manager/manager.dart';
 import 'settings_row.dart';
@@ -31,12 +31,13 @@ class LocationSection extends StatelessWidget {
     );
     final locating = context.select((SettingsCubit c) => c.state.locating);
     final lastUpdated = context.select((SettingsCubit c) => c.state.lastUpdated);
+    final l = context.l10n;
     return SettingsSection(
-      title: 'Location & cache',
+      title: l.settingsLocationCache,
       children: [
         SettingsRow(
-          title: 'Use current location',
-          subtitle: 'Shows the weather where you are. Asks for permission once.',
+          title: l.settingsUseLocation,
+          subtitle: l.settingsUseLocationNote,
           // While the position is being read the switch is replaced by a small
           // spinner of the same size, so nothing moves.
           trailing: locating
@@ -44,8 +45,11 @@ class LocationSection extends StatelessWidget {
               : SettingsSwitch(value: useLocation, onChanged: onLocationChanged),
         ),
         SettingsRow(
-          title: 'Last updated',
-          trailing: Text(_format(lastUpdated), style: SettingsStyle.value),
+          title: l.settingsLastUpdated,
+          trailing: Text(
+            _format(context, lastUpdated),
+            style: SettingsStyle.value,
+          ),
         ),
         Column(
           children: [
@@ -53,10 +57,7 @@ class LocationSection extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
               child: _ClearButton(onTap: onClearTap),
             ),
-            const SettingsNote(
-              'Removes the weather saved on this phone. Your cities stay. '
-              'You will be asked to confirm.',
-            ),
+            SettingsNote(l.settingsClearCacheNote),
           ],
         ),
       ],
@@ -64,17 +65,18 @@ class LocationSection extends StatelessWidget {
   }
 
   /// "Today, 10:42 AM", "Yesterday, 9:05 PM" or "Dec 3, 4:30 PM".
-  static String _format(DateTime? time) {
+  static String _format(BuildContext context, DateTime? time) {
     if (time == null) return '—';
     final local = time.toLocal();
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final day = DateTime(local.year, local.month, local.day);
-    final clock = DateFormat('h:mm a').format(local);
+    final l = context.l10n;
+    final clock = formatDate(context, 'h:mm a', local);
     return switch (today.difference(day).inDays) {
-      0 => 'Today, $clock',
-      1 => 'Yesterday, $clock',
-      _ => '${DateFormat('MMM d').format(local)}, $clock',
+      0 => l.settingsTodayAt(clock),
+      1 => l.settingsYesterdayAt(clock),
+      _ => '${formatDate(context, 'MMM d', local)}, $clock',
     };
   }
 }
@@ -112,21 +114,21 @@ class _ClearButton extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
         onTap: onTap,
-        child: const SizedBox(
+        child: SizedBox(
           height: 46,
           width: double.infinity,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             spacing: 8,
             children: [
-              Icon(
+              const Icon(
                 Icons.delete_outline_rounded,
                 size: 18,
                 color: SettingsStyle.dangerText,
               ),
               Text(
-                'Clear cached data',
-                style: TextStyle(
+                context.l10n.settingsClearCache,
+                style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
                   color: SettingsStyle.dangerText,

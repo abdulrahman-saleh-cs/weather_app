@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:weather_app/features/alerts/presentation/mappers/alert_texts.dart';
 import 'package:weather_app/features/notifications/domain/domain.dart';
@@ -18,7 +19,8 @@ class NotificationTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = alertTextFor(item.alert);
+    final l = context.l10n;
+    final text = alertTextFor(l, item.alert);
     final unread = !item.read;
 
     return Padding(
@@ -73,14 +75,14 @@ class NotificationTile extends StatelessWidget {
                         const SizedBox(height: 6),
                         NotificationMetaLine(
                           cityName: item.cityName,
-                          whenText: item.whenText,
+                          whenText: item.whenText(l),
                         ),
                         const SizedBox(height: 6),
                         Row(
                           spacing: 8,
                           children: [
                             Text(
-                              timeAgo(item.foundAt),
+                              timeAgo(l, item.foundAt),
                               style: NotificationStyle.ago(unread),
                             ),
                             NotificationStatusPill(

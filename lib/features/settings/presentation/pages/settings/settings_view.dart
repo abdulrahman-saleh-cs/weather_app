@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/platform/platform.dart';
@@ -66,26 +67,25 @@ class _SettingsViewState extends State<SettingsView> {
     }
     final access = await cubit.enableCurrentLocation();
     if (!mounted) return;
+    final l = context.l10n;
     switch (access) {
       case LocationAccess.granted:
         break; // the home screen is already loading the new weather
       case LocationAccess.deniedForever:
         final open = await showSettingsConfirmDialog(
           context,
-          title: 'Location is turned off for this app',
-          message:
-              'To show the weather where you are, allow location for this '
-              'app in your phone settings.',
-          cancelLabel: 'Not now',
-          confirmLabel: 'Open Settings',
+          title: l.locationOffTitle,
+          message: l.locationOffBody,
+          cancelLabel: l.notNow,
+          confirmLabel: l.openSettings,
         );
         if (open == true) await cubit.openAppSettings();
       case LocationAccess.denied:
-        _say('Location permission was denied, so the switch stays off.');
+        _say(l.locationDenied);
       case LocationAccess.serviceDisabled:
-        _say('Location services are off. Turn them on and try again.');
+        _say(l.locationServicesOff);
       case LocationAccess.failed:
-        _say('Could not find your location. Check your signal and try again.');
+        _say(l.locationFailed);
     }
   }
 
@@ -93,7 +93,7 @@ class _SettingsViewState extends State<SettingsView> {
   void _say(String message) => showAdaptiveMessage(
     context,
     message,
-    title: 'Location',
+    title: context.l10n.locationMessageTitle,
     snackBarColor: SettingsStyle.dialogFill,
   );
 

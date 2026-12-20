@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -258,9 +259,9 @@ class _DeleteActionState extends State<_DeleteAction> {
           scale: widget.armed ? 1.15 : 1,
           duration: const Duration(milliseconds: 150),
           curve: Curves.easeOutBack,
-          child: const Text(
-            'Delete',
-            style: TextStyle(
+          child: Text(
+            context.l10n.delete,
+            style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
               color: Colors.white,

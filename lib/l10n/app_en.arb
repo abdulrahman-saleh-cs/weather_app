@@ -1,0 +1,552 @@
+{
+  "@@locale": "en",
+  "appName": "Weather App",
+  "retry": "Retry",
+  "back": "Back",
+  "cancel": "Cancel",
+  "clear": "Clear",
+  "delete": "Delete",
+  "ok": "OK",
+  "today": "Today",
+  "tomorrow": "Tomorrow",
+  "tomorrowInline": "tomorrow",
+  "dayWordToday": "today",
+  "dayWordYesterday": "yesterday",
+  "now": "Now",
+  "justNow": "Just now",
+  "timeAm": "AM",
+  "timePm": "PM",
+  "weekdayMon": "Mon",
+  "weekdayTue": "Tue",
+  "weekdayWed": "Wed",
+  "weekdayThu": "Thu",
+  "weekdayFri": "Fri",
+  "weekdaySat": "Sat",
+  "weekdaySun": "Sun",
+  "settings": "Settings",
+  "alerts": "Alerts",
+  "notifications": "Notifications",
+  "cities": "Cities",
+  "weather": "Weather",
+  "forecast": "Forecast",
+  "map": "Map",
+  "errorNoInternet": "No internet connection",
+  "errorTimeout": "The connection timed out",
+  "errorUnexpected": "An unexpected error occurred",
+  "currentLocation": "Current location",
+  "currentCity": "Current city",
+  "nextForecast": "Next Forecast",
+  "humidity": "Humidity",
+  "wind": "Wind",
+  "rainChance": "Rain chance",
+  "snowChance": "Snow chance",
+  "sleetChance": "Sleet chance",
+  "windUnitKmh": "km/h",
+  "windUnitMph": "mph",
+  "conditionClear": "Clear sky",
+  "conditionPartlyCloudy": "Partly cloudy",
+  "conditionCloudy": "Cloudy",
+  "conditionFog": "Foggy",
+  "conditionDrizzle": "Light drizzle",
+  "conditionRain": "Rain",
+  "conditionHeavyRain": "Heavy rain",
+  "conditionThunderstorm": "Thunderstorm",
+  "conditionSnow": "Snow",
+  "conditionSleet": "Sleet",
+  "conditionHail": "Hail",
+  "conditionWindy": "Windy",
+  "highLow": "H:{high}°  L:{low}°",
+  "@highLow": {
+    "placeholders": {
+      "high": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsAllClear": "All clear",
+  "alertsNoneFor": "No alerts for {city} in the next two days.",
+  "@alertsNoneFor": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsPlanAround": "{count, plural, =1{One thing to plan around in {city} over the next two days.} other{{count} things to plan around in {city} over the next two days.}}",
+  "@alertsPlanAround": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "basedOnForecast": "Based on the forecast, not official warnings.",
+  "severityNotice": "Good to know",
+  "severityCaution": "Be careful",
+  "severitySevere": "Important",
+  "whenUntil": "Until {time}",
+  "@whenUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "whenUntilDay": "Until {day}, {time}",
+  "@whenUntilDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "whenSameDay": "{day}, {start} – {end}",
+  "@whenSameDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "whenDifferentDays": "{startDay} {start} – {endDay} {end}",
+  "@whenDifferentDays": {
+    "placeholders": {
+      "startDay": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "endDay": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "searchCity": "Search city",
+  "savedCities": "Saved cities",
+  "swipeToRemove": "Swipe left to remove",
+  "saved": "Saved",
+  "bestMatch": "BEST MATCH",
+  "currentTag": "CURRENT",
+  "otherPlaces": "OTHER PLACES",
+  "typeAtLeast2": "Type at least 2 letters",
+  "noCitiesFound": "No cities found",
+  "searchResultsFor": "{count, plural, =1{1 result for “{query}”} other{{count} results for “{query}”}}",
+  "@searchResultsFor": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "peopleMillions": "{value}M people",
+  "@peopleMillions": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "peopleThousands": "{value}k people",
+  "@peopleThousands": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "peopleCount": "{count} people",
+  "@peopleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "markAllRead": "Mark all as read",
+  "notificationsNew": "NEW",
+  "notificationsEarlier": "EARLIER",
+  "notificationsEmptyTitle": "No notifications yet",
+  "notificationsAllClearBody": "Nothing to plan around in {city} for the next two days.",
+  "@notificationsAllClearBody": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsEmptyBody": "When the forecast shows rain, wind, heat or anything else worth planning around, it will appear here.",
+  "forecastCheckFailed": "Couldn’t check the forecast. {error}",
+  "@forecastCheckFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "statusUpcoming": "Upcoming",
+  "statusActiveNow": "Active now",
+  "statusEnded": "Ended",
+  "statusNoLongerExpected": "No longer expected",
+  "endedAt": "Ended {day}, {time}",
+  "@endedAt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "forecastChanged": "The forecast changed",
+  "timeAgoMinutes": "{n}m",
+  "@timeAgoMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "timeAgoHours": "{n}h",
+  "@timeAgoHours": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "timeAgoDays": "{n}d",
+  "@timeAgoDays": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "timeAgoWeeks": "{n}w",
+  "@timeAgoWeeks": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "foundJustNow": "Found just now",
+  "foundAgo": "Found {ago} ago",
+  "@foundAgo": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsUnitsDisplay": "Units & display",
+  "settingsTemperature": "Temperature",
+  "settingsWindSpeed": "Wind speed",
+  "settingsLanguage": "Language",
+  "settingsLanguageNote": "Arabic translates the app and switches it to right-to-left.",
+  "settingsLocationCache": "Location & cache",
+  "settingsUseLocation": "Use current location",
+  "settingsUseLocationNote": "Shows the weather where you are. Asks for permission once.",
+  "settingsLastUpdated": "Last updated",
+  "settingsTodayAt": "Today, {clock}",
+  "@settingsTodayAt": {
+    "placeholders": {
+      "clock": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsYesterdayAt": "Yesterday, {clock}",
+  "@settingsYesterdayAt": {
+    "placeholders": {
+      "clock": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsClearCache": "Clear cached data",
+  "settingsClearCacheNote": "Removes the weather saved on this phone. Your cities stay. You will be asked to confirm.",
+  "clearCacheTitle": "Clear cached data?",
+  "clearCacheBody": "This removes the weather saved on this phone. Your cities, notifications and settings stay. Fresh weather loads when you are online.",
+  "settingsWeatherAlerts": "Weather alerts",
+  "settingsWeatherAlertsNote": "Rain, wind, heat and other warnings from the forecast.",
+  "settingsOpenNotifications": "Open notifications",
+  "settingsAbout": "About",
+  "settingsApp": "App",
+  "settingsVersion": "Version",
+  "settingsWeatherData": "Weather data",
+  "locationOffTitle": "Location is turned off for this app",
+  "locationOffBody": "To show the weather where you are, allow location for this app in your phone settings.",
+  "notNow": "Not now",
+  "openSettings": "Open Settings",
+  "locationDenied": "Location permission was denied, so the switch stays off.",
+  "locationServicesOff": "Location services are off. Turn them on and try again.",
+  "locationFailed": "Could not find your location. Check your signal and try again.",
+  "locationMessageTitle": "Location",
+  "alertWindTitleNotice": "Gusty wind",
+  "alertWindTitleCaution": "Strong gusts",
+  "alertWindTitleSevere": "Damaging gusts",
+  "alertWindDetail": "Gusts up to {speed} km/h.",
+  "@alertWindDetail": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "alertWindTipNotice": "Keep an eye on light items outside.",
+  "alertWindTipCaution": "Bring in anything light from the balcony or garden.",
+  "alertWindTipSevere": "Stay indoors if you can and keep away from trees and signs.",
+  "alertRainLikelyTitle": "Rain likely",
+  "alertRainLikelyDetail": "{chance}% chance of rain, up to {amount} mm an hour.",
+  "@alertRainLikelyDetail": {
+    "placeholders": {
+      "chance": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "alertRainLikelyTip": "Pack an umbrella before you head out.",
+  "alertHeavyRainTitle": "Heavy rain",
+  "alertHeavyRainTitleSevere": "Very heavy rain",
+  "alertHeavyRainDetail": "Up to {amount} mm of rain an hour.",
+  "@alertHeavyRainDetail": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "alertHeavyRainTipNotice": "Allow extra time to get around.",
+  "alertHeavyRainTipCaution": "Allow extra time and avoid low roads that flood.",
+  "alertHeavyRainTipSevere": "Avoid travel if you can and stay away from flooded roads.",
+  "alertLotsOfRainTitle": "A lot of rain",
+  "alertLotsOfRainTitleSevere": "Extreme rainfall",
+  "alertLotsOfRainDetail": "{amount} mm of rain over 24 hours.",
+  "@alertLotsOfRainDetail": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "alertLotsOfRainTipNotice": "Streets may stay wet for a while.",
+  "alertLotsOfRainTipCaution": "Flooding is possible in low-lying areas.",
+  "alertLotsOfRainTipSevere": "Serious flooding is possible, so stay away from rivers and low ground.",
+  "alertThunderstormTitle": "Thunderstorm",
+  "alertThunderstormTitleSevere": "Thunderstorm with hail",
+  "alertThunderstormDetail": "Lightning and heavy rain are possible.",
+  "alertThunderstormDetailSevere": "Lightning, heavy rain and hail are possible.",
+  "alertThunderstormTip": "Stay indoors and away from open ground and tall trees.",
+  "alertThunderstormTipSevere": "Stay indoors and park your car under cover if you can.",
+  "alertStormPotentialTitle": "Storms could form",
+  "alertStormPotentialDetail": "The air is unstable, so sudden storms are possible.",
+  "alertStormPotentialTip": "Check the sky before heading out.",
+  "alertSnowTitle": "Snow",
+  "alertSnowTitleHeavy": "Heavy snow",
+  "alertSnowDetail": "Snow is expected.",
+  "alertSnowDetailHeavy": "Heavy snow is expected.",
+  "alertSnowTip": "Wear warm, waterproof shoes.",
+  "alertSnowTipHeavy": "Take it slow on the road and allow extra time.",
+  "alertHeavySnowfallTitle": "Heavy snowfall",
+  "alertHeavySnowfallTitleSevere": "Very heavy snowfall",
+  "alertHeavySnowfallDetail": "Up to {amount} cm of snow an hour.",
+  "@alertHeavySnowfallDetail": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "alertHeavySnowfallTip": "Avoid travel if you can, and keep warm.",
+  "alertFreezingRainTitle": "Freezing rain",
+  "alertFreezingRainTitleSevere": "Heavy freezing rain",
+  "alertFreezingRainDetail": "Rain freezes as it lands, so surfaces turn icy.",
+  "alertFreezingRainTip": "Stay off the roads if you can and walk carefully.",
+  "alertIcyRoadsTitle": "Icy roads",
+  "alertIcyRoadsDetail": "Wet ground near {temp}° can turn to ice.",
+  "@alertIcyRoadsDetail": {
+    "placeholders": {
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "alertIcyRoadsTip": "Drive slowly and watch your step.",
+  "alertColdTitleNotice": "Cold",
+  "alertColdTitleCaution": "Freezing temperatures",
+  "alertColdTitleSevere": "Extreme cold",
+  "alertColdDetail": "Down to {temp}°.",
+  "@alertColdDetail": {
+    "placeholders": {
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "alertColdTipNotice": "Dress warmly.",
+  "alertColdTipCaution": "Wear a warm coat and take it slow.",
+  "alertColdTipSevere": "Limit time outside and cover up well.",
+  "alertHeatTitleNotice": "Warm weather",
+  "alertHeatTitleCaution": "Hot weather",
+  "alertHeatTitleSevere": "Extreme heat",
+  "alertHeatDetail": "Up to {temp}°.",
+  "@alertHeatDetail": {
+    "placeholders": {
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "alertHeatTipNotice": "Drink water and find shade.",
+  "alertHeatTipCaution": "Drink plenty of water and stay out of the midday sun.",
+  "alertHeatTipSevere": "Avoid being outside in the afternoon.",
+  "alertFeelsLikeColdTitleNotice": "Cold wind chill",
+  "alertFeelsLikeColdTitleCaution": "Bitter wind chill",
+  "alertFeelsLikeColdTitleSevere": "Dangerous wind chill",
+  "alertFeelsLikeHotTitleNotice": "Hot and humid",
+  "alertFeelsLikeHotTitleCaution": "Very hot and humid",
+  "alertFeelsLikeHotTitleSevere": "Dangerous heat",
+  "alertFeelsLikeDetail": "It will feel like {temp}°.",
+  "@alertFeelsLikeDetail": {
+    "placeholders": {
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "alertFeelsLikeColdTip": "Cover exposed skin when you go out.",
+  "alertFeelsLikeHotTip": "Take breaks in the shade and drink water.",
+  "alertTempSwingWarmTitle": "Sharp warm-up",
+  "alertTempSwingCoolTitle": "Sharp cooldown",
+  "alertTempSwingWarmDetail": "About {temp}° warmer than the same time a day earlier.",
+  "@alertTempSwingWarmDetail": {
+    "placeholders": {
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "alertTempSwingCoolDetail": "About {temp}° colder than the same time a day earlier.",
+  "@alertTempSwingCoolDetail": {
+    "placeholders": {
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "alertTempSwingTip": "Dress in layers.",
+  "alertWarmNightTitle": "Warm night",
+  "alertWarmNightDetail": "It stays around {temp}° overnight.",
+  "@alertWarmNightDetail": {
+    "placeholders": {
+      "temp": {
+        "type": "String"
+      }
+    }
+  },
+  "alertWarmNightTip": "Keep your room ventilated and drink water.",
+  "alertFogTitle": "Foggy",
+  "alertFogDetail": "Fog is expected, so visibility will be low.",
+  "alertFogTip": "Drive slowly with your lights on.",
+  "alertLowVisibilityTitleNotice": "Reduced visibility",
+  "alertLowVisibilityTitleCaution": "Poor visibility",
+  "alertLowVisibilityTitleSevere": "Very poor visibility",
+  "alertLowVisibilityDetail": "Visibility down to {distance} m.",
+  "@alertLowVisibilityDetail": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "alertLowVisibilityTip": "Drive slowly and keep your distance.",
+  "alertUvTitleNotice": "High UV",
+  "alertUvTitleCaution": "Very high UV",
+  "alertUvTitleSevere": "Extreme UV",
+  "alertUvDetail": "UV index up to {index}.",
+  "@alertUvDetail": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "alertUvTipNotice": "Wear sunscreen and sunglasses.",
+  "alertUvTipCaution": "Wear sunscreen and a hat, and seek shade at midday.",
+  "alertUvTipSevere": "Avoid the sun around midday and cover up.",
+  "alertPressureDropTitle": "Pressure dropping fast",
+  "alertPressureDropDetail": "Falling about {amount} hPa in 3 hours, which often comes before stormy weather.",
+  "@alertPressureDropDetail": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "alertPressureDropTip": "Expect the weather to change soon.",
+  "alertDustTitleNotice": "Dusty air",
+  "alertDustTitleCaution": "Dust storm",
+  "alertDustTitleSevere": "Severe dust storm",
+  "alertDustDetail": "Dust levels up to {amount} µg/m³.",
+  "@alertDustDetail": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "alertDustTipNotice": "Sensitive people may want to stay indoors.",
+  "alertDustTipCaution": "Keep windows closed and wear a mask outside.",
+  "alertDustTipSevere": "Stay indoors and keep windows closed.",
+  "alertAirQualityTitleNotice": "Unhealthy for sensitive people",
+  "alertAirQualityTitleCaution": "Unhealthy air",
+  "alertAirQualityTitleSevere": "Very unhealthy air",
+  "alertAirQualityDetail": "Air quality index up to {index}.",
+  "@alertAirQualityDetail": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "alertAirQualityTip": "Limit time outside, especially with asthma or heart problems.",
+  "alertHighWavesTitleNotice": "Rough sea",
+  "alertHighWavesTitleCaution": "High waves",
+  "alertHighWavesTitleSevere": "Dangerous waves",
+  "alertHighWavesDetail": "Waves up to {height} m.",
+  "@alertHighWavesDetail": {
+    "placeholders": {
+      "height": {
+        "type": "String"
+      }
+    }
+  },
+  "alertHighWavesTip": "Stay away from the shore and keep out of the water."
+}

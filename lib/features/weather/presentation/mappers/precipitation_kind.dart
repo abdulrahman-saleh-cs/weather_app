@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:weather_app/core/weather_ui/weather_ui.dart';
+import 'package:weather_app/l10n/app_localizations.dart';
 
 /// What the "chance" tile on the home screen is talking about.
 ///
@@ -13,12 +14,12 @@ extension PrecipitationKindUi on PrecipitationKind {
   /// weather the icon shows. Nobody can say "100% chance of thunder", so storm
   /// and hail days keep "Rain chance" and let the icon tell the rest. Snow and
   /// sleet are safe to name: on those days the precipitation is snow or sleet.
-  String get label => switch (this) {
+  String localized(AppLocalizations l) => switch (this) {
     PrecipitationKind.rain ||
     PrecipitationKind.storm ||
-    PrecipitationKind.hail => 'Rain chance',
-    PrecipitationKind.snow => 'Snow chance',
-    PrecipitationKind.sleet => 'Sleet chance',
+    PrecipitationKind.hail => l.rainChance,
+    PrecipitationKind.snow => l.snowChance,
+    PrecipitationKind.sleet => l.sleetChance,
   };
 
   IconData get icon => switch (this) {

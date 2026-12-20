@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/theme/theme.dart';
@@ -35,7 +36,9 @@ class NotificationsForecastBanner extends StatelessWidget {
                   ),
                   Expanded(
                     child: Text(
-                      "Couldn't check the forecast. ${state.errMessage}",
+                      context.l10n.forecastCheckFailed(
+                        localizedError(context.l10n, state.errMessage),
+                      ),
                       style: const TextStyle(
                         fontSize: 13,
                         height: 18 / 13,
@@ -45,8 +48,8 @@ class NotificationsForecastBanner extends StatelessWidget {
                   ),
                   TextButton(
                     onPressed: context.read<AlertsCubit>().retry,
-                    child: const Text(
-                      'Retry',
+                    child: Text(
+                      context.l10n.retry,
                       style: NotificationStyle.markAll,
                     ),
                   ),

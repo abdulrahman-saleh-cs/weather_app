@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:weather_app/core/weather_ui/weather_ui.dart';
 import '../layouts/weather_layout_metrics.dart';
@@ -77,7 +78,7 @@ class CurrentWeatherSection extends StatelessWidget {
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 250),
           child: Text(
-            condition.label,
+            condition.localized(context.l10n),
             key: ValueKey(condition),
             style: const TextStyle(fontSize: 19, color: Colors.white),
           ),

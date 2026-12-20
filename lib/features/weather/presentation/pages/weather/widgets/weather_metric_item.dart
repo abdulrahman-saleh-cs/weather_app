@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:weather_app/core/weather_ui/weather_ui.dart';
 
@@ -60,7 +61,7 @@ class WeatherMetricItem extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                     letterSpacing: .5,
                     color: Color(0xE6FFFFFF),
-                  ),
+                  ).arabicSafe(context),
                 ),
               ),
             ],

@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:weather_app/core/databases/api/api.dart';
 
 abstract class PlaceNameRemoteDataSource {
@@ -12,7 +13,10 @@ abstract class PlaceNameRemoteDataSource {
 class PlaceNameRemoteDataSourceImpl implements PlaceNameRemoteDataSource {
   final ApiConsumer api;
 
-  PlaceNameRemoteDataSourceImpl({required this.api});
+  /// Tells which language the name of the city should come in.
+  final LanguageCodeProvider language;
+
+  PlaceNameRemoteDataSourceImpl({required this.api, required this.language});
 
   @override
   Future<String?> getPlaceName({
@@ -24,7 +28,7 @@ class PlaceNameRemoteDataSourceImpl implements PlaceNameRemoteDataSource {
       queryParameters: {
         ApiKeys.lat: latitude,
         ApiKeys.lon: longitude,
-        'localityLanguage': 'en',
+        'localityLanguage': language.code,
       },
     );
     if (response is! Map) return null;

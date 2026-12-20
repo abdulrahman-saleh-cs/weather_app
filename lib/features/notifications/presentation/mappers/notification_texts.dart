@@ -1,13 +1,14 @@
 import 'package:weather_app/features/alerts/presentation/mappers/alert_texts.dart';
 import 'package:weather_app/features/notifications/domain/domain.dart';
+import 'package:weather_app/l10n/app_localizations.dart';
 
 enum NotificationStatus { upcoming, activeNow, ended, noLongerExpected }
 
-String statusLabel(NotificationStatus s) => switch (s) {
-  NotificationStatus.upcoming => 'Upcoming',
-  NotificationStatus.activeNow => 'Active now',
-  NotificationStatus.ended => 'Ended',
-  NotificationStatus.noLongerExpected => 'No longer expected',
+String statusLabel(AppLocalizations l, NotificationStatus s) => switch (s) {
+  NotificationStatus.upcoming => l.statusUpcoming,
+  NotificationStatus.activeNow => l.statusActiveNow,
+  NotificationStatus.ended => l.statusEnded,
+  NotificationStatus.noLongerExpected => l.statusNoLongerExpected,
 };
 
 extension NotificationUi on NotificationEntity {
@@ -28,14 +29,16 @@ extension NotificationUi on NotificationEntity {
       status == NotificationStatus.noLongerExpected;
 
   /// "Until 7 PM", "Today, 2 PM – 7 PM", "Ended today, 7 PM", ...
-  String get whenText {
+  String whenText(AppLocalizations l) {
     final now = cityNow;
     return switch (status) {
       NotificationStatus.upcoming ||
-      NotificationStatus.activeNow => alertWhen(alert, now),
-      NotificationStatus.ended =>
-        'Ended ${_dayWord(alert.end.subtract(const Duration(minutes: 1)), now)}, ${clockLabel(alert.end)}',
-      NotificationStatus.noLongerExpected => 'The forecast changed',
+      NotificationStatus.activeNow => alertWhen(l, alert, now),
+      NotificationStatus.ended => l.endedAt(
+        _dayWord(l, alert.end.subtract(const Duration(minutes: 1)), now),
+        clockLabel(l, alert.end),
+      ),
+      NotificationStatus.noLongerExpected => l.forecastChanged,
     };
   }
 
@@ -44,25 +47,23 @@ extension NotificationUi on NotificationEntity {
       DateTime.now().toUtc().difference(foundAt) < const Duration(hours: 24);
 }
 
-const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-
-String _dayWord(DateTime day, DateTime now) {
+String _dayWord(AppLocalizations l, DateTime day, DateTime now) {
   final diff = DateTime.utc(
     now.year,
     now.month,
     now.day,
   ).difference(DateTime.utc(day.year, day.month, day.day)).inDays;
-  if (diff <= 0) return 'today';
-  if (diff == 1) return 'yesterday';
-  return _weekdays[day.weekday - 1];
+  if (diff <= 0) return l.dayWordToday;
+  if (diff == 1) return l.dayWordYesterday;
+  return weekdayName(l, day.weekday);
 }
 
 /// "Just now", "5m", "2h", "3d", "2w" (like Facebook).
-String timeAgo(DateTime foundAt) {
+String timeAgo(AppLocalizations l, DateTime foundAt) {
   final d = DateTime.now().toUtc().difference(foundAt);
-  if (d.inMinutes < 1) return 'Just now';
-  if (d.inMinutes < 60) return '${d.inMinutes}m';
-  if (d.inHours < 24) return '${d.inHours}h';
-  if (d.inDays < 7) return '${d.inDays}d';
-  return '${d.inDays ~/ 7}w';
+  if (d.inMinutes < 1) return l.justNow;
+  if (d.inMinutes < 60) return l.timeAgoMinutes('${d.inMinutes}');
+  if (d.inHours < 24) return l.timeAgoHours('${d.inHours}');
+  if (d.inDays < 7) return l.timeAgoDays('${d.inDays}');
+  return l.timeAgoWeeks('${d.inDays ~/ 7}');
 }

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:weather_app/features/alerts/domain/entities/entities.dart';
+import 'package:weather_app/l10n/app_localizations.dart';
 
-/// English words for one alert. The alert logic never builds text, so adding
-/// another language later only touches this file.
+/// The words of one alert, in the app's language. The alert logic never builds
+/// text, so everything the user reads about an alert comes from this file and
+/// from the translation files (`lib/l10n`).
 class AlertText {
   const AlertText({
     required this.title,
@@ -29,189 +31,212 @@ String _dec(double v) {
   return t.endsWith('.0') ? t.substring(0, t.length - 2) : t;
 }
 
-AlertText alertTextFor(AlertEntity a) {
+AlertText alertTextFor(AppLocalizations l, AlertEntity a) {
   final s = a.severity;
   final p = a.peak;
   final x = a.extra ?? 0;
+  final severe = s == AlertSeverity.severe;
 
   return switch (a.type) {
     AlertType.wind => AlertText(
-      title: _by(s, 'Gusty wind', 'Strong gusts', 'Damaging gusts'),
-      detail: 'Gusts up to ${_n(p)} km/h.',
+      title: _by(
+        s,
+        l.alertWindTitleNotice,
+        l.alertWindTitleCaution,
+        l.alertWindTitleSevere,
+      ),
+      detail: l.alertWindDetail(_n(p)),
       tip: _by(
         s,
-        'Keep an eye on light items outside.',
-        'Bring in anything light from the balcony or garden.',
-        'Stay indoors if you can and keep away from trees and signs.',
+        l.alertWindTipNotice,
+        l.alertWindTipCaution,
+        l.alertWindTipSevere,
       ),
     ),
     AlertType.rainLikely => AlertText(
-      title: 'Rain likely',
-      detail: '${_n(p)}% chance of rain, up to ${_dec(x)} mm an hour.',
-      tip: 'Pack an umbrella before you head out.',
+      title: l.alertRainLikelyTitle,
+      detail: l.alertRainLikelyDetail(_n(p), _dec(x)),
+      tip: l.alertRainLikelyTip,
     ),
     AlertType.heavyRain => AlertText(
-      title: _by(s, 'Heavy rain', 'Heavy rain', 'Very heavy rain'),
-      detail: 'Up to ${_dec(p)} mm of rain an hour.',
+      title: severe ? l.alertHeavyRainTitleSevere : l.alertHeavyRainTitle,
+      detail: l.alertHeavyRainDetail(_dec(p)),
       tip: _by(
         s,
-        'Allow extra time to get around.',
-        'Allow extra time and avoid low roads that flood.',
-        'Avoid travel if you can and stay away from flooded roads.',
+        l.alertHeavyRainTipNotice,
+        l.alertHeavyRainTipCaution,
+        l.alertHeavyRainTipSevere,
       ),
     ),
     AlertType.lotsOfRain => AlertText(
-      title: _by(s, 'A lot of rain', 'A lot of rain', 'Extreme rainfall'),
-      detail: '${_n(p)} mm of rain over 24 hours.',
+      title: severe ? l.alertLotsOfRainTitleSevere : l.alertLotsOfRainTitle,
+      detail: l.alertLotsOfRainDetail(_n(p)),
       tip: _by(
         s,
-        'Streets may stay wet for a while.',
-        'Flooding is possible in low-lying areas.',
-        'Serious flooding is possible, so stay away from rivers and low ground.',
+        l.alertLotsOfRainTipNotice,
+        l.alertLotsOfRainTipCaution,
+        l.alertLotsOfRainTipSevere,
       ),
     ),
     AlertType.thunderstorm => AlertText(
-      title: s == AlertSeverity.severe
-          ? 'Thunderstorm with hail'
-          : 'Thunderstorm',
-      detail: s == AlertSeverity.severe
-          ? 'Lightning, heavy rain and hail are possible.'
-          : 'Lightning and heavy rain are possible.',
-      tip: s == AlertSeverity.severe
-          ? 'Stay indoors and park your car under cover if you can.'
-          : 'Stay indoors and away from open ground and tall trees.',
+      title: severe ? l.alertThunderstormTitleSevere : l.alertThunderstormTitle,
+      detail: severe
+          ? l.alertThunderstormDetailSevere
+          : l.alertThunderstormDetail,
+      tip: severe ? l.alertThunderstormTipSevere : l.alertThunderstormTip,
     ),
-    AlertType.stormPotential => const AlertText(
-      title: 'Storms could form',
-      detail: 'The air is unstable, so sudden storms are possible.',
-      tip: 'Check the sky before heading out.',
+    AlertType.stormPotential => AlertText(
+      title: l.alertStormPotentialTitle,
+      detail: l.alertStormPotentialDetail,
+      tip: l.alertStormPotentialTip,
     ),
     AlertType.snow => AlertText(
-      title: s == AlertSeverity.caution ? 'Heavy snow' : 'Snow',
+      title: s == AlertSeverity.caution ? l.alertSnowTitleHeavy : l.alertSnowTitle,
       detail: s == AlertSeverity.caution
-          ? 'Heavy snow is expected.'
-          : 'Snow is expected.',
-      tip: s == AlertSeverity.caution
-          ? 'Take it slow on the road and allow extra time.'
-          : 'Wear warm, waterproof shoes.',
+          ? l.alertSnowDetailHeavy
+          : l.alertSnowDetail,
+      tip: s == AlertSeverity.caution ? l.alertSnowTipHeavy : l.alertSnowTip,
     ),
     AlertType.heavySnowfall => AlertText(
-      title: _by(s, 'Heavy snowfall', 'Heavy snowfall', 'Very heavy snowfall'),
-      detail: 'Up to ${_dec(p)} cm of snow an hour.',
-      tip: 'Avoid travel if you can, and keep warm.',
+      title: severe
+          ? l.alertHeavySnowfallTitleSevere
+          : l.alertHeavySnowfallTitle,
+      detail: l.alertHeavySnowfallDetail(_dec(p)),
+      tip: l.alertHeavySnowfallTip,
     ),
     AlertType.freezingRain => AlertText(
-      title: s == AlertSeverity.severe
-          ? 'Heavy freezing rain'
-          : 'Freezing rain',
-      detail: 'Rain freezes as it lands, so surfaces turn icy.',
-      tip: 'Stay off the roads if you can and walk carefully.',
+      title: severe ? l.alertFreezingRainTitleSevere : l.alertFreezingRainTitle,
+      detail: l.alertFreezingRainDetail,
+      tip: l.alertFreezingRainTip,
     ),
     AlertType.icyRoads => AlertText(
-      title: 'Icy roads',
-      detail: 'Wet ground near ${_n(p)}° can turn to ice.',
-      tip: 'Drive slowly and watch your step.',
+      title: l.alertIcyRoadsTitle,
+      detail: l.alertIcyRoadsDetail(_n(p)),
+      tip: l.alertIcyRoadsTip,
     ),
     AlertType.cold => AlertText(
-      title: _by(s, 'Cold', 'Freezing temperatures', 'Extreme cold'),
-      detail: 'Down to ${_n(p)}°.',
+      title: _by(
+        s,
+        l.alertColdTitleNotice,
+        l.alertColdTitleCaution,
+        l.alertColdTitleSevere,
+      ),
+      detail: l.alertColdDetail(_n(p)),
       tip: _by(
         s,
-        'Dress warmly.',
-        'Wear a warm coat and take it slow.',
-        'Limit time outside and cover up well.',
+        l.alertColdTipNotice,
+        l.alertColdTipCaution,
+        l.alertColdTipSevere,
       ),
     ),
     AlertType.heat => AlertText(
-      title: _by(s, 'Warm weather', 'Hot weather', 'Extreme heat'),
-      detail: 'Up to ${_n(p)}°.',
+      title: _by(
+        s,
+        l.alertHeatTitleNotice,
+        l.alertHeatTitleCaution,
+        l.alertHeatTitleSevere,
+      ),
+      detail: l.alertHeatDetail(_n(p)),
       tip: _by(
         s,
-        'Drink water and find shade.',
-        'Drink plenty of water and stay out of the midday sun.',
-        'Avoid being outside in the afternoon.',
+        l.alertHeatTipNotice,
+        l.alertHeatTipCaution,
+        l.alertHeatTipSevere,
       ),
     ),
     AlertType.feelsLike => AlertText(
       title: x < 0
           ? _by(
               s,
-              'Cold wind chill',
-              'Bitter wind chill',
-              'Dangerous wind chill',
+              l.alertFeelsLikeColdTitleNotice,
+              l.alertFeelsLikeColdTitleCaution,
+              l.alertFeelsLikeColdTitleSevere,
             )
-          : _by(s, 'Hot and humid', 'Very hot and humid', 'Dangerous heat'),
-      detail: 'It will feel like ${_n(x)}°.',
-      tip: x < 0
-          ? 'Cover exposed skin when you go out.'
-          : 'Take breaks in the shade and drink water.',
+          : _by(
+              s,
+              l.alertFeelsLikeHotTitleNotice,
+              l.alertFeelsLikeHotTitleCaution,
+              l.alertFeelsLikeHotTitleSevere,
+            ),
+      detail: l.alertFeelsLikeDetail(_n(x)),
+      tip: x < 0 ? l.alertFeelsLikeColdTip : l.alertFeelsLikeHotTip,
     ),
     AlertType.tempSwing => AlertText(
-      title: x > 0 ? 'Sharp warm-up' : 'Sharp cooldown',
-      detail:
-          'About ${_n(p)}° ${x > 0 ? 'warmer' : 'colder'} than the same time a day earlier.',
-      tip: 'Dress in layers.',
+      title: x > 0 ? l.alertTempSwingWarmTitle : l.alertTempSwingCoolTitle,
+      detail: x > 0
+          ? l.alertTempSwingWarmDetail(_n(p))
+          : l.alertTempSwingCoolDetail(_n(p)),
+      tip: l.alertTempSwingTip,
     ),
     AlertType.warmNight => AlertText(
-      title: 'Warm night',
-      detail: 'It stays around ${_n(p)}° overnight.',
-      tip: 'Keep your room ventilated and drink water.',
+      title: l.alertWarmNightTitle,
+      detail: l.alertWarmNightDetail(_n(p)),
+      tip: l.alertWarmNightTip,
     ),
-    AlertType.fog => const AlertText(
-      title: 'Foggy',
-      detail: 'Fog is expected, so visibility will be low.',
-      tip: 'Drive slowly with your lights on.',
+    AlertType.fog => AlertText(
+      title: l.alertFogTitle,
+      detail: l.alertFogDetail,
+      tip: l.alertFogTip,
     ),
     AlertType.lowVisibility => AlertText(
       title: _by(
         s,
-        'Reduced visibility',
-        'Poor visibility',
-        'Very poor visibility',
+        l.alertLowVisibilityTitleNotice,
+        l.alertLowVisibilityTitleCaution,
+        l.alertLowVisibilityTitleSevere,
       ),
-      detail: 'Visibility down to ${_n(p)} m.',
-      tip: 'Drive slowly and keep your distance.',
+      detail: l.alertLowVisibilityDetail(_n(p)),
+      tip: l.alertLowVisibilityTip,
     ),
     AlertType.uv => AlertText(
-      title: _by(s, 'High UV', 'Very high UV', 'Extreme UV'),
-      detail: 'UV index up to ${_n(p)}.',
-      tip: _by(
+      title: _by(
         s,
-        'Wear sunscreen and sunglasses.',
-        'Wear sunscreen and a hat, and seek shade at midday.',
-        'Avoid the sun around midday and cover up.',
+        l.alertUvTitleNotice,
+        l.alertUvTitleCaution,
+        l.alertUvTitleSevere,
       ),
+      detail: l.alertUvDetail(_n(p)),
+      tip: _by(s, l.alertUvTipNotice, l.alertUvTipCaution, l.alertUvTipSevere),
     ),
     AlertType.pressureDrop => AlertText(
-      title: 'Pressure dropping fast',
-      detail:
-          'Falling about ${_n(p)} hPa in 3 hours, which often comes before stormy weather.',
-      tip: 'Expect the weather to change soon.',
+      title: l.alertPressureDropTitle,
+      detail: l.alertPressureDropDetail(_n(p)),
+      tip: l.alertPressureDropTip,
     ),
     AlertType.dust => AlertText(
-      title: _by(s, 'Dusty air', 'Dust storm', 'Severe dust storm'),
-      detail: 'Dust levels up to ${_n(p)} µg/m³.',
+      title: _by(
+        s,
+        l.alertDustTitleNotice,
+        l.alertDustTitleCaution,
+        l.alertDustTitleSevere,
+      ),
+      detail: l.alertDustDetail(_n(p)),
       tip: _by(
         s,
-        'Sensitive people may want to stay indoors.',
-        'Keep windows closed and wear a mask outside.',
-        'Stay indoors and keep windows closed.',
+        l.alertDustTipNotice,
+        l.alertDustTipCaution,
+        l.alertDustTipSevere,
       ),
     ),
     AlertType.airQuality => AlertText(
       title: _by(
         s,
-        'Unhealthy for sensitive people',
-        'Unhealthy air',
-        'Very unhealthy air',
+        l.alertAirQualityTitleNotice,
+        l.alertAirQualityTitleCaution,
+        l.alertAirQualityTitleSevere,
       ),
-      detail: 'Air quality index up to ${_n(p)}.',
-      tip: 'Limit time outside, especially with asthma or heart problems.',
+      detail: l.alertAirQualityDetail(_n(p)),
+      tip: l.alertAirQualityTip,
     ),
     AlertType.highWaves => AlertText(
-      title: _by(s, 'Rough sea', 'High waves', 'Dangerous waves'),
-      detail: 'Waves up to ${_dec(p)} m.',
-      tip: 'Stay away from the shore and keep out of the water.',
+      title: _by(
+        s,
+        l.alertHighWavesTitleNotice,
+        l.alertHighWavesTitleCaution,
+        l.alertHighWavesTitleSevere,
+      ),
+      detail: l.alertHighWavesDetail(_dec(p)),
+      tip: l.alertHighWavesTip,
     ),
   };
 }
@@ -220,48 +245,75 @@ AlertText alertTextFor(AlertEntity a) {
 // When
 // ---------------------------------------------------------------------------
 
-const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+/// The short name of a weekday (`DateTime.monday` ... `DateTime.sunday`).
+String weekdayName(AppLocalizations l, int weekday) => switch (weekday) {
+  DateTime.monday => l.weekdayMon,
+  DateTime.tuesday => l.weekdayTue,
+  DateTime.wednesday => l.weekdayWed,
+  DateTime.thursday => l.weekdayThu,
+  DateTime.friday => l.weekdayFri,
+  DateTime.saturday => l.weekdaySat,
+  _ => l.weekdaySun,
+};
 
-String clockLabel(DateTime t) {
+/// "3 PM" (English) or "3 م" (Arabic).
+String clockLabel(AppLocalizations l, DateTime t) {
   final h = t.hour % 12 == 0 ? 12 : t.hour % 12;
-  return '$h ${t.hour < 12 ? 'AM' : 'PM'}';
+  return '$h ${t.hour < 12 ? l.timeAm : l.timePm}';
 }
 
-String _dayName(DateTime day, DateTime now) {
+enum _Day { today, tomorrow, other }
+
+_Day _dayKind(DateTime day, DateTime now) {
   final diff = DateTime.utc(
     day.year,
     day.month,
     day.day,
   ).difference(DateTime.utc(now.year, now.month, now.day)).inDays;
-  if (diff == 0) return 'Today';
-  if (diff == 1) return 'Tomorrow';
-  return _weekdays[day.weekday - 1];
+  if (diff == 0) return _Day.today;
+  if (diff == 1) return _Day.tomorrow;
+  return _Day.other;
 }
 
-String _inline(String day) => day == 'Tomorrow' ? 'tomorrow' : day;
+String _dayLabel(AppLocalizations l, DateTime day, _Day kind) => switch (kind) {
+  _Day.today => l.today,
+  _Day.tomorrow => l.tomorrow,
+  _Day.other => weekdayName(l, day.weekday),
+};
+
+/// The day inside a sentence ("Until tomorrow, 8 AM").
+String _dayInline(AppLocalizations l, DateTime day, _Day kind) =>
+    kind == _Day.tomorrow ? l.tomorrowInline : _dayLabel(l, day, kind);
 
 /// "Today, 2 PM – 7 PM", "Until tomorrow, 8 AM", "Until 7 PM".
-String alertWhen(AlertEntity a, DateTime now) {
+String alertWhen(AppLocalizations l, AlertEntity a, DateTime now) {
   final lastHour = a.end.subtract(const Duration(minutes: 1));
-  final endDay = _dayName(lastHour, now);
+  final endKind = _dayKind(lastHour, now);
 
   if (!a.start.isAfter(now)) {
-    return endDay == 'Today'
-        ? 'Until ${clockLabel(a.end)}'
-        : 'Until ${_inline(endDay)}, ${clockLabel(a.end)}';
+    return endKind == _Day.today
+        ? l.whenUntil(clockLabel(l, a.end))
+        : l.whenUntilDay(_dayInline(l, lastHour, endKind), clockLabel(l, a.end));
   }
-  final startDay = _dayName(a.start, now);
-  return startDay == endDay
-      ? '$startDay, ${clockLabel(a.start)} – ${clockLabel(a.end)}'
-      : '$startDay ${clockLabel(a.start)} – ${_inline(endDay)} ${clockLabel(a.end)}';
+  final startKind = _dayKind(a.start, now);
+  final startLabel = _dayLabel(l, a.start, startKind);
+  final endLabel = _dayLabel(l, lastHour, endKind);
+  return startLabel == endLabel
+      ? l.whenSameDay(startLabel, clockLabel(l, a.start), clockLabel(l, a.end))
+      : l.whenDifferentDays(
+          startLabel,
+          clockLabel(l, a.start),
+          _dayInline(l, lastHour, endKind),
+          clockLabel(l, a.end),
+        );
 }
 
 // ---------------------------------------------------------------------------
 // Look
 // ---------------------------------------------------------------------------
 
-String severityLabel(AlertSeverity s) =>
-    _by(s, 'Good to know', 'Be careful', 'Important');
+String severityLabel(AppLocalizations l, AlertSeverity s) =>
+    _by(s, l.severityNotice, l.severityCaution, l.severitySevere);
 
 Color severityColor(AlertSeverity s) => _by(
   s,

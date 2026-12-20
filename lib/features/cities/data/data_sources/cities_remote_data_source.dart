@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:weather_app/core/databases/api/api.dart';
 import 'package:weather_app/features/cities/domain/entities/entities.dart';
 import '../models/models.dart';
@@ -10,7 +11,10 @@ abstract class CitiesRemoteDataSource {
 class CitiesRemoteDataSourceImpl implements CitiesRemoteDataSource {
   final ApiConsumer api;
 
-  CitiesRemoteDataSourceImpl({required this.api});
+  /// Tells which language the city names should come in.
+  final LanguageCodeProvider language;
+
+  CitiesRemoteDataSourceImpl({required this.api, required this.language});
 
   static const int _maxResults = 10;
 
@@ -21,7 +25,7 @@ class CitiesRemoteDataSourceImpl implements CitiesRemoteDataSource {
       queryParameters: {
         'name': query,
         'count': _maxResults,
-        'language': 'en',
+        'language': language.code,
         'format': 'json',
       },
     );

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:weather_app/core/core.dart';
 import 'package:weather_app/features/settings/settings.dart';
 import 'package:weather_app/features/weather/presentation/pages/weather/weather.dart';
@@ -9,6 +10,8 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   setUp();
   await getIt<CacheHelper>().init();
+  // Month and day names for every language the app supports.
+  await initializeDateFormatting();
   runApp(const MyApp());
   // The location step (first-launch permission, or reading the GPS when
   // "Use current location" is on) starts once the first frame is on screen.
@@ -31,20 +34,27 @@ class MyApp extends StatelessWidget {
         BlocProvider.value(value: getIt<SkyCubit>()),
         BlocProvider.value(value: getIt<SettingsCubit>()),
       ],
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.darkTheme,
-        // Arabic turns the whole app right-to-left (every screen, dialog and
-        // sheet sits below this).
-        builder: (context, child) =>
-            BlocSelector<SettingsCubit, SettingsState, bool>(
-              selector: (state) => state.settings.language.isRtl,
-              builder: (context, isRtl) => Directionality(
-                textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
-                child: OpenSkySplash(child: child!),
-              ),
-            ),
-        home: const WeatherView(),
+      // The app follows the language chosen in the settings: its texts, its
+      // font (Arabic has its own) and its direction (Arabic is right-to-left).
+      // Only the app's locale and theme change; the screens keep their state.
+      child: BlocSelector<SettingsCubit, SettingsState, AppLanguage>(
+        selector: (state) => state.settings.language,
+        builder: (context, language) => MaterialApp(
+          debugShowCheckedModeBanner: false,
+          onGenerateTitle: (context) => context.l10n.appName,
+          locale: Locale(language.languageCode),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          theme: AppTheme.forLanguage(language.languageCode),
+          // Every screen, dialog and sheet sits below this.
+          builder: (context, child) => Directionality(
+            textDirection: language.isRtl
+                ? TextDirection.rtl
+                : TextDirection.ltr,
+            child: OpenSkySplash(child: child!),
+          ),
+          home: const WeatherView(),
+        ),
       ),
     );
   }

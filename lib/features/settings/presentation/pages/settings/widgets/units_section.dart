@@ -1,6 +1,8 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/features/settings/domain/domain.dart';
+import 'package:weather_app/features/settings/presentation/mappers/unit_texts.dart';
 import '../../../manager/manager.dart';
 import 'settings_row.dart';
 import 'settings_section.dart';
@@ -14,11 +16,12 @@ class UnitsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final settings = context.select((SettingsCubit c) => c.state.settings);
     final cubit = context.read<SettingsCubit>();
+    final l = context.l10n;
     return SettingsSection(
-      title: 'Units & display',
+      title: l.settingsUnitsDisplay,
       children: [
         SettingsRow(
-          title: 'Temperature',
+          title: l.settingsTemperature,
           trailing: SettingsSegmented<TemperatureUnit>(
             options: [for (final u in TemperatureUnit.values) (u, u.label)],
             selected: settings.temperatureUnit,
@@ -26,9 +29,9 @@ class UnitsSection extends StatelessWidget {
           ),
         ),
         SettingsRow(
-          title: 'Wind speed',
+          title: l.settingsWindSpeed,
           trailing: SettingsSegmented<WindSpeedUnit>(
-            options: [for (final u in WindSpeedUnit.values) (u, u.label)],
+            options: [for (final u in WindSpeedUnit.values) (u, u.localized(l))],
             selected: settings.windSpeedUnit,
             onChanged: cubit.setWindSpeedUnit,
           ),
@@ -36,14 +39,14 @@ class UnitsSection extends StatelessWidget {
         Column(
           children: [
             SettingsRow(
-              title: 'Language',
+              title: l.settingsLanguage,
               trailing: SettingsSegmented<AppLanguage>(
-                options: [for (final l in AppLanguage.values) (l, l.label)],
+                options: [for (final lang in AppLanguage.values) (lang, lang.label)],
                 selected: settings.language,
                 onChanged: cubit.setLanguage,
               ),
             ),
-            const SettingsNote('Arabic switches the whole app to right-to-left.'),
+            SettingsNote(l.settingsLanguageNote),
           ],
         ),
       ],

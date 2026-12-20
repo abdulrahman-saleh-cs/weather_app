@@ -54,7 +54,7 @@ class AlertsView extends StatelessWidget {
                               child: AdaptiveSpinner(),
                             ),
                             AlertsStatus.failed => _Failed(
-                              message: state.errMessage,
+                              message: localizedError(context.l10n, state.errMessage),
                             ),
                             AlertsStatus.ready => _Ready(state: state),
                           },
@@ -93,7 +93,7 @@ class _TopBar extends StatelessWidget {
         ),
       ),
       const SizedBox(width: 14),
-      const Text('Alerts', style: AppTextStyles.titleLarge),
+      Text(context.l10n.alerts, style: AppTextStyles.titleLarge),
     ],
   );
 }
@@ -107,6 +107,7 @@ class _Ready extends StatelessWidget {
     final alerts = state.live;
     final now = state.cityNow;
     final city = state.cityName;
+    final l = context.l10n;
 
     if (alerts.isEmpty) {
       return Center(
@@ -116,16 +117,16 @@ class _Ready extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: 8,
             children: [
-              const Text(
-                'All clear',
-                style: TextStyle(
+              Text(
+                l.alertsAllClear,
+                style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
                   color: Colors.white,
                 ),
               ),
               Text(
-                'No alerts for $city in the next two days.',
+                l.alertsNoneFor(city),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 15,
@@ -144,11 +145,9 @@ class _Ready extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppDimensions.p20),
           child: Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: Text(
-              alerts.length == 1
-                  ? 'One thing to plan around in $city over the next two days.'
-                  : '${alerts.length} things to plan around in $city over the next two days.',
+              l.alertsPlanAround(alerts.length, city),
               style: TextStyle(
                 fontSize: 16,
                 height: 1.45,
@@ -192,7 +191,7 @@ class _Failed extends StatelessWidget {
             style: FilledButton.styleFrom(backgroundColor: Accent.coral),
             onPressed: context.read<AlertsCubit>().retry,
             icon: const Icon(Icons.refresh_rounded),
-            label: const Text('Retry'),
+            label: Text(context.l10n.retry),
           ),
         ],
       ),
@@ -217,7 +216,7 @@ class _Footnote extends StatelessWidget {
         ),
         Flexible(
           child: Text(
-            'Based on the forecast, not official warnings.',
+            context.l10n.basedOnForecast,
             style: TextStyle(
               fontSize: 12,
               color: Colors.white.withValues(alpha: .66),

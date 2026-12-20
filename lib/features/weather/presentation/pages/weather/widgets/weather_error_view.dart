@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/theme/theme.dart';
@@ -61,7 +62,7 @@ class WeatherErrorView extends StatelessWidget {
                           ),
                           onPressed: context.read<WeatherCubit>().retry,
                           icon: const Icon(Icons.refresh_rounded),
-                          label: const Text('Retry'),
+                          label: Text(context.l10n.retry),
                         ),
                       ],
                     ),

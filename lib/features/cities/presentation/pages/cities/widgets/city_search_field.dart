@@ -40,9 +40,9 @@ class CitySearchField extends StatelessWidget {
                 style: _textStyle,
                 // "collapsed" removes all built-in padding, so the text is
                 // centred by the Row and lines up with the icons.
-                decoration: const InputDecoration.collapsed(
-                  hintText: 'Search city',
-                  hintStyle: TextStyle(
+                decoration: InputDecoration.collapsed(
+                  hintText: context.l10n.searchCity,
+                  hintStyle: const TextStyle(
                     color: Colors.white54,
                     fontSize: 16,
                     height: 1.25,

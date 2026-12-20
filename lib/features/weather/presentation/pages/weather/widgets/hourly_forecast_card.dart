@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/core.dart';
 import 'package:weather_app/features/settings/settings.dart';
@@ -43,6 +42,7 @@ class HourlyForecastCard extends StatelessWidget {
 
   /// One tappable hour. [position] is its place in the visible list.
   Widget _tile(
+    BuildContext context,
     List<int> indexes,
     int position,
     TemperatureUnit unit, {
@@ -58,7 +58,7 @@ class HourlyForecastCard extends StatelessWidget {
         temperature: '${unit.fromCelsius(hour.temperature)}°',
         condition: hour.conditionAt(),
         isNight: hour.isNight,
-        time: position == 0 ? 'Now' : hour.time.replaceAll(':', '.'),
+        time: position == 0 ? context.l10n.now : hour.time.replaceAll(':', '.'),
         isNow: realIndex == selectedIndex,
         width: width,
       ),
@@ -81,14 +81,14 @@ class HourlyForecastCard extends StatelessWidget {
           if (slots == null)
             _ScrollableHours(
               itemCount: indexes.length,
-              itemBuilder: (position) => _tile(indexes, position, unit),
+              itemBuilder: (position) => _tile(context, indexes, position, unit),
             )
           else
             _SpreadHours(
               slots: slots,
               itemCount: indexes.length,
               itemBuilder: (position) =>
-                  _tile(indexes, position, unit, width: null),
+                  _tile(context, indexes, position, unit, width: null),
             ),
         ],
       ),
@@ -105,8 +105,11 @@ class _HourlyHeader extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     children: [
-      const Text('Today', style: AppTextStyles.titleLarge),
-      Text(DateFormat('MMM, d').format(date), style: AppTextStyles.bodyMedium),
+      Text(context.l10n.today, style: AppTextStyles.titleLarge),
+      Text(
+        formatDate(context, 'MMM, d', date),
+        style: AppTextStyles.bodyMedium,
+      ),
     ],
   );
 }

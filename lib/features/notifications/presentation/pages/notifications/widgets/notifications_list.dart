@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/theme/theme.dart';
@@ -40,7 +41,7 @@ class NotificationsList extends StatelessWidget {
           children: [
             if (fresh.isNotEmpty) ...[
               NotificationSectionHeader(
-                label: 'NEW',
+                label: context.l10n.notificationsNew,
                 count: fresh.length,
                 topGap: 0,
               ),
@@ -49,7 +50,7 @@ class NotificationsList extends StatelessWidget {
             ],
             if (older.isNotEmpty) ...[
               NotificationSectionHeader(
-                label: 'EARLIER',
+                label: context.l10n.notificationsEarlier,
                 topGap: fresh.isEmpty ? 0 : 8,
               ),
               for (final n in older)

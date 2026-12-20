@@ -35,13 +35,16 @@ enum WindSpeedUnit {
 }
 
 enum AppLanguage {
-  english('English'),
-  arabic('العربية');
+  english('English', 'en'),
+  arabic('العربية', 'ar');
 
-  const AppLanguage(this.label);
+  const AppLanguage(this.label, this.languageCode);
 
   /// The language written in itself, as shown on the settings control.
   final String label;
+
+  /// The language code of the app's locale: `'en'` or `'ar'`.
+  final String languageCode;
 
   /// Arabic switches the whole app to right-to-left.
   bool get isRtl => this == AppLanguage.arabic;

@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:weather_app/features/alerts/domain/entities/entities.dart';
 import '../../../mappers/alert_texts.dart';
@@ -18,7 +19,8 @@ class AlertCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = alertTextFor(alert);
+    final l = context.l10n;
+    final text = alertTextFor(l, alert);
     final color = severityColor(alert.severity);
     final showStrip = alert.type.hasStrip && alert.values.length >= 5;
 
@@ -43,7 +45,7 @@ class AlertCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _Pill(label: severityLabel(alert.severity), color: color),
+                    _Pill(label: severityLabel(l, alert.severity), color: color),
                     const SizedBox(height: 6),
                     Text(
                       text.title,
@@ -55,7 +57,7 @@ class AlertCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      whenOverride ?? alertWhen(alert, now),
+                      whenOverride ?? alertWhen(l, alert, now),
                       style: TextStyle(
                         fontSize: 13,
                         color: Colors.white.withValues(alpha: .68),
@@ -82,9 +84,10 @@ class AlertCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                _StripLabel(clockLabel(alert.stripStart)),
+                _StripLabel(clockLabel(l, alert.stripStart)),
                 _StripLabel(
                   clockLabel(
+                    l,
                     alert.stripStart.add(Duration(hours: alert.values.length)),
                   ),
                 ),

@@ -83,8 +83,14 @@ void setUp() {
   );
 
   // Data sources
+  // The language the user picked, read when a request is made.
+  getIt.registerLazySingleton<LanguageCodeProvider>(
+    () => LanguageCodeProvider(
+      () => getIt<SettingsCubit>().state.settings.language.languageCode,
+    ),
+  );
   getIt.registerLazySingleton<CitiesRemoteDataSource>(
-    () => CitiesRemoteDataSourceImpl(api: getIt()),
+    () => CitiesRemoteDataSourceImpl(api: getIt(), language: getIt()),
   );
   getIt.registerLazySingleton<CitiesLocalDataSource>(
     () => CitiesLocalDataSourceImpl(cache: getIt()),
@@ -217,7 +223,7 @@ void setUp() {
 
   // Data sources
   getIt.registerLazySingleton<PlaceNameRemoteDataSource>(
-    () => PlaceNameRemoteDataSourceImpl(api: getIt()),
+    () => PlaceNameRemoteDataSourceImpl(api: getIt(), language: getIt()),
   );
 
   //! Core

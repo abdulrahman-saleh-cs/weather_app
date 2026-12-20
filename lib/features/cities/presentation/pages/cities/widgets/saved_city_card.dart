@@ -121,7 +121,7 @@ class _CityInfo extends StatelessWidget {
       _Pulse(
         active: condition == null,
         child: Text(
-          condition?.label ?? '--',
+          condition?.localized(context.l10n) ?? '--',
           style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w500,
@@ -144,14 +144,14 @@ class _CurrentTag extends StatelessWidget {
       color: Colors.white.withValues(alpha: .22),
       borderRadius: BorderRadius.circular(99),
     ),
-    child: const Text(
-      'CURRENT',
-      style: TextStyle(
+    child: Text(
+      context.l10n.currentTag,
+      style: const TextStyle(
         fontSize: 10,
         letterSpacing: 1,
         fontWeight: FontWeight.w700,
         color: Colors.white,
-      ),
+      ).arabicSafe(context),
     ),
   );
 }
@@ -195,9 +195,11 @@ class _Reading extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 w == null
-                    ? 'H:--°  L:--°'
-                    : 'H:${unit.fromCelsius(w.maxTemp)}°  '
-                          'L:${unit.fromCelsius(w.minTemp)}°',
+                    ? context.l10n.highLow('--', '--')
+                    : context.l10n.highLow(
+                        '${unit.fromCelsius(w.maxTemp)}',
+                        '${unit.fromCelsius(w.minTemp)}',
+                      ),
                 style: TextStyle(
                   fontSize: 12,
                   color: Colors.white.withValues(alpha: .8),

@@ -1,3 +1,5 @@
+import 'package:weather_app/l10n/app_localizations.dart';
+
 /// Every weather condition the UI supports.
 enum WeatherCondition {
   clear,
@@ -18,19 +20,20 @@ enum WeatherCondition {
 enum DayPhase { morning, noon, sunset, night }
 
 extension WeatherConditionX on WeatherCondition {
-  String get label => switch (this) {
-    WeatherCondition.clear => 'Clear sky',
-    WeatherCondition.partlyCloudy => 'Partly cloudy',
-    WeatherCondition.cloudy => 'Cloudy',
-    WeatherCondition.fog => 'Foggy',
-    WeatherCondition.drizzle => 'Light drizzle',
-    WeatherCondition.rain => 'Rain',
-    WeatherCondition.heavyRain => 'Heavy rain',
-    WeatherCondition.thunderstorm => 'Thunderstorm',
-    WeatherCondition.snow => 'Snow',
-    WeatherCondition.sleet => 'Sleet',
-    WeatherCondition.hail => 'Hail',
-    WeatherCondition.windy => 'Windy',
+  /// The name of the condition in the app's language.
+  String localized(AppLocalizations l) => switch (this) {
+    WeatherCondition.clear => l.conditionClear,
+    WeatherCondition.partlyCloudy => l.conditionPartlyCloudy,
+    WeatherCondition.cloudy => l.conditionCloudy,
+    WeatherCondition.fog => l.conditionFog,
+    WeatherCondition.drizzle => l.conditionDrizzle,
+    WeatherCondition.rain => l.conditionRain,
+    WeatherCondition.heavyRain => l.conditionHeavyRain,
+    WeatherCondition.thunderstorm => l.conditionThunderstorm,
+    WeatherCondition.snow => l.conditionSnow,
+    WeatherCondition.sleet => l.conditionSleet,
+    WeatherCondition.hail => l.conditionHail,
+    WeatherCondition.windy => l.conditionWindy,
   };
 }
 

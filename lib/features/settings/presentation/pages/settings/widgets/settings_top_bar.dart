@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:weather_app/core/platform/platform.dart';
 import 'settings_style.dart';
@@ -11,7 +12,7 @@ class SettingsTopBar extends StatelessWidget {
     return Row(
       children: [
         IconButton(
-          tooltip: 'Back',
+          tooltip: context.l10n.back,
           onPressed: () => Navigator.of(context).pop(),
           icon: Icon(
             adaptiveBackIcon(context, material: Icons.chevron_left_rounded),
@@ -26,7 +27,9 @@ class SettingsTopBar extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 14),
-        const Expanded(child: Text('Settings', style: SettingsStyle.screenTitle)),
+        Expanded(
+          child: Text(context.l10n.settings, style: SettingsStyle.screenTitle),
+        ),
       ],
     );
   }

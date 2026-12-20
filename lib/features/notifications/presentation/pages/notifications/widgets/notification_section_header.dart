@@ -1,3 +1,4 @@
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'notification_style.dart';
 
@@ -24,7 +25,7 @@ class NotificationSectionHeader extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(4, topGap, 4, 8),
       child: Text(
         count == null ? label : '$label · $count',
-        style: NotificationStyle.section,
+        style: NotificationStyle.section.arabicSafe(context),
       ),
     );
   }
