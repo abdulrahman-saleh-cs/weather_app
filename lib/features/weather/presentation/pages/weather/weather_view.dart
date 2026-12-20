@@ -94,6 +94,21 @@ class WeatherView extends StatelessWidget {
                 previous.deviceLocation != current.deviceLocation,
             listener: (context, _) => _showPlace(context),
           ),
+          // The phone is in a named city: make sure it is in the Cities list.
+          BlocListener<SettingsCubit, SettingsState>(
+            listenWhen: (previous, current) =>
+                current.settings.useCurrentLocation &&
+                current.deviceLocation?.name != null &&
+                previous.deviceLocation != current.deviceLocation,
+            listener: (context, state) {
+              final gps = state.deviceLocation!;
+              context.read<CitiesCubit>().addDetectedCity(
+                name: gps.name!,
+                latitude: gps.latitude,
+                longitude: gps.longitude,
+              );
+            },
+          ),
           // Whenever the alerts of a city are (re)calculated, update the
           // notifications: add the new ones, mark the finished ones.
           BlocListener<AlertsCubit, AlertsState>(
