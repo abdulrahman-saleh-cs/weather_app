@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:weather_app/core/weather_ui/weather_ui.dart';
+import 'package:weather_app/features/settings/settings.dart';
 import '../../../mappers/precipitation_kind.dart';
 import 'weather_metric_item.dart';
 
@@ -10,6 +11,7 @@ class WeatherMetricsBar extends StatelessWidget {
     required this.precipitationKind,
     required this.humidity,
     required this.windSpeed,
+    this.windUnit = WindSpeedUnit.kmh,
   });
 
   /// Null when the weather service has no value ("--" is shown).
@@ -18,7 +20,12 @@ class WeatherMetricsBar extends StatelessWidget {
   /// What the chance is about: rain, snow, hail ...
   final PrecipitationKind precipitationKind;
   final int humidity;
+
+  /// Wind speed in km/h, as the weather service sends it.
   final double windSpeed;
+
+  /// The unit the user chose; [windSpeed] is converted to it.
+  final WindSpeedUnit windUnit;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -38,7 +45,7 @@ class WeatherMetricsBar extends StatelessWidget {
       ),
       WeatherMetricItem(
         icon: Icons.air_rounded,
-        value: '${windSpeed.round()} km/h',
+        value: '${windUnit.fromKmh(windSpeed)} ${windUnit.label}',
         label: 'Wind',
         color: Accent.amber,
       ),

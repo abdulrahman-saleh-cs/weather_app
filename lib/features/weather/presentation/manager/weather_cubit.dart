@@ -81,7 +81,9 @@ class WeatherCubit extends Cubit<WeatherState> {
         final hour = keep != null && keep < weather.hourlyForecast.length
             ? keep
             : _nowIndex(weather);
-        emit(WeatherSuccess(weather, selectedHour: hour));
+        emit(
+          WeatherSuccess(weather, selectedHour: hour, updatedAt: _lastLoaded),
+        );
       },
     );
   }

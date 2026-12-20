@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/theme/theme.dart';
 import 'package:weather_app/core/weather_ui/weather_ui.dart';
+import 'package:weather_app/features/settings/settings.dart';
 
 class WeatherHeader extends StatelessWidget {
   const WeatherHeader({
@@ -9,12 +11,16 @@ class WeatherHeader extends StatelessWidget {
     required this.cityName,
     this.onCityTap,
     this.onBellTap,
+    this.onSettingsTap,
     this.onRefreshTap,
     this.alertCount = 0,
   });
   final String cityName;
   final VoidCallback? onCityTap;
   final VoidCallback? onBellTap;
+
+  /// The gear on the far right. Opens the settings.
+  final VoidCallback? onSettingsTap;
 
   /// When set, a refresh button is shown (used on tablet / desktop).
   final VoidCallback? onRefreshTap;
@@ -51,29 +57,68 @@ class WeatherHeader extends StatelessWidget {
       ),
       Row(
         mainAxisSize: MainAxisSize.min,
-        spacing: 8,
+        spacing: _buttonGap,
         children: [
           if (onRefreshTap != null)
             GestureDetector(
               onTap: onRefreshTap,
               child: const GlassCard(
                 radius: 99,
-                padding: EdgeInsets.all(10),
+                padding: EdgeInsets.all(_buttonPadding),
                 child: Icon(
                   Icons.refresh_rounded,
                   color: Colors.white,
-                  size: 22,
+                  size: _iconSize,
                 ),
               ),
             ),
-          GestureDetector(
-            onTap: onBellTap,
-            child: _RingingBell(count: alertCount),
+          _AlertsBell(onTap: onBellTap, count: alertCount),
+          Semantics(
+            button: true,
+            label: 'Settings',
+            child: GestureDetector(
+              onTap: onSettingsTap,
+              child: const GlassCard(
+                radius: 99,
+                padding: EdgeInsets.all(_buttonPadding),
+                child: Icon(
+                  Icons.settings_rounded,
+                  color: Colors.white,
+                  size: _iconSize,
+                ),
+              ),
+            ),
           ),
         ],
       ),
     ],
   );
+}
+
+// The round buttons on the right are 44 px wide (22 px icon + 11 px around
+// it), with 10 px between them.
+const double _iconSize = 22;
+const double _buttonPadding = 11;
+const double _buttonGap = 10;
+
+/// The bell. While "Weather alerts" is off in the settings it stays in place
+/// but does nothing and shows no number.
+class _AlertsBell extends StatelessWidget {
+  const _AlertsBell({required this.onTap, required this.count});
+
+  final VoidCallback? onTap;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final alertsOn = context.select(
+      (SettingsCubit c) => c.state.settings.weatherAlertsEnabled,
+    );
+    return GestureDetector(
+      onTap: alertsOn ? onTap : null,
+      child: _RingingBell(count: alertsOn ? count : 0),
+    );
+  }
 }
 
 class _RingingBell extends StatefulWidget {
@@ -111,7 +156,7 @@ class _RingingBellState extends State<_RingingBell>
       const red = Color(0xFFFF5A5F);
       return GlassCard(
         radius: 99,
-        padding: const EdgeInsets.all(10),
+        padding: const EdgeInsets.all(_buttonPadding),
         child: Stack(
           clipBehavior: Clip.none,
           children: [
@@ -121,7 +166,7 @@ class _RingingBellState extends State<_RingingBell>
               child: const Icon(
                 Icons.notifications_rounded,
                 color: Colors.white,
-                size: 22,
+                size: _iconSize,
               ),
             ),
             if (hasAlerts)

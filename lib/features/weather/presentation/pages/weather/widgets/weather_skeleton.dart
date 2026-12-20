@@ -5,6 +5,7 @@ import 'package:weather_app/core/theme/theme.dart';
 import 'package:weather_app/core/weather_ui/weather_ui.dart';
 import 'package:weather_app/features/cities/cities.dart';
 import 'package:weather_app/features/notifications/notifications.dart';
+import 'package:weather_app/features/settings/settings.dart';
 import '../layouts/layouts.dart';
 import 'skeleton_shimmer.dart';
 import 'weather_data_card.dart';
@@ -82,8 +83,15 @@ class WeatherPlaceholderHeader extends StatelessWidget {
       return const Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          SkeletonBox(width: 150, height: 42, radius: 21),
-          SkeletonBox(width: 42, height: 42, radius: 21),
+          SkeletonBox(width: 150, height: 44, radius: 22),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 10,
+            children: [
+              SkeletonBox(width: 44, height: 44, radius: 22),
+              SkeletonBox(width: 44, height: 44, radius: 22),
+            ],
+          ),
         ],
       );
     }
@@ -94,6 +102,7 @@ class WeatherPlaceholderHeader extends StatelessWidget {
       cityName: cityName,
       onCityTap: () => CitiesView.open(context),
       onBellTap: () => NotificationsView.open(context),
+      onSettingsTap: () => SettingsView.open(context),
       // The refresh button keeps its place, so nothing moves when data arrives.
       onRefreshTap: wide ? () {} : null,
       alertCount: alertCount,

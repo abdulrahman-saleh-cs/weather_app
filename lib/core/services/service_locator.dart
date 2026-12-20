@@ -5,6 +5,7 @@ import 'package:weather_app/core/core.dart';
 import 'package:weather_app/features/alerts/alerts.dart';
 import 'package:weather_app/features/cities/cities.dart';
 import 'package:weather_app/features/notifications/notifications.dart';
+import 'package:weather_app/features/settings/settings.dart';
 import 'package:weather_app/features/weather/data/data.dart';
 import 'package:weather_app/features/weather/domain/domain.dart';
 import 'package:weather_app/features/weather/presentation/manager/manager.dart';
@@ -136,6 +137,56 @@ void setUp() {
   // Data sources
   getIt.registerLazySingleton<NotificationsLocalDataSource>(
     () => NotificationsLocalDataSourceImpl(cache: getIt()),
+  );
+
+  //! Features - Settings
+
+  // Bloc. One instance for the whole app: the language changes the app itself.
+  getIt.registerLazySingleton<SettingsCubit>(
+    () => SettingsCubit(
+      getSettings: getIt(),
+      saveSettings: getIt(),
+      getLastUpdated: getIt(),
+      saveLastUpdated: getIt(),
+      clearCachedData: getIt(),
+      getAppVersion: getIt(),
+    ),
+  );
+
+  // Use cases
+  getIt.registerLazySingleton<GetSettings>(
+    () => GetSettings(repository: getIt()),
+  );
+  getIt.registerLazySingleton<SaveSettings>(
+    () => SaveSettings(repository: getIt()),
+  );
+  getIt.registerLazySingleton<GetLastUpdated>(
+    () => GetLastUpdated(repository: getIt()),
+  );
+  getIt.registerLazySingleton<SaveLastUpdated>(
+    () => SaveLastUpdated(repository: getIt()),
+  );
+  getIt.registerLazySingleton<ClearCachedData>(
+    () => ClearCachedData(repository: getIt()),
+  );
+  getIt.registerLazySingleton<GetAppVersion>(
+    () => GetAppVersion(repository: getIt()),
+  );
+
+  // Repository
+  getIt.registerLazySingleton<SettingsRepository>(
+    () => SettingsRepositoryImpl(
+      localDataSource: getIt(),
+      appInfoDataSource: getIt(),
+    ),
+  );
+
+  // Data sources
+  getIt.registerLazySingleton<SettingsLocalDataSource>(
+    () => SettingsLocalDataSourceImpl(cache: getIt()),
+  );
+  getIt.registerLazySingleton<AppInfoDataSource>(
+    () => AppInfoDataSourceImpl(),
   );
 
   //! Core

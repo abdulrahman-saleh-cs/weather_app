@@ -5,6 +5,7 @@ import 'package:weather_app/core/core.dart';
 import 'package:weather_app/features/alerts/alerts.dart';
 import 'package:weather_app/features/cities/cities.dart';
 import 'package:weather_app/features/notifications/notifications.dart';
+import 'package:weather_app/features/settings/settings.dart';
 import '../../../manager/manager.dart';
 import '../../../mappers/precipitation_kind.dart';
 import '../../../mappers/weather_sky.dart';
@@ -38,6 +39,11 @@ class WeatherBody extends StatelessWidget {
               sky.condition,
               sky.phase,
               remember: sky.isNow,
+            );
+            // "Last updated" in the settings (no change when only the selected
+            // hour changed).
+            context.read<SettingsCubit>().markUpdated(
+              state.updatedAt ?? DateTime.now(),
             );
           },
           child: BlocBuilder<WeatherCubit, WeatherState>(
@@ -83,6 +89,10 @@ class _Content extends StatelessWidget {
     final weather = state.weather;
     final hour = weather.hourlyForecast[state.selectedHour];
     final cubit = context.read<WeatherCubit>();
+    // The weather service sends Celsius and km/h; the user's choice is applied
+    // only when a number is shown.
+    final settings = context.select((SettingsCubit c) => c.state.settings);
+    final tempUnit = settings.temperatureUnit;
 
     // The look of the selected hour (the same one the sky is showing).
     final condition = skyFor(state).condition;
@@ -91,9 +101,9 @@ class _Content extends StatelessWidget {
     final hero = CurrentWeatherSection(
       condition: condition,
       isNight: hour.isNight,
-      currentDegree: hour.temperature.round(),
-      maxDegree: weather.tempMax.round(),
-      minDegree: weather.tempMin.round(),
+      currentDegree: tempUnit.fromCelsius(hour.temperature),
+      maxDegree: tempUnit.fromCelsius(weather.tempMax),
+      minDegree: tempUnit.fromCelsius(weather.tempMin),
     );
     // The chance is the day's highest, so the tile names what the DAY brings
     // (rain, snow, hail ...), not what falls this minute.
@@ -105,6 +115,7 @@ class _Content extends StatelessWidget {
       precipitationKind: precipitationKindFor(kDebugWeatherCode ?? dayCode),
       humidity: weather.humidity,
       windSpeed: weather.windSpeed,
+      windUnit: settings.windSpeedUnit,
     );
     final hourly = HourlyForecastCard(
       hours: weather.hourlyForecast,
@@ -120,6 +131,7 @@ class _Content extends StatelessWidget {
       (NotificationsCubit c) => c.state.unseenCount,
     );
     void openAlerts() => NotificationsView.open(context);
+    void openSettings() => SettingsView.open(context);
     final alerts = context.read<AlertsCubit>();
     // Pull-to-refresh and the refresh button reload the alerts too.
     Future<void> refresh() {
@@ -132,6 +144,7 @@ class _Content extends StatelessWidget {
       onCityTap: openCities,
       onRefreshTap: refresh,
       onBellTap: openAlerts,
+      onSettingsTap: openSettings,
       alertCount: alertCount,
     );
 
@@ -144,6 +157,7 @@ class _Content extends StatelessWidget {
                 cityName: weather.cityName,
                 onCityTap: openCities,
                 onBellTap: openAlerts,
+                onSettingsTap: openSettings,
                 alertCount: alertCount,
               ),
               hero: hero,
@@ -163,10 +177,12 @@ class _Content extends StatelessWidget {
               onRefresh: refresh,
               sidebar: WeatherSidebar(
                 cityName: weather.cityName,
-                temperature: hour.temperature.round(),
+                temperature: tempUnit.fromCelsius(hour.temperature),
                 condition: condition,
                 isNight: hour.isNight,
-                onAlertsTap: openAlerts,
+                // Like the bell: nothing happens while alerts are off.
+                onAlertsTap: settings.weatherAlertsEnabled ? openAlerts : null,
+                onSettingsTap: openSettings,
               ),
               header: wideHeader,
               hero: hero,

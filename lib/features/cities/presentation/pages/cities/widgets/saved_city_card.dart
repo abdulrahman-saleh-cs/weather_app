@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/core.dart';
 import 'package:weather_app/features/cities/domain/domain.dart';
+import 'package:weather_app/features/settings/settings.dart';
 
 /// A saved city, tinted with the gradient of its own current weather.
 class SavedCityCard extends StatelessWidget {
@@ -162,6 +164,9 @@ class _Reading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final w = weather;
+    final unit = context.select(
+      (SettingsCubit c) => c.state.settings.temperatureUnit,
+    );
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -179,7 +184,7 @@ class _Reading extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                w == null ? '--°' : '${w.temperature}°',
+                w == null ? '--°' : '${unit.fromCelsius(w.temperature)}°',
                 style: const TextStyle(
                   fontSize: 40,
                   fontWeight: FontWeight.w600,
@@ -189,7 +194,10 @@ class _Reading extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                w == null ? 'H:--°  L:--°' : 'H:${w.maxTemp}°  L:${w.minTemp}°',
+                w == null
+                    ? 'H:--°  L:--°'
+                    : 'H:${unit.fromCelsius(w.maxTemp)}°  '
+                          'L:${unit.fromCelsius(w.minTemp)}°',
                 style: TextStyle(
                   fontSize: 12,
                   color: Colors.white.withValues(alpha: .8),

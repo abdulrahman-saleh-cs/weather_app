@@ -1,0 +1,93 @@
+import 'package:equatable/equatable.dart';
+
+/// Temperatures come from the weather service in Celsius.
+enum TemperatureUnit {
+  celsius('°C'),
+  fahrenheit('°F');
+
+  const TemperatureUnit(this.label);
+
+  /// Text shown on the settings control.
+  final String label;
+
+  /// A temperature in Celsius, rounded, in this unit.
+  int fromCelsius(num celsius) => switch (this) {
+    TemperatureUnit.celsius => celsius.round(),
+    TemperatureUnit.fahrenheit => (celsius * 9 / 5 + 32).round(),
+  };
+}
+
+/// Wind speeds come from the weather service in km/h.
+enum WindSpeedUnit {
+  kmh('km/h'),
+  mph('mph');
+
+  const WindSpeedUnit(this.label);
+
+  /// Text shown next to a wind speed and on the settings control.
+  final String label;
+
+  /// A wind speed in km/h, rounded, in this unit.
+  int fromKmh(num kmh) => switch (this) {
+    WindSpeedUnit.kmh => kmh.round(),
+    WindSpeedUnit.mph => (kmh * 0.621371).round(),
+  };
+}
+
+enum AppLanguage {
+  english('English'),
+  arabic('العربية');
+
+  const AppLanguage(this.label);
+
+  /// The language written in itself, as shown on the settings control.
+  final String label;
+
+  /// Arabic switches the whole app to right-to-left.
+  bool get isRtl => this == AppLanguage.arabic;
+}
+
+/// What the user chose on the settings screen.
+class AppSettings extends Equatable {
+  const AppSettings({
+    this.temperatureUnit = TemperatureUnit.celsius,
+    this.windSpeedUnit = WindSpeedUnit.kmh,
+    this.language = AppLanguage.english,
+    this.useCurrentLocation = false,
+    this.weatherAlertsEnabled = true,
+  });
+
+  final TemperatureUnit temperatureUnit;
+  final WindSpeedUnit windSpeedUnit;
+  final AppLanguage language;
+
+  /// Saved only for now. Reading the phone's location comes later.
+  final bool useCurrentLocation;
+
+  /// Saved only for now. Push notifications come later; while this is off the
+  /// bell on the home screen does nothing and shows no number.
+  final bool weatherAlertsEnabled;
+
+  AppSettings copyWith({
+    TemperatureUnit? temperatureUnit,
+    WindSpeedUnit? windSpeedUnit,
+    AppLanguage? language,
+    bool? useCurrentLocation,
+    bool? weatherAlertsEnabled,
+  }) => AppSettings(
+    temperatureUnit: temperatureUnit ?? this.temperatureUnit,
+    windSpeedUnit: windSpeedUnit ?? this.windSpeedUnit,
+    language: language ?? this.language,
+    useCurrentLocation: useCurrentLocation ?? this.useCurrentLocation,
+    weatherAlertsEnabled: weatherAlertsEnabled ?? this.weatherAlertsEnabled,
+  );
+
+  @override
+  List<Object?> get props => [
+    temperatureUnit,
+    windSpeedUnit,
+    language,
+    useCurrentLocation,
+    weatherAlertsEnabled,
+  ];
+}

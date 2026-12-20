@@ -21,15 +21,21 @@ class WeatherLoading extends WeatherState {
 }
 
 class WeatherSuccess extends WeatherState {
-  const WeatherSuccess(this.weather, {this.selectedHour = 0});
+  const WeatherSuccess(this.weather, {this.selectedHour = 0, this.updatedAt});
 
   final WeatherEntity weather;
   final int selectedHour; // index into weather.hourlyForecast
 
-  WeatherSuccess copyWith({int? selectedHour}) =>
-      WeatherSuccess(weather, selectedHour: selectedHour ?? this.selectedHour);
+  /// When this weather was loaded ("Last updated" in the settings).
+  final DateTime? updatedAt;
+
+  WeatherSuccess copyWith({int? selectedHour}) => WeatherSuccess(
+    weather,
+    selectedHour: selectedHour ?? this.selectedHour,
+    updatedAt: updatedAt,
+  );
   @override
-  List<Object?> get props => [weather, selectedHour];
+  List<Object?> get props => [weather, selectedHour, updatedAt];
 }
 
 class WeatherFailure extends WeatherState {

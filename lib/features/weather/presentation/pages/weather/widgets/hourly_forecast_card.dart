@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/core.dart';
+import 'package:weather_app/features/settings/settings.dart';
 import 'package:weather_app/features/weather/domain/domain.dart';
 import '../../../mappers/weather_ui_mapper.dart';
 import '../layouts/weather_layout_metrics.dart';
@@ -40,7 +42,12 @@ class HourlyForecastCard extends StatelessWidget {
   }
 
   /// One tappable hour. [position] is its place in the visible list.
-  Widget _tile(List<int> indexes, int position, {double? width = 66}) {
+  Widget _tile(
+    List<int> indexes,
+    int position,
+    TemperatureUnit unit, {
+    double? width = 66,
+  }) {
     final realIndex = indexes[position];
     final hour = hours[realIndex];
 
@@ -48,7 +55,7 @@ class HourlyForecastCard extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: () => onSelected(realIndex),
       child: HourlyItemWidget(
-        temperature: '${hour.temperature.round()}°',
+        temperature: '${unit.fromCelsius(hour.temperature)}°',
         condition: hour.conditionAt(),
         isNight: hour.isNight,
         time: position == 0 ? 'Now' : hour.time.replaceAll(':', '.'),
@@ -62,6 +69,9 @@ class HourlyForecastCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final indexes = _upcomingIndexes;
     final slots = context.layoutMetrics.hourlyCount;
+    final unit = context.select(
+      (SettingsCubit c) => c.state.settings.temperatureUnit,
+    );
 
     return WeatherDataCard(
       child: Column(
@@ -71,13 +81,14 @@ class HourlyForecastCard extends StatelessWidget {
           if (slots == null)
             _ScrollableHours(
               itemCount: indexes.length,
-              itemBuilder: (position) => _tile(indexes, position),
+              itemBuilder: (position) => _tile(indexes, position, unit),
             )
           else
             _SpreadHours(
               slots: slots,
               itemCount: indexes.length,
-              itemBuilder: (position) => _tile(indexes, position, width: null),
+              itemBuilder: (position) =>
+                  _tile(indexes, position, unit, width: null),
             ),
         ],
       ),

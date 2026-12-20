@@ -12,6 +12,7 @@ class WeatherSidebar extends StatelessWidget {
     required this.condition,
     required this.isNight,
     this.onAlertsTap,
+    this.onSettingsTap,
   });
 
   final String cityName;
@@ -19,6 +20,7 @@ class WeatherSidebar extends StatelessWidget {
   final WeatherCondition condition;
   final bool isNight;
   final VoidCallback? onAlertsTap;
+  final VoidCallback? onSettingsTap;
 
   static const _items = [
     (Icons.home_rounded, 'Today'),
@@ -46,7 +48,11 @@ class WeatherSidebar extends StatelessWidget {
                     icon: _items[i].$1,
                     label: _items[i].$2,
                     selected: i == 0,
-                    onTap: _items[i].$2 == 'Alerts' ? onAlertsTap : null,
+                    onTap: switch (_items[i].$2) {
+                      'Alerts' => onAlertsTap,
+                      'Settings' => onSettingsTap,
+                      _ => null,
+                    },
                   ),
                 const _SectionLabel('Current city'),
                 _CityTile(

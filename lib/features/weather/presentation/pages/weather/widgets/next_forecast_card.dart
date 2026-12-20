@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:weather_app/core/core.dart';
+import 'package:weather_app/features/settings/settings.dart';
 import 'package:weather_app/features/weather/domain/domain.dart';
 import '../../../mappers/weather_ui_mapper.dart';
 import '../layouts/weather_layout_metrics.dart';
@@ -15,8 +17,12 @@ class NextForecastCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final next = days.skip(1).take(context.layoutMetrics.forecastDays).toList();
-    final lo = next.map((d) => d.minTemp).reduce(math.min);
-    final hi = next.map((d) => d.maxTemp).reduce(math.max);
+    final unit = context.select(
+      (SettingsCubit c) => c.state.settings.temperatureUnit,
+    );
+    // Converted first, so the bars share one scale in the chosen unit.
+    final lo = next.map((d) => unit.fromCelsius(d.minTemp)).reduce(math.min);
+    final hi = next.map((d) => unit.fromCelsius(d.maxTemp)).reduce(math.max);
     return WeatherDataCard(
       child: Column(
         spacing: AppDimensions.p10,
@@ -36,8 +42,8 @@ class NextForecastCard extends StatelessWidget {
             ForecastDayRow(
               day: DateFormat('EEEE').format(DateTime.parse(day.day)),
               condition: day.condition,
-              maxTemperature: day.maxTemp,
-              minTemperature: day.minTemp,
+              maxTemperature: unit.fromCelsius(day.maxTemp),
+              minTemperature: unit.fromCelsius(day.minTemp),
               rangeMin: lo,
               rangeMax: hi,
             ),

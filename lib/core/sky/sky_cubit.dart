@@ -29,16 +29,14 @@ SkyState skyFromClock(DateTime now) {
 class SkyCubit extends Cubit<SkyState> {
   SkyCubit({required CacheHelper cache, DateTime Function()? clock})
       : _cache = cache,
-        _saved = cache.getString(key: _key),
-        super(_decode(cache.getString(key: _key)) ??
+        super(_decode(cache.getString(key: cacheKey)) ??
             skyFromClock((clock ?? DateTime.now)()));
 
   final CacheHelper _cache;
 
-  /// What is stored right now (so the same sky is never written twice).
-  String? _saved;
-
-  static const _key = 'last_sky';
+  /// Where the last real sky is stored. Public because "Clear cached data"
+  /// in the settings removes it.
+  static const cacheKey = 'last_sky';
 
   /// Shows [condition] and [phase] behind every screen.
   ///
@@ -52,9 +50,10 @@ class SkyCubit extends Cubit<SkyState> {
 
   void _remember(SkyState sky) {
     final encoded = _encode(sky);
-    if (encoded == _saved) return;
-    _saved = encoded;
-    _cache.saveData(key: _key, value: encoded);
+    // Compared with what is really stored (it can be cleared from outside),
+    // so the same sky is never written twice.
+    if (encoded == _cache.getString(key: cacheKey)) return;
+    _cache.saveData(key: cacheKey, value: encoded);
   }
 
   static String _encode(SkyState sky) => '${sky.condition.name}|${sky.phase.name}';

@@ -1,0 +1,57 @@
+import 'dart:convert';
+import 'package:weather_app/core/databases/cache/cache_helper.dart';
+import 'package:weather_app/core/sky/sky.dart';
+import '../models/models.dart';
+
+abstract class SettingsLocalDataSource {
+  AppSettingsModel getSettings();
+  Future<void> saveSettings(AppSettingsModel settings);
+  DateTime? getLastUpdated();
+  Future<void> saveLastUpdated(DateTime time);
+
+  /// Removes what the app saved about the weather. Cities, notifications and
+  /// settings are not touched.
+  Future<void> clearCachedData();
+}
+
+class SettingsLocalDataSourceImpl implements SettingsLocalDataSource {
+  final CacheHelper cache;
+
+  SettingsLocalDataSourceImpl({required this.cache});
+
+  static const _settingsKey = 'app_settings';
+  static const _lastUpdatedKey = 'weather_last_updated';
+
+  /// The weather the phone remembers: when it was loaded and the sky it had.
+  static const _weatherKeys = [_lastUpdatedKey, SkyCubit.cacheKey];
+
+  @override
+  AppSettingsModel getSettings() {
+    final raw = cache.getString(key: _settingsKey);
+    if (raw == null) return const AppSettingsModel();
+    return AppSettingsModel.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+  }
+
+  @override
+  Future<void> saveSettings(AppSettingsModel settings) async {
+    await cache.saveData(key: _settingsKey, value: jsonEncode(settings.toJson()));
+  }
+
+  @override
+  DateTime? getLastUpdated() {
+    final raw = cache.getString(key: _lastUpdatedKey);
+    return raw == null ? null : DateTime.tryParse(raw);
+  }
+
+  @override
+  Future<void> saveLastUpdated(DateTime time) async {
+    await cache.saveData(key: _lastUpdatedKey, value: time.toIso8601String());
+  }
+
+  @override
+  Future<void> clearCachedData() async {
+    for (final key in _weatherKeys) {
+      await cache.removeData(key: key);
+    }
+  }
+}
