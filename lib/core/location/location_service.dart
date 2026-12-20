@@ -45,16 +45,36 @@ class GeolocatorLocationService implements LocationService {
 
   @override
   Future<GpsPoint> getCurrentPosition({required Duration timeout}) async {
-    final position = await Geolocator.getCurrentPosition(
-      // A city-level position is enough for weather, and it arrives faster.
-      locationSettings: LocationSettings(
-        accuracy: LocationAccuracy.low,
-        timeLimit: timeout,
-      ),
-      // The plugin's own limit is not honoured on every platform, so this one
-      // is the safety net: it always ends.
-    ).timeout(timeout + const Duration(seconds: 2));
-    return GpsPoint(position.latitude, position.longitude);
+    try {
+      final position = await Geolocator.getCurrentPosition(
+        // `medium` is still city-level, but unlike `low` it does not depend on
+        // cell towers and Wi-Fi alone. An emulator has neither, so with `low`
+        // it never receives a position, even when a mock location was sent.
+        locationSettings: LocationSettings(
+          accuracy: LocationAccuracy.medium,
+          timeLimit: timeout,
+        ),
+        // The plugin's own limit is not honoured on every platform, so this one
+        // is the safety net: it always ends.
+      ).timeout(timeout + const Duration(seconds: 2));
+      return GpsPoint(position.latitude, position.longitude);
+    } catch (_) {
+      // No fresh position in time: the last one the phone knows is good
+      // enough for weather. If there is none, the original error goes on.
+      final last = await _lastKnown();
+      if (last != null) return last;
+      rethrow;
+    }
+  }
+
+  Future<GpsPoint?> _lastKnown() async {
+    try {
+      final position = await Geolocator.getLastKnownPosition();
+      if (position == null) return null;
+      return GpsPoint(position.latitude, position.longitude);
+    } catch (_) {
+      return null;
+    }
   }
 
   @override

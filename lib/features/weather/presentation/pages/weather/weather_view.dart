@@ -12,7 +12,8 @@ import 'widgets/auto_refresh.dart';
 /// The place whose weather the home screen shows.
 typedef _Place = ({double lat, double lon, String name});
 
-/// The label of the phone's position (there is no street or city lookup yet).
+/// The label of the phone's position, used only when the name of the city
+/// could not be found.
 const _currentLocationName = 'Current location';
 
 /// - While the start-up location step is running: `null` (wait, so the home
@@ -28,7 +29,7 @@ _Place? _placeFor(SettingsState settings, CityEntity? selected) {
     return (
       lat: gps.latitude,
       lon: gps.longitude,
-      name: _currentLocationName,
+      name: gps.name ?? _currentLocationName,
     );
   }
   if (selected == null) return null;

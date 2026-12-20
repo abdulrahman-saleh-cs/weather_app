@@ -208,7 +208,12 @@ void setUp() {
 
   // Repository
   getIt.registerLazySingleton<LocationRepository>(
-    () => LocationRepositoryImpl(service: getIt()),
+    () => LocationRepositoryImpl(service: getIt(), placeNames: getIt()),
+  );
+
+  // Data sources
+  getIt.registerLazySingleton<PlaceNameRemoteDataSource>(
+    () => PlaceNameRemoteDataSourceImpl(api: getIt()),
   );
 
   //! Core

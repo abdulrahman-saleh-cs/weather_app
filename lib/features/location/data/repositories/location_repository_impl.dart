@@ -1,14 +1,21 @@
+import 'package:flutter/foundation.dart';
 import 'package:weather_app/core/location/location.dart';
 import 'package:weather_app/features/location/domain/domain.dart';
+import '../data_sources/data_sources.dart';
 
 class LocationRepositoryImpl implements LocationRepository {
   final LocationService service;
+  final PlaceNameRemoteDataSource placeNames;
 
-  LocationRepositoryImpl({required this.service});
+  LocationRepositoryImpl({required this.service, required this.placeNames});
 
   /// How long to wait for a position. An emulator with no mock location never
   /// answers, so this is what keeps the app from waiting forever.
   static const _timeout = Duration(seconds: 8);
+
+  /// How long to wait for the city name. It is only a label, so the app does
+  /// not wait long for it.
+  static const _nameTimeout = Duration(seconds: 4);
 
   @override
   Future<LocationResult> getCurrentLocation() => _locate(ask: false);
@@ -20,7 +27,8 @@ class LocationRepositoryImpl implements LocationRepository {
   Future<bool> openAppSettings() async {
     try {
       return await service.openAppSettings();
-    } catch (_) {
+    } catch (error) {
+      debugPrint('[location] openAppSettings failed: $error');
       return false;
     }
   }
@@ -30,12 +38,15 @@ class LocationRepositoryImpl implements LocationRepository {
   Future<LocationResult> _locate({required bool ask}) async {
     try {
       if (!await service.isServiceEnabled()) {
+        debugPrint('[location] location services are off');
         return const LocationResult(LocationAccess.serviceDisabled);
       }
 
       var permission = await service.checkPermission();
+      debugPrint('[location] permission: $permission (ask: $ask)');
       if (permission == DevicePermission.denied && ask) {
         permission = await service.requestPermission();
+        debugPrint('[location] permission after asking: $permission');
       }
       switch (permission) {
         case DevicePermission.deniedForever:
@@ -47,14 +58,37 @@ class LocationRepositoryImpl implements LocationRepository {
       }
 
       final point = await service.getCurrentPosition(timeout: _timeout);
+      debugPrint('[location] position: ${point.latitude}, ${point.longitude}');
+      final name = await _placeName(point);
       return LocationResult(
         LocationAccess.granted,
-        DeviceLocation(latitude: point.latitude, longitude: point.longitude),
+        DeviceLocation(
+          latitude: point.latitude,
+          longitude: point.longitude,
+          name: name,
+        ),
       );
-    } catch (_) {
+    } catch (error) {
       // Timeout, LocationServiceDisabledException, a missing manifest entry
-      // ... all of them mean the same to the app: no position right now.
+      // ... all of them mean the same to the app: no position right now. The
+      // real reason is printed so it can be found in the console.
+      debugPrint('[location] could not read a position: $error');
       return const LocationResult(LocationAccess.failed);
+    }
+  }
+
+  /// The name of the city at [point], or `null` (no internet, slow answer...).
+  /// Never throws: a missing name must not stop the weather from loading.
+  Future<String?> _placeName(GpsPoint point) async {
+    try {
+      final name = await placeNames
+          .getPlaceName(latitude: point.latitude, longitude: point.longitude)
+          .timeout(_nameTimeout);
+      debugPrint('[location] place name: $name');
+      return name;
+    } catch (error) {
+      debugPrint('[location] could not find the place name: $error');
+      return null;
     }
   }
 }
