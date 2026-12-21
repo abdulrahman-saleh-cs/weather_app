@@ -101,44 +101,45 @@ class _CityInfo extends StatelessWidget {
     final name = label?.name ?? city.name;
     final subtitle = label?.subtitle ?? city.subtitle;
     return Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      if (selected) const _CurrentTag(),
-      Text(
-        name,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: const TextStyle(
-          fontSize: 22,
-          fontWeight: FontWeight.w700,
-          color: Colors.white,
-        ),
-      ),
-      if (subtitle.isNotEmpty)
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (selected) const _CurrentTag(),
         Text(
-          subtitle,
+          name,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontSize: 13,
-            color: Colors.white.withValues(alpha: .75),
-          ),
-        ),
-      const SizedBox(height: 8),
-      _Pulse(
-        active: condition == null,
-        child: Text(
-          condition?.localized(context.l10n) ?? '--',
           style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w500,
+            fontSize: 22,
+            fontWeight: FontWeight.w700,
             color: Colors.white,
           ),
         ),
-      ),
-    ],
-  );
+        if (subtitle.isNotEmpty)
+          Text(
+            subtitle,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 13,
+              color: Colors.white.withValues(alpha: .75),
+            ),
+          ),
+        const SizedBox(height: 8),
+        _Pulse(
+          active: condition == null,
+          child: Text(
+            condition?.localized(context.l10n) ?? '--',
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              color: Colors.white,
+            ),
+          ),
+        ),
+      ],
+    );
   }
+}
 
 class _CurrentTag extends StatelessWidget {
   const _CurrentTag();

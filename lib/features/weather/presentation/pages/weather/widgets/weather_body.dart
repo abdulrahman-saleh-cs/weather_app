@@ -1,4 +1,3 @@
-import 'package:weather_app/features/cities/presentation/manager/manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
