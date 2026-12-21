@@ -9,7 +9,14 @@ class SyncNotifications {
   const SyncNotifications();
 
   /// Only the newest notifications are kept.
-  static const int maxItems = 50;
+  static const int maxItems = 20;
+
+  /// A new notification is only created for this level or above. Weaker
+  /// alerts still show on the Alerts screen, they just do not fill the history.
+  static const AlertSeverity minSeverity = AlertSeverity.caution;
+
+  /// How long a finished alert stays in the list after it ended.
+  static const Duration endedKeep = Duration(hours: 24);
 
   /// An alert that has not started yet can move this far between two
   /// forecasts and still be the same alert (it keeps its card).
@@ -38,6 +45,8 @@ class SyncNotifications {
       final a = alerts[k];
       final i = matches[k];
       if (i == null) {
+        // Too weak to be worth a notification.
+        if (a.severity.index < minSeverity.index) continue;
         // Never seen before: a new notification.
         added.add(
           NotificationEntity(
@@ -197,15 +206,19 @@ class SyncNotifications {
     );
   }
 
-  /// Removes "No longer expected" cards a day after the forecast dropped them.
-  /// A dropped card saved by an older version of the app has no time yet, so
-  /// its day starts now. Alerts that simply ended are history and stay.
+  /// Removes cards that are over: a finished alert a day after it ended, and
+  /// a "No longer expected" card a day after the forecast dropped it. A
+  /// dropped card saved by an older version of the app has no time yet, so
+  /// its day starts now.
   List<NotificationEntity> _dropExpired(
     List<NotificationEntity> items,
     DateTime nowUtc,
   ) {
     final kept = <NotificationEntity>[];
     for (final n in items) {
+      // Each card uses its own city's clock (alert times are wall-clock).
+      final itsNow = nowUtc.add(Duration(seconds: n.utcOffsetSeconds));
+      if (itsNow.difference(n.alert.end) >= endedKeep) continue;
       if (n.active) {
         kept.add(n);
         continue;

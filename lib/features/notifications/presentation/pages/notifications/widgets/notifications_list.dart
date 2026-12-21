@@ -44,7 +44,6 @@ class NotificationsList extends StatelessWidget {
             if (fresh.isNotEmpty) ...[
               NotificationSectionHeader(
                 label: context.l10n.notificationsNew,
-                count: fresh.length,
                 topGap: 0,
               ),
               for (final n in fresh)
