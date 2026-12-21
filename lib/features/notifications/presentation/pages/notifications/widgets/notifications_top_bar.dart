@@ -16,7 +16,7 @@ class NotificationsTopBar extends StatelessWidget {
         IconButton(
           tooltip: context.l10n.back,
           onPressed: () => Navigator.of(context).pop(),
-          icon: Icon(adaptiveBackIcon(context), size: 22),
+          icon: const AdaptiveBackIcon(size: 22),
           color: Colors.white,
           style: IconButton.styleFrom(
             fixedSize: const Size(44, 44),

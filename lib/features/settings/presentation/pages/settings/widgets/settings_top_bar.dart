@@ -14,8 +14,9 @@ class SettingsTopBar extends StatelessWidget {
         IconButton(
           tooltip: context.l10n.back,
           onPressed: () => Navigator.of(context).pop(),
-          icon: Icon(
-            adaptiveBackIcon(context, material: Icons.chevron_left_rounded),
+          icon: const AdaptiveBackIcon(
+            material: Icons.chevron_left_rounded,
+            materialRtl: Icons.chevron_right_rounded,
             size: 26,
           ),
           color: Colors.white,

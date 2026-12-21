@@ -1,3 +1,4 @@
+import '../../../manager/manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/core.dart';
@@ -93,12 +94,18 @@ class _CityInfo extends StatelessWidget {
   final bool selected;
 
   @override
-  Widget build(BuildContext context) => Column(
+  Widget build(BuildContext context) {
+    // The name and the region in the app's language (the saved ones until
+    // they are known).
+    final label = context.watch<PlaceLabelsCubit>().state.forCity(city);
+    final name = label?.name ?? city.name;
+    final subtitle = label?.subtitle ?? city.subtitle;
+    return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       if (selected) const _CurrentTag(),
       Text(
-        city.name,
+        name,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: const TextStyle(
@@ -107,9 +114,9 @@ class _CityInfo extends StatelessWidget {
           color: Colors.white,
         ),
       ),
-      if (city.subtitle.isNotEmpty)
+      if (subtitle.isNotEmpty)
         Text(
-          city.subtitle,
+          subtitle,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
@@ -131,7 +138,7 @@ class _CityInfo extends StatelessWidget {
       ),
     ],
   );
-}
+  }
 
 class _CurrentTag extends StatelessWidget {
   const _CurrentTag();

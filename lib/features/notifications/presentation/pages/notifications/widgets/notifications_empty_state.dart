@@ -1,3 +1,4 @@
+import 'package:weather_app/features/cities/presentation/manager/manager.dart';
 import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -37,7 +38,7 @@ class NotificationsEmptyState extends StatelessWidget {
             ),
             Text(
               allClear
-                  ? l.notificationsAllClearBody(alerts.cityName)
+                  ? l.notificationsAllClearBody(context.placeName(alerts.cityName))
                   : l.notificationsEmptyBody,
               textAlign: TextAlign.center,
               style: const TextStyle(

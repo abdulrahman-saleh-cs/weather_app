@@ -1,3 +1,4 @@
+import 'package:weather_app/features/cities/presentation/manager/manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -61,11 +62,11 @@ class WeatherBody extends StatelessWidget {
                 final WeatherFailure failure => WeatherErrorView(
                   key: const ValueKey('error'),
                   message: localizedError(context.l10n, failure.errMessage),
-                  cityName: failure.cityName,
+                  cityName: context.placeName(failure.cityName),
                 ),
                 final WeatherLoading loading => WeatherSkeleton(
                   key: const ValueKey('skeleton'),
-                  cityName: loading.cityName,
+                  cityName: context.placeName(loading.cityName),
                 ),
                 _ => const WeatherSkeleton(
                   key: ValueKey('skeleton'),
@@ -98,6 +99,8 @@ class _Content extends StatelessWidget {
     final condition = skyFor(state).condition;
 
     // Sections are built once; each layout only decides where they go.
+    // The city's name in the app's language.
+    final cityName = context.placeName(weather.cityName);
     final hero = CurrentWeatherSection(
       condition: condition,
       isNight: hour.isNight,
@@ -140,7 +143,7 @@ class _Content extends StatelessWidget {
     }
 
     final wideHeader = WeatherHeader(
-      cityName: weather.cityName,
+      cityName: cityName,
       onCityTap: openCities,
       onRefreshTap: refresh,
       onBellTap: openAlerts,
@@ -154,7 +157,7 @@ class _Content extends StatelessWidget {
             mobile: (_) => WeatherMobileLayout(
               onRefresh: refresh,
               header: WeatherHeader(
-                cityName: weather.cityName,
+                cityName: cityName,
                 onCityTap: openCities,
                 onBellTap: openAlerts,
                 onSettingsTap: openSettings,
@@ -176,7 +179,7 @@ class _Content extends StatelessWidget {
             desktop: (_) => WeatherDesktopLayout(
               onRefresh: refresh,
               sidebar: WeatherSidebar(
-                cityName: weather.cityName,
+                cityName: cityName,
                 temperature: tempUnit.fromCelsius(hour.temperature),
                 condition: condition,
                 isNight: hour.isNight,

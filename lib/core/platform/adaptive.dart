@@ -11,12 +11,56 @@ const bool kForceIosStyle = false;
 bool useIosStyle(BuildContext context) =>
     kForceIosStyle || Theme.of(context).platform == TargetPlatform.iOS;
 
-/// The icon of a "back" button: the iOS chevron on iPhones, [material] (the
-/// arrow by default) on Android.
-IconData adaptiveBackIcon(
-  BuildContext context, {
-  IconData material = Icons.arrow_back_rounded,
-}) => useIosStyle(context) ? CupertinoIcons.chevron_back : material;
+/// The icon of a "back" button. It points the way the language reads: to the
+/// left in English and to the right in Arabic. iPhones get the iOS chevron,
+/// Android gets [material] (the arrow by default) and, in Arabic, [materialRtl].
+///
+/// The direction is chosen here, from the app's text direction, and the icon is
+/// told not to flip itself again (`textDirection: ltr`), so it is right on every
+/// device whatever the icon's own "mirror in right-to-left" flag says.
+class AdaptiveBackIcon extends StatelessWidget {
+  const AdaptiveBackIcon({
+    super.key,
+    this.color,
+    this.size,
+    this.material = Icons.arrow_back_rounded,
+    this.materialRtl = Icons.arrow_forward_rounded,
+  });
+
+  final Color? color;
+  final double? size;
+  final IconData material;
+  final IconData materialRtl;
+
+  @override
+  Widget build(BuildContext context) {
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final IconData icon = useIosStyle(context)
+        ? (rtl ? CupertinoIcons.chevron_forward : CupertinoIcons.chevron_back)
+        : (rtl ? materialRtl : material);
+    return Icon(icon, color: color, size: size, textDirection: TextDirection.ltr);
+  }
+}
+
+/// The ">" of a row that opens another screen: it points to the right in
+/// English and to the left in Arabic (chosen here, like [AdaptiveBackIcon]).
+class AdaptiveForwardIcon extends StatelessWidget {
+  const AdaptiveForwardIcon({super.key, this.color, this.size});
+
+  final Color? color;
+  final double? size;
+
+  @override
+  Widget build(BuildContext context) {
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return Icon(
+      rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+      color: color,
+      size: size,
+      textDirection: TextDirection.ltr,
+    );
+  }
+}
 
 /// A loading indicator (not a skeleton): the iOS spinner on iPhones and the
 /// Material circle on Android.

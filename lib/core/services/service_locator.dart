@@ -235,6 +235,18 @@ void setUp() {
   getIt.registerLazySingleton<CacheHelper>(() => CacheHelper());
   // The sky shared by every screen. One instance for the whole app.
   getIt.registerLazySingleton<SkyCubit>(() => SkyCubit(cache: getIt()));
+  // The names of the saved places in the app's language (shown, never saved
+  // as the city's own name). It looks them up again when the language changes.
+  getIt.registerLazySingleton<PlaceLabelsCubit>(
+    () => PlaceLabelsCubit(
+      searchCities: getIt(),
+      cache: getIt(),
+      language: getIt(),
+      languageChanges: getIt<SettingsCubit>().stream
+          .map((state) => state.settings.language.languageCode)
+          .distinct(),
+    ),
+  );
 
   //! External
   getIt.registerLazySingleton(() => Dio());

@@ -1,3 +1,4 @@
+import 'package:weather_app/features/cities/presentation/manager/manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/core.dart';
@@ -85,11 +86,7 @@ class _TopBar extends StatelessWidget {
         child: GlassCard(
           radius: 99,
           padding: const EdgeInsets.all(10),
-          child: Icon(
-            adaptiveBackIcon(context),
-            color: Colors.white,
-            size: 22,
-          ),
+          child: const AdaptiveBackIcon(color: Colors.white, size: 22),
         ),
       ),
       const SizedBox(width: 14),
@@ -106,7 +103,7 @@ class _Ready extends StatelessWidget {
   Widget build(BuildContext context) {
     final alerts = state.live;
     final now = state.cityNow;
-    final city = state.cityName;
+    final city = context.placeName(state.cityName);
     final l = context.l10n;
 
     if (alerts.isEmpty) {

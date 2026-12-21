@@ -1,3 +1,4 @@
+import 'package:weather_app/core/platform/platform.dart';
 import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -31,11 +32,7 @@ class NotificationsSection extends StatelessWidget {
         ),
         SettingsRow(
           title: l.settingsOpenNotifications,
-          trailing: const Icon(
-            Icons.chevron_right_rounded,
-            size: 22,
-            color: Colors.white,
-          ),
+          trailing: const AdaptiveForwardIcon(size: 22, color: Colors.white),
           onTap: onOpenNotifications,
         ),
       ],

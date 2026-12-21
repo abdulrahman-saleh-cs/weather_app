@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:weather_app/core/core.dart';
+import 'package:weather_app/features/cities/cities.dart';
 import 'package:weather_app/features/settings/settings.dart';
 import 'package:weather_app/features/weather/presentation/pages/weather/weather.dart';
 import 'core/services/service_locator.dart';
@@ -33,6 +34,8 @@ class MyApp extends StatelessWidget {
       providers: [
         BlocProvider.value(value: getIt<SkyCubit>()),
         BlocProvider.value(value: getIt<SettingsCubit>()),
+        // City names in the app's language, for every screen.
+        BlocProvider.value(value: getIt<PlaceLabelsCubit>()),
       ],
       // The app follows the language chosen in the settings: its texts, its
       // font (Arabic has its own) and its direction (Arabic is right-to-left).

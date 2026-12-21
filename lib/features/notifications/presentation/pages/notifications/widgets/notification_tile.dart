@@ -1,3 +1,4 @@
+import 'package:weather_app/features/cities/presentation/manager/manager.dart';
 import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:weather_app/features/alerts/presentation/mappers/alert_texts.dart';
@@ -74,7 +75,7 @@ class NotificationTile extends StatelessWidget {
                         ),
                         const SizedBox(height: 6),
                         NotificationMetaLine(
-                          cityName: item.cityName,
+                          cityName: context.placeName(item.cityName),
                           whenText: item.whenText(l),
                         ),
                         const SizedBox(height: 6),

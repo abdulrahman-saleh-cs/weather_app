@@ -47,6 +47,11 @@ void _showPlace(BuildContext context) {
     context.l10n.currentLocation,
   );
   if (place == null) return;
+  // The name of this place in the app's language (shown instead of the name
+  // it is saved with; the weather and the alerts keep using the saved one).
+  context.read<PlaceLabelsCubit>().ensure([
+    PlaceRef(name: place.name, latitude: place.lat, longitude: place.lon),
+  ]);
   context.read<WeatherCubit>().getWeather(
     lat: place.lat,
     lon: place.lon,
@@ -103,6 +108,20 @@ class WeatherView extends StatelessWidget {
                     current.settings.useCurrentLocation ||
                 previous.deviceLocation != current.deviceLocation,
             listener: (context, _) => _showPlace(context),
+          ),
+          // The saved cities: find their names in the app's language.
+          BlocListener<CitiesCubit, CitiesState>(
+            listenWhen: (previous, current) =>
+                previous.saved != current.saved,
+            listener: (context, state) =>
+                context.read<PlaceLabelsCubit>().ensure([
+                  for (final c in state.saved)
+                    PlaceRef(
+                      name: c.name,
+                      latitude: c.latitude,
+                      longitude: c.longitude,
+                    ),
+                ]),
           ),
           // The phone is in a named city: make sure it is in the Cities list.
           BlocListener<SettingsCubit, SettingsState>(

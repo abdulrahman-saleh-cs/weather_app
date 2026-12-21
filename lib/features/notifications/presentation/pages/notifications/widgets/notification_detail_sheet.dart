@@ -1,3 +1,4 @@
+import 'package:weather_app/features/cities/presentation/manager/manager.dart';
 import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -71,7 +72,7 @@ class _DetailSheet extends StatelessWidget {
               ),
               const SizedBox(height: 14),
               Text(
-                '${item.cityName} · $found',
+                '${context.placeName(item.cityName)} · $found',
                 style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w500,

@@ -122,11 +122,7 @@ class _TopBar extends StatelessWidget {
         child: GlassCard(
           radius: 99,
           padding: const EdgeInsets.all(10),
-          child: Icon(
-            adaptiveBackIcon(context),
-            color: Colors.white,
-            size: 22,
-          ),
+          child: const AdaptiveBackIcon(color: Colors.white, size: 22),
         ),
       ),
       const SizedBox(width: 14),
