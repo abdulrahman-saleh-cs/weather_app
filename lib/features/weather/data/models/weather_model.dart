@@ -20,9 +20,14 @@ class WeatherModel extends WeatherEntity {
     required super.isDay,
     required super.image,
     required super.utcOffsetSeconds,
+    super.savedAt,
   });
 
-  factory WeatherModel.fromJson(Map<String, dynamic> json, String cityName) {
+  factory WeatherModel.fromJson(
+    Map<String, dynamic> json,
+    String cityName, {
+    DateTime? savedAt,
+  }) {
     final current = json['current'];
     final daily = json['daily'];
     final hourly = json['hourly'];
@@ -47,6 +52,7 @@ class WeatherModel extends WeatherEntity {
       utcOffsetSeconds:
           (json['utc_offset_seconds'] as num?)?.toInt() ??
           DateTime.now().timeZoneOffset.inSeconds,
+      savedAt: savedAt,
     );
   }
 

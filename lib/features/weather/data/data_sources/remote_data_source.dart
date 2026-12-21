@@ -2,6 +2,12 @@ import 'package:weather_app/core/databases/api/api.dart';
 import '../models/models.dart';
 
 abstract class WeatherRemoteDataSource {
+  /// The answer of the weather service as it came (the repository saves it).
+  Future<Map<String, dynamic>> getWeatherJson({
+    required double lat,
+    required double lon,
+  });
+
   Future<WeatherModel> getWeather({
     required double lat,
     required double lon,
@@ -19,6 +25,15 @@ class WeatherRemoteDataSourceImpl implements WeatherRemoteDataSource {
     required double lat,
     required double lon,
     required String cityName,
+  }) async => WeatherModel.fromJson(
+    await getWeatherJson(lat: lat, lon: lon),
+    cityName,
+  );
+
+  @override
+  Future<Map<String, dynamic>> getWeatherJson({
+    required double lat,
+    required double lon,
   }) async {
     final response = await api.get(
       '${EndPoints.forecastBaseUrl}${EndPoints.forecast}',
@@ -34,6 +49,6 @@ class WeatherRemoteDataSourceImpl implements WeatherRemoteDataSource {
       },
     );
 
-    return WeatherModel.fromJson(response, cityName);
+    return Map<String, dynamic>.from(response as Map);
   }
 }

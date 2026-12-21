@@ -18,6 +18,11 @@ class WeatherEntity extends Equatable {
   final bool isDay;
   final String image;
   final int utcOffsetSeconds;
+
+  /// Set only when this weather comes from the phone's saved copy because the
+  /// weather service could not be reached: when that copy was saved. Null for
+  /// weather that was just loaded.
+  final DateTime? savedAt;
   const WeatherEntity({
     required this.cityName,
     required this.temperature,
@@ -33,6 +38,7 @@ class WeatherEntity extends Equatable {
     required this.isDay,
     required this.image,
     required this.utcOffsetSeconds,
+    this.savedAt,
   });
 
   @override
@@ -51,5 +57,6 @@ class WeatherEntity extends Equatable {
     isDay,
     image,
     utcOffsetSeconds,
+    savedAt,
   ];
 }

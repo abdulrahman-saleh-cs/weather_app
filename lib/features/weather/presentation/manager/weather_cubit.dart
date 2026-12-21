@@ -73,8 +73,17 @@ class WeatherCubit extends Cubit<WeatherState> {
         }
       },
       (weather) {
-        _lastLoaded = DateTime.now();
         final current = state;
+        final fromSavedCopy = weather.savedAt != null;
+        // Offline refresh: never replace what is on screen with an older saved
+        // copy of the same city.
+        if (fromSavedCopy &&
+            current is WeatherSuccess &&
+            current.weather.cityName == weather.cityName) {
+          return;
+        }
+        // A saved copy is not "loaded": the next automatic refresh tries again.
+        _lastLoaded = fromSavedCopy ? null : DateTime.now();
         final keep = keepSelectedHour && current is WeatherSuccess
             ? current.selectedHour
             : null;
@@ -82,7 +91,11 @@ class WeatherCubit extends Cubit<WeatherState> {
             ? keep
             : _nowIndex(weather);
         emit(
-          WeatherSuccess(weather, selectedHour: hour, updatedAt: _lastLoaded),
+          WeatherSuccess(
+            weather,
+            selectedHour: hour,
+            updatedAt: weather.savedAt ?? _lastLoaded,
+          ),
         );
       },
     );

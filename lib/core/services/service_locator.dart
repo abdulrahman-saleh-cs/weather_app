@@ -29,12 +29,19 @@ void setUp() {
   // Repository
   getIt.registerLazySingleton<WeatherRepository>(
     () =>
-        WeatherRepositoryImpl(remoteDataSource: getIt(), networkInfo: getIt()),
+        WeatherRepositoryImpl(
+          remoteDataSource: getIt(),
+          localDataSource: getIt(),
+          networkInfo: getIt(),
+        ),
   );
 
   // Data sources
   getIt.registerLazySingleton<WeatherRemoteDataSource>(
     () => WeatherRemoteDataSourceImpl(api: getIt()),
+  );
+  getIt.registerLazySingleton<WeatherLocalDataSource>(
+    () => WeatherLocalDataSourceImpl(),
   );
 
   //! Features - Cities
@@ -194,7 +201,7 @@ void setUp() {
 
   // Data sources
   getIt.registerLazySingleton<SettingsLocalDataSource>(
-    () => SettingsLocalDataSourceImpl(cache: getIt()),
+    () => SettingsLocalDataSourceImpl(cache: getIt(), weatherCopy: getIt()),
   );
   getIt.registerLazySingleton<AppInfoDataSource>(
     () => AppInfoDataSourceImpl(),

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:weather_app/core/databases/cache/cache_helper.dart';
 import 'package:weather_app/core/sky/sky.dart';
+import 'package:weather_app/features/weather/data/data_sources/data_sources.dart';
 import '../models/models.dart';
 
 abstract class SettingsLocalDataSource {
@@ -17,7 +18,10 @@ abstract class SettingsLocalDataSource {
 class SettingsLocalDataSourceImpl implements SettingsLocalDataSource {
   final CacheHelper cache;
 
-  SettingsLocalDataSourceImpl({required this.cache});
+  /// The saved copy of the last weather (a database, not part of [cache]).
+  final WeatherLocalDataSource weatherCopy;
+
+  SettingsLocalDataSourceImpl({required this.cache, required this.weatherCopy});
 
   static const _settingsKey = 'app_settings';
   static const _lastUpdatedKey = 'weather_last_updated';
@@ -53,5 +57,8 @@ class SettingsLocalDataSourceImpl implements SettingsLocalDataSource {
     for (final key in _weatherKeys) {
       await cache.removeData(key: key);
     }
+    try {
+      await weatherCopy.clear();
+    } catch (_) {}
   }
 }
