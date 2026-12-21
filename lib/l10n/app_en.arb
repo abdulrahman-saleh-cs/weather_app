@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appName": "Weather App",
+  "appName": "Daycast",
   "retry": "Retry",
   "back": "Back",
   "cancel": "Cancel",
@@ -27,7 +27,6 @@
   "alerts": "Alerts",
   "notifications": "Notifications",
   "cities": "Cities",
-  "weather": "Weather",
   "forecast": "Forecast",
   "map": "Map",
   "errorNoInternet": "No internet connection",

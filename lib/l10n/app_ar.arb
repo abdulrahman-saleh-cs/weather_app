@@ -1,6 +1,6 @@
 {
   "@@locale": "ar",
-  "appName": "تطبيق الطقس",
+  "appName": "Daycast",
   "retry": "إعادة المحاولة",
   "back": "رجوع",
   "cancel": "إلغاء",
@@ -27,7 +27,6 @@
   "alerts": "التنبيهات",
   "notifications": "الإشعارات",
   "cities": "المدن",
-  "weather": "الطقس",
   "forecast": "التوقعات",
   "map": "الخريطة",
   "errorNoInternet": "لا يوجد اتصال بالإنترنت",

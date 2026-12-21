@@ -86,7 +86,7 @@ class _Logo extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 10),
-        Text(context.l10n.weather, style: AppTextStyles.titleLarge),
+        Text(context.l10n.appName, style: AppTextStyles.titleLarge),
       ],
     ),
   );
