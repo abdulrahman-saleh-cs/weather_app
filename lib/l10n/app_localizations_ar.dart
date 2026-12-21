@@ -9,7 +9,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appName => 'تطبيق الطقس';
+  String get appName => 'Daycast';
 
   @override
   String get retry => 'إعادة المحاولة';
@@ -88,9 +88,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cities => 'المدن';
-
-  @override
-  String get weather => 'الطقس';
 
   @override
   String get forecast => 'التوقعات';

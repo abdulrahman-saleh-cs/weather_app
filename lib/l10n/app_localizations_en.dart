@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'Weather App';
+  String get appName => 'Daycast';
 
   @override
   String get retry => 'Retry';
@@ -88,9 +88,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cities => 'Cities';
-
-  @override
-  String get weather => 'Weather';
 
   @override
   String get forecast => 'Forecast';

@@ -48,7 +48,7 @@ abstract final class NotificationStyle {
   static const Color sectionText = Color(0xFF9FB0E8);
   static const Color metaText = Color(0xFFA9B2DC);
   static const Color metaCityText = Color(0xFFD6DBF5);
-  static const Color disclaimerText = Color(0xFF8D97C7);
+  static const Color disclaimerText = Color(0xFFB4BDE6);
 
   // ---- text styles
   static const TextStyle screenTitle = TextStyle(
@@ -78,8 +78,8 @@ abstract final class NotificationStyle {
     color: metaCityText,
   );
   static const TextStyle disclaimer = TextStyle(
-    fontSize: 12,
-    height: 16 / 12,
+    fontSize: 13,
+    height: 18 / 13,
     color: disclaimerText,
   );
 

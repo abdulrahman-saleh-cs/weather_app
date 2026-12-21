@@ -58,7 +58,7 @@ class NotificationsView extends StatelessWidget {
                         child: NotificationsTopBar(),
                       ),
                       NotificationsForecastBanner(),
-                      Expanded(child: _ListWithFooter()),
+                      Expanded(child: NotificationsList()),
                     ],
                   ),
                 ),
@@ -67,26 +67,6 @@ class NotificationsView extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// The list with the disclaimer pinned over its bottom edge.
-class _ListWithFooter extends StatelessWidget {
-  const _ListWithFooter();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Stack(
-      children: [
-        Positioned.fill(child: NotificationsList()),
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: 0,
-          child: NotificationsDisclaimer(),
-        ),
-      ],
     );
   }
 }

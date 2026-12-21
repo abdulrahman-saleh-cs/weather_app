@@ -61,7 +61,6 @@ class AlertsView extends StatelessWidget {
                           },
                         ),
                       ),
-                      const _Footnote(),
                     ],
                   ),
                 ),
@@ -155,10 +154,19 @@ class _Ready extends StatelessWidget {
         ),
         Expanded(
           child: ListView.separated(
-            padding: const EdgeInsets.symmetric(horizontal: AppDimensions.p20),
-            itemCount: alerts.length,
+            padding: const EdgeInsets.fromLTRB(
+              AppDimensions.p20,
+              0,
+              AppDimensions.p20,
+              AppDimensions.p20,
+            ),
+            // The footnote is the last item, so the last card always scrolls
+            // fully into view.
+            itemCount: alerts.length + 1,
             separatorBuilder: (_, _) => const SizedBox(height: 14),
-            itemBuilder: (_, i) => AlertCard(alert: alerts[i], now: now),
+            itemBuilder: (_, i) => i == alerts.length
+                ? const _Footnote()
+                : AlertCard(alert: alerts[i], now: now),
           ),
         ),
       ],
@@ -199,25 +207,21 @@ class _Failed extends StatelessWidget {
 class _Footnote extends StatelessWidget {
   const _Footnote();
 
+  static final Color _color = Colors.white.withValues(alpha: .78);
+
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+    padding: const EdgeInsets.only(top: 2, bottom: 8),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.center,
       spacing: 8,
       children: [
-        Icon(
-          Icons.info_outline_rounded,
-          size: 16,
-          color: Colors.white.withValues(alpha: .66),
-        ),
+        Icon(Icons.info_outline_rounded, size: 16, color: _color),
         Flexible(
           child: Text(
             context.l10n.basedOnForecast,
-            style: TextStyle(
-              fontSize: 12,
-              color: Colors.white.withValues(alpha: .66),
-            ),
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 13, height: 18 / 13, color: _color),
           ),
         ),
       ],

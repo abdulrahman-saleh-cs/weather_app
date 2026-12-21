@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'Weather App'**
+  /// **'Daycast'**
   String get appName;
 
   /// No description provided for @retry.
@@ -259,12 +259,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cities'**
   String get cities;
-
-  /// No description provided for @weather.
-  ///
-  /// In en, this message translates to:
-  /// **'Weather'**
-  String get weather;
 
   /// No description provided for @forecast.
   ///

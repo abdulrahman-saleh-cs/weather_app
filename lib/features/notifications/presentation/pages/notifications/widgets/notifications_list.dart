@@ -9,6 +9,7 @@ import 'notification_detail_sheet.dart';
 import 'notification_section_header.dart';
 import 'notification_tile.dart';
 import 'notifications_empty_state.dart';
+import 'notifications_disclaimer.dart';
 
 /// The list: a "NEW" section (found in the last 24 hours), an "EARLIER"
 /// section, or the empty state.
@@ -31,12 +32,13 @@ class NotificationsList extends StatelessWidget {
         ];
 
         return ListView(
-          // Room at the bottom so the last card is not hidden by the footer.
+          // The disclaimer is the last item, so the last card always scrolls
+          // fully into view.
           padding: const EdgeInsets.fromLTRB(
             AppDimensions.p20,
             0,
             AppDimensions.p20,
-            76,
+            AppDimensions.p20,
           ),
           children: [
             if (fresh.isNotEmpty) ...[
@@ -56,6 +58,7 @@ class NotificationsList extends StatelessWidget {
               for (final n in older)
                 NotificationTile(item: n, onTap: () => _open(context, n)),
             ],
+            const NotificationsDisclaimer(),
           ],
         );
       },
