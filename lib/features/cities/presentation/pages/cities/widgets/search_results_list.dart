@@ -1,7 +1,7 @@
 import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:weather_app/core/platform/platform.dart';
+import 'package:weather_app/core/weather_ui/weather_ui.dart';
 import 'package:weather_app/features/cities/domain/domain.dart';
 import 'package:weather_app/features/settings/settings.dart';
 import '../../../manager/manager.dart';
@@ -28,7 +28,7 @@ class SearchResultsList extends StatelessWidget {
           case SearchStatus.idle:
             return _Message(context.l10n.typeAtLeast2);
           case SearchStatus.loading:
-            return const Center(child: AdaptiveSpinner());
+            return const Center(child: OrbitingSunLoader());
           case SearchStatus.failure:
             return _Message(localizedError(context.l10n, state.errorMessage));
           case SearchStatus.success:

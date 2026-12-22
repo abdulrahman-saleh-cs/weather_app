@@ -62,41 +62,6 @@ class AdaptiveForwardIcon extends StatelessWidget {
   }
 }
 
-/// A loading indicator (not a skeleton): the iOS spinner on iPhones and the
-/// Material circle on Android.
-class AdaptiveSpinner extends StatelessWidget {
-  const AdaptiveSpinner({
-    super.key,
-    this.color = Colors.white,
-    this.size,
-    this.strokeWidth = 4,
-  });
-
-  final Color color;
-
-  /// Width and height. When `null`, the platform's usual size is used.
-  final double? size;
-
-  /// Thickness of the Material circle (ignored by the iOS spinner).
-  final double strokeWidth;
-
-  @override
-  Widget build(BuildContext context) {
-    if (useIosStyle(context)) {
-      return CupertinoActivityIndicator(
-        color: color,
-        radius: (size ?? 28) / 2,
-      );
-    }
-    final indicator = CircularProgressIndicator(
-      color: color,
-      strokeWidth: strokeWidth,
-    );
-    if (size == null) return indicator;
-    return SizedBox(width: size, height: size, child: indicator);
-  }
-}
-
 /// A short message. On iPhones it is a small alert with an OK button (iOS has
 /// no snack bars); on Android it is the usual floating snack bar.
 void showAdaptiveMessage(

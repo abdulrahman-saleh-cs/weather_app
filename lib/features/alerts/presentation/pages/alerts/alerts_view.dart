@@ -52,7 +52,7 @@ class AlertsView extends StatelessWidget {
                         child: BlocBuilder<AlertsCubit, AlertsState>(
                           builder: (context, state) => switch (state.status) {
                             AlertsStatus.loading => const Center(
-                              child: AdaptiveSpinner(),
+                              child: OrbitingSunLoader(),
                             ),
                             AlertsStatus.failed => _Failed(
                               message: localizedError(context.l10n, state.errMessage),

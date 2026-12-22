@@ -1,7 +1,7 @@
 import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:weather_app/core/platform/platform.dart';
+import 'package:weather_app/core/weather_ui/weather_ui.dart';
 import '../../../manager/manager.dart';
 import 'settings_row.dart';
 import 'settings_section.dart';
@@ -89,11 +89,7 @@ class _Locating extends StatelessWidget {
     width: 52,
     height: 32,
     child: Center(
-      child: AdaptiveSpinner(
-        size: 20,
-        strokeWidth: 2.2,
-        color: SettingsStyle.valueText,
-      ),
+      child: OrbitingSunLoader(size: 22, color: SettingsStyle.valueText),
     ),
   );
 }
