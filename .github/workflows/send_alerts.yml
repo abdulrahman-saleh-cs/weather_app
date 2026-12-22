@@ -1,0 +1,37 @@
+name: Send weather alerts
+
+on:
+  schedule:
+    # Every hour, at minute 7 (the top of the hour is the busiest time on GitHub).
+    - cron: '7 * * * *'
+  workflow_dispatch: # also lets you run it by hand from the Actions tab
+
+permissions:
+  contents: read
+
+# Never two runs at the same time: they could send the same alert twice.
+concurrency:
+  group: send-alerts
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Send alerts
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: dart run tool/send_alerts.dart

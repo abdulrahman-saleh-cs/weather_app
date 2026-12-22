@@ -6,6 +6,7 @@ import 'package:weather_app/features/alerts/alerts.dart';
 import 'package:weather_app/features/cities/cities.dart';
 import 'package:weather_app/features/location/location.dart';
 import 'package:weather_app/features/notifications/notifications.dart';
+import 'package:weather_app/features/push/push.dart';
 import 'package:weather_app/features/settings/settings.dart';
 import 'package:weather_app/features/weather/data/data.dart';
 import 'package:weather_app/features/weather/domain/domain.dart';
@@ -242,6 +243,26 @@ void setUp() {
   getIt.registerLazySingleton<CacheHelper>(() => CacheHelper());
   // The sky shared by every screen. One instance for the whole app.
   getIt.registerLazySingleton<SkyCubit>(() => SkyCubit(cache: getIt()));
+  // Push alerts (Android): Firebase is only touched by the data source.
+  getIt.registerLazySingleton<PushRemoteDataSource>(
+    () => PushRemoteDataSourceImpl(),
+  );
+  getIt.registerLazySingleton<PushRepository>(
+    () => PushRepositoryImpl(remote: getIt()),
+  );
+  getIt.registerLazySingleton<PushCubit>(() {
+    final settings = getIt<SettingsCubit>();
+    PushInputs inputsOf(SettingsState s) => PushInputs(
+      alertsOn: s.settings.weatherAlertsEnabled,
+      language: s.settings.language.languageCode,
+    );
+    return PushCubit(
+      repository: getIt(),
+      initial: inputsOf(settings.state),
+      changes: settings.stream.map(inputsOf).distinct(),
+      openAppSettings: () => getIt<OpenLocationSettings>()(),
+    );
+  });
   // The names of the saved places in the app's language (shown, never saved
   // as the city's own name). It looks them up again when the language changes.
   getIt.registerLazySingleton<PlaceLabelsCubit>(

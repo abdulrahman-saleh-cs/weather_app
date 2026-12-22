@@ -1,3 +1,4 @@
+import 'package:weather_app/features/push/push.dart';
 import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -8,7 +9,24 @@ import 'package:weather_app/features/notifications/notifications.dart';
 import 'package:weather_app/features/settings/settings.dart';
 import 'package:weather_app/features/weather/weather.dart';
 import 'package:weather_app/core/services/services.dart';
+
 import 'widgets/auto_refresh.dart';
+
+/// Tells the push feature which cities are saved, and how they are called in the
+/// app's language (the server writes the text of the push with that name).
+void _syncPushCities(BuildContext context) {
+  final labels = context.read<PlaceLabelsCubit>().state;
+  context.read<PushCubit>().updateCities([
+    for (final c in context.read<CitiesCubit>().state.saved)
+      PushCity(
+        name: c.name,
+        label: labels.nameOf(c.name),
+        // About 1 km is precise enough for a forecast, and tells less.
+        latitude: double.parse(c.latitude.toStringAsFixed(2)),
+        longitude: double.parse(c.longitude.toStringAsFixed(2)),
+      ),
+  ]);
+}
 
 /// The place whose weather the home screen shows.
 typedef _Place = ({double lat, double lon, String name});
@@ -111,17 +129,31 @@ class WeatherView extends StatelessWidget {
           ),
           // The saved cities: find their names in the app's language.
           BlocListener<CitiesCubit, CitiesState>(
+            listenWhen: (previous, current) => previous.saved != current.saved,
+            listener: (context, state) {
+              context.read<PlaceLabelsCubit>().ensure([
+                for (final c in state.saved)
+                  PlaceRef(
+                    name: c.name,
+                    latitude: c.latitude,
+                    longitude: c.longitude,
+                  ),
+              ]);
+              _syncPushCities(context);
+            },
+          ),
+          // A city got its name in the app's language: tell the push feature.
+          BlocListener<PlaceLabelsCubit, PlaceLabelsState>(
+            listener: (context, _) => _syncPushCities(context),
+          ),
+          // A push was tapped: open the Notifications screen.
+          BlocListener<PushCubit, PushState>(
             listenWhen: (previous, current) =>
-                previous.saved != current.saved,
-            listener: (context, state) =>
-                context.read<PlaceLabelsCubit>().ensure([
-                  for (final c in state.saved)
-                    PlaceRef(
-                      name: c.name,
-                      latitude: c.latitude,
-                      longitude: c.longitude,
-                    ),
-                ]),
+                current.openRequested && !previous.openRequested,
+            listener: (context, _) {
+              context.read<PushCubit>().consumeOpenRequest();
+              NotificationsView.open(context);
+            },
           ),
           // The phone is in a named city: make sure it is in the Cities list.
           BlocListener<SettingsCubit, SettingsState>(

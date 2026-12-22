@@ -793,6 +793,12 @@ abstract class AppLocalizations {
   /// **'Rain, wind, heat and other warnings from the forecast.'**
   String get settingsWeatherAlertsNote;
 
+  /// No description provided for @pushBlockedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are blocked for this app, so alerts only show when you open it.'**
+  String get pushBlockedNote;
+
   /// No description provided for @settingsOpenNotifications.
   ///
   /// In en, this message translates to:

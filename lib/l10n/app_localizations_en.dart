@@ -419,6 +419,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Rain, wind, heat and other warnings from the forecast.';
 
   @override
+  String get pushBlockedNote =>
+      'Notifications are blocked for this app, so alerts only show when you open it.';
+
+  @override
   String get settingsOpenNotifications => 'Open notifications';
 
   @override

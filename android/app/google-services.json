@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1085639722320",
+    "project_id": "daycast-4b458",
+    "storage_bucket": "daycast-4b458.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1085639722320:android:a10241adce6021b1f19855",
+        "android_client_info": {
+          "package_name": "com.abdulrahman.daycast"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyALn4Dnf9aMjz27lRG37lfhm-VCeGHl5JE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

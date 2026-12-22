@@ -426,6 +426,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'تحذيرات المطر والرياح والحرارة وغيرها من التوقعات.';
 
   @override
+  String get pushBlockedNote =>
+      'الإشعارات محظورة لهذا التطبيق، لذلك تظهر التنبيهات فقط عند فتحه.';
+
+  @override
   String get settingsOpenNotifications => 'فتح الإشعارات';
 
   @override

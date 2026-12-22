@@ -292,6 +292,7 @@
   "clearCacheBody": "This removes the weather saved on this phone. Your cities, notifications and settings stay. Fresh weather loads when you are online.",
   "settingsWeatherAlerts": "Weather alerts",
   "settingsWeatherAlertsNote": "Rain, wind, heat and other warnings from the forecast.",
+  "pushBlockedNote": "Notifications are blocked for this app, so alerts only show when you open it.",
   "settingsOpenNotifications": "Open notifications",
   "settingsAbout": "About",
   "settingsApp": "App",
