@@ -32,7 +32,7 @@ import 'alert_words.dart';
 // Change these to change what gets pushed.
 
 /// Only alerts of this level or higher are pushed ("Be careful" and up).
-const _minSeverity = AlertSeverity.notice;
+const _minSeverity = AlertSeverity.caution;
 
 /// How early an alert is pushed before it starts.
 const _leadCaution = Duration(hours: 12);
@@ -41,8 +41,8 @@ const _leadSevere = Duration(hours: 24);
 /// Quiet hours, on the city's own clock. "Important" alerts ignore them. An
 /// alert held back is not lost: it is pushed in the first run after the quiet
 /// hours, when it is still relevant.
-const _quietFromHour = 0;
-const _quietToHour = 0;
+const _quietFromHour = 23;
+const _quietToHour = 7;
 
 /// Two alerts of the same kind in the same city closer than this are one alert
 /// (the same rule the app uses for its notifications list).
