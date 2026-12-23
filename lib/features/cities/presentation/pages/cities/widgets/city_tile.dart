@@ -152,7 +152,7 @@ class _CityTexts extends StatelessWidget {
 
   /// Words of [text] that contain any word of [query] are bold white.
   List<InlineSpan> _highlight(String text) {
-    final tokens = query
+    final tokens = withoutTashkeel(query)
         .toLowerCase()
         .split(' ')
         .where((t) => t.isNotEmpty)
@@ -184,7 +184,7 @@ class _CityTexts extends StatelessWidget {
   Widget build(BuildContext context) {
     final population = _population(context.l10n);
     final details = [
-      if (city.subtitle.isNotEmpty) city.subtitle,
+      if (city.subtitle.isNotEmpty) withoutTashkeel(city.subtitle),
       if (population != null) population,
     ].join(' · ');
     return Column(
@@ -204,7 +204,7 @@ class _CityTexts extends StatelessWidget {
             ),
           ),
         Text.rich(
-          TextSpan(children: _highlight(city.name)),
+          TextSpan(children: _highlight(withoutTashkeel(city.name))),
           style: const TextStyle(fontSize: 18, height: 1.25),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,

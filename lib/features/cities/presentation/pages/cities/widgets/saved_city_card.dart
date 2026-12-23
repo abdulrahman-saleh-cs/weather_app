@@ -98,8 +98,8 @@ class _CityInfo extends StatelessWidget {
     // The name and the region in the app's language (the saved ones until
     // they are known).
     final label = context.watch<PlaceLabelsCubit>().state.forCity(city);
-    final name = label?.name ?? city.name;
-    final subtitle = label?.subtitle ?? city.subtitle;
+    final name = withoutTashkeel(label?.name ?? city.name);
+    final subtitle = withoutTashkeel(label?.subtitle ?? city.subtitle);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

@@ -45,6 +45,15 @@ String westernDigits(String text) {
   return out.toString();
 }
 
+/// Removes the Arabic vowel marks (tashkeel: U+064B to U+0652, and U+0670).
+/// The place services write some names with them and others without, so place
+/// names are shown without. Letters such as أ إ آ stay as they are.
+///
+/// Only for showing and comparing: a saved name is a key and is never changed.
+String withoutTashkeel(String text) => text.replaceAll(_tashkeel, '');
+
+final _tashkeel = RegExp(r'[\u064B-\u0652\u0670]');
+
 /// A date in the app's language (month and day names), with Western digits.
 String formatDate(BuildContext context, String pattern, DateTime date) {
   final locale = Localizations.localeOf(context).toString();

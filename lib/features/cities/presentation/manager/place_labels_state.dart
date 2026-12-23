@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:weather_app/features/cities/domain/domain.dart';
 
 /// A place we want the name of in the app's language: the name it was saved
@@ -51,8 +52,9 @@ class PlaceLabelsState extends Equatable {
       byCoords[keyOf(city.latitude, city.longitude)] ?? byName[city.name];
 
   /// The name to show for a place saved as [storedName]. Until the name in the
-  /// app's language is known, the saved name itself.
-  String nameOf(String storedName) => byName[storedName]?.name ?? storedName;
+  /// app's language is known, the saved name itself. Without tashkeel.
+  String nameOf(String storedName) =>
+      withoutTashkeel(byName[storedName]?.name ?? storedName);
 
   @override
   List<Object?> get props => [byCoords, byName];
