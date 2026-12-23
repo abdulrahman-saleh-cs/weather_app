@@ -88,18 +88,15 @@ void handleDioException(DioException e) {
   }
 }
 
-/// Safely creates an ErrorModel from DioException, handling null responses and unexpected data formats.
+/// Creates an ErrorModel from a DioException, with or without a response.
+///
+/// [defaultMsg] is used instead of Dio's own long message, because these short
+/// texts are the ones that get translated (see `localizedError`).
 ErrorModel _handleError(DioException e, String defaultMsg) {
-  final responseData = e.response?.data;
-  final statusCode = e.response?.statusCode ?? 500;
-
-  if (responseData != null && responseData is Map) {
-    return ErrorModel.fromJson(responseData);
-  }
-
-  return ErrorModel(
-    status: statusCode,
-    errorMessage: responseData?.toString() ?? e.message ?? defaultMsg,
+  return ErrorModel.fromResponse(
+    e.response?.data,
+    status: e.response?.statusCode ?? 500,
+    fallbackMessage: defaultMsg,
   );
 }
 

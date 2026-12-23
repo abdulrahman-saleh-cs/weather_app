@@ -277,6 +277,14 @@ void setUp() {
   );
 
   //! External
-  getIt.registerLazySingleton(() => Dio());
+  // Without time limits a request on a bad connection can wait forever.
+  getIt.registerLazySingleton(
+    () => Dio(
+      BaseOptions(
+        connectTimeout: const Duration(seconds: 10),
+        receiveTimeout: const Duration(seconds: 15),
+      ),
+    ),
+  );
   getIt.registerLazySingleton(() => InternetConnection());
 }

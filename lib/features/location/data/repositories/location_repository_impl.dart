@@ -17,6 +17,12 @@ class LocationRepositoryImpl implements LocationRepository {
   /// not wait long for it.
   static const _nameTimeout = Duration(seconds: 4);
 
+  /// Debug builds only: these lines can hold the user's coordinates and place
+  /// name (also inside an error's text), and `debugPrint` prints in release too.
+  void _log(String message) {
+    if (kDebugMode) debugPrint('[location] $message');
+  }
+
   @override
   Future<LocationResult> getCurrentLocation() => _locate(ask: false);
 
@@ -31,14 +37,14 @@ class LocationRepositoryImpl implements LocationRepository {
         return LocationAccess.serviceDisabled;
       }
       final permission = await service.checkPermission();
-      debugPrint('[location] permission re-check: $permission');
+      _log('permission re-check: $permission');
       return switch (permission) {
         DevicePermission.granted => LocationAccess.granted,
         DevicePermission.denied => LocationAccess.denied,
         DevicePermission.deniedForever => LocationAccess.deniedForever,
       };
     } catch (error) {
-      debugPrint('[location] could not re-check the permission: $error');
+      _log('could not re-check the permission: $error');
       return LocationAccess.failed;
     }
   }
@@ -48,7 +54,7 @@ class LocationRepositoryImpl implements LocationRepository {
     try {
       return await service.openAppSettings();
     } catch (error) {
-      debugPrint('[location] openAppSettings failed: $error');
+      _log('openAppSettings failed: $error');
       return false;
     }
   }
@@ -58,15 +64,15 @@ class LocationRepositoryImpl implements LocationRepository {
   Future<LocationResult> _locate({required bool ask}) async {
     try {
       if (!await service.isServiceEnabled()) {
-        debugPrint('[location] location services are off');
+        _log('location services are off');
         return const LocationResult(LocationAccess.serviceDisabled);
       }
 
       var permission = await service.checkPermission();
-      debugPrint('[location] permission: $permission (ask: $ask)');
+      _log('permission: $permission (ask: $ask)');
       if (permission == DevicePermission.denied && ask) {
         permission = await service.requestPermission();
-        debugPrint('[location] permission after asking: $permission');
+        _log('permission after asking: $permission');
       }
       switch (permission) {
         case DevicePermission.deniedForever:
@@ -78,7 +84,7 @@ class LocationRepositoryImpl implements LocationRepository {
       }
 
       final point = await service.getCurrentPosition(timeout: _timeout);
-      debugPrint('[location] position: ${point.latitude}, ${point.longitude}');
+      _log('position: ${point.latitude}, ${point.longitude}');
       final name = await _placeName(point);
       return LocationResult(
         LocationAccess.granted,
@@ -92,7 +98,7 @@ class LocationRepositoryImpl implements LocationRepository {
       // Timeout, LocationServiceDisabledException, a missing manifest entry
       // ... all of them mean the same to the app: no position right now. The
       // real reason is printed so it can be found in the console.
-      debugPrint('[location] could not read a position: $error');
+      _log('could not read a position: $error');
       return const LocationResult(LocationAccess.failed);
     }
   }
@@ -104,10 +110,10 @@ class LocationRepositoryImpl implements LocationRepository {
       final name = await placeNames
           .getPlaceName(latitude: point.latitude, longitude: point.longitude)
           .timeout(_nameTimeout);
-      debugPrint('[location] place name: $name');
+      _log('place name: $name');
       return name;
     } catch (error) {
-      debugPrint('[location] could not find the place name: $error');
+      _log('could not find the place name: $error');
       return null;
     }
   }
