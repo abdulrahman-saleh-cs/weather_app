@@ -787,18 +787,6 @@ abstract class AppLocalizations {
   /// **'Weather alerts'**
   String get settingsWeatherAlerts;
 
-  /// In en, this message translates to:
-  /// **'Effects'**
-  String get settingsEffects;
-
-  /// In en, this message translates to:
-  /// **'Weather on cards'**
-  String get settingsCardEffects;
-
-  /// In en, this message translates to:
-  /// **'Snow piles up, rain splashes and hail bounces on the glass cards.'**
-  String get settingsCardEffectsNote;
-
   /// No description provided for @settingsWeatherAlertsNote.
   ///
   /// In en, this message translates to:
@@ -1572,6 +1560,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stay away from the shore and keep out of the water.'**
   String get alertHighWavesTip;
+
+  /// No description provided for @settingsEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Effects'**
+  String get settingsEffects;
+
+  /// No description provided for @settingsCardEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather on cards'**
+  String get settingsCardEffects;
+
+  /// No description provided for @settingsCardEffectsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Snow piles up, rain splashes and hail bounces on the glass cards.'**
+  String get settingsCardEffectsNote;
 }
 
 class _AppLocalizationsDelegate

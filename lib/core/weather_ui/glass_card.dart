@@ -61,29 +61,83 @@ class GlassCard extends StatelessWidget {
     final weather = weatherEffects ? CardWeatherScope.maybeOf(context) : null;
     if (weather == null) return card;
 
+    return _WeatherPane(
+      weather: weather,
+      radius: radius,
+      child: card,
+    );
+  }
+}
+
+/// A card under the weather. A finger dragged across it wipes the glass.
+class _WeatherPane extends StatefulWidget {
+  const _WeatherPane({
+    required this.weather,
+    required this.radius,
+    required this.child,
+  });
+
+  final CardWeatherScope weather;
+  final double radius;
+  final Widget child;
+
+  @override
+  State<_WeatherPane> createState() => _WeatherPaneState();
+}
+
+class _WeatherPaneState extends State<_WeatherPane> {
+  final List<WipePoint> _wipes = [];
+
+  /// A Listener only watches the finger, so taps and scrolling keep working.
+  void _wipe(PointerMoveEvent event) {
+    final box = context.findRenderObject() as RenderBox?;
+    if (box == null || widget.weather.fx.isEmpty) return;
+    final now = widget.weather.clock.elapsedMicroseconds / 1e6;
+    _wipes.removeWhere((w) {
+      final age = now - w.time;
+      return age < 0 || age > WipePoint.lifetime;
+    });
+    if (_wipes.length > 150) _wipes.removeAt(0);
+    _wipes.add(
+      WipePoint(
+        from: box.globalToLocal(event.position - event.delta),
+        to: box.globalToLocal(event.position),
+        time: now,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final weather = widget.weather;
     // The Stack stays even with no weather, so the card's child keeps its
     // state (e.g. a text field) when the effect turns on or off.
-    return Stack(
-      clipBehavior: Clip.none,
-      fit: StackFit.passthrough,
-      children: [
-        card,
-        if (weather.fx.isNotEmpty)
-          Positioned.fill(
-            child: IgnorePointer(
-              child: RepaintBoundary(
-                child: CustomPaint(
-                  painter: CardWeatherPainter(
-                    fx: weather.fx,
-                    clock: weather.clock,
-                    radius: radius,
-                    repaint: weather.ticker,
+    return Listener(
+      behavior: HitTestBehavior.translucent,
+      onPointerMove: _wipe,
+      child: Stack(
+        clipBehavior: Clip.none,
+        fit: StackFit.passthrough,
+        children: [
+          widget.child,
+          if (weather.fx.isNotEmpty)
+            Positioned.fill(
+              child: IgnorePointer(
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    painter: CardWeatherPainter(
+                      fx: weather.fx,
+                      clock: weather.clock,
+                      radius: widget.radius,
+                      wipes: _wipes,
+                      repaint: weather.ticker,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }

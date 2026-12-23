@@ -1,6 +1,19 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'weather_theme.dart';
+
+/// One small piece of a finger's path across the glass.
+class WipePoint {
+  const WipePoint({required this.from, required this.to, required this.time});
+
+  /// Seconds until the glass is fully covered again.
+  static const double lifetime = 6;
+
+  final Offset from;
+  final Offset to;
+  final double time;
+}
 
 /// Paints what the weather leaves on one card. It may paint a little outside
 /// the card (snow above it, drops below it).
@@ -9,12 +22,14 @@ class CardWeatherPainter extends CustomPainter {
     required this.fx,
     required this.clock,
     required this.radius,
+    required this.wipes,
     required Listenable repaint,
   }) : super(repaint: repaint);
 
   final Set<Fx> fx;
   final Stopwatch clock;
   final double radius;
+  final List<WipePoint> wipes;
 
   static double _rand(int i, int salt) {
     final x = math.sin(i * 127.1 + salt * 311.7) * 43758.5453;
@@ -29,6 +44,19 @@ class CardWeatherPainter extends CustomPainter {
     // Different for every card size, so two cards never look identical.
     final seed = (size.width * 7 + size.height * 13).round();
 
+    // Everything goes on its own layer, so wiping removes only the weather.
+    final wiping = wipes.any((w) => t - w.time < WipePoint.lifetime);
+    if (wiping) canvas.saveLayer((Offset.zero & size).inflate(40), Paint());
+
+    if (size.shortestSide >= 56) {
+      canvas.save();
+      canvas.clipRRect(
+        RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(r)),
+      );
+      _glass(canvas, size, seed, t);
+      canvas.restore();
+    }
+
     if (fx.contains(Fx.fog)) _mist(canvas, size, r, seed);
     if (fx.contains(Fx.drizzle)) _rain(canvas, size, r, seed, t, .5);
     if (fx.contains(Fx.rain)) _rain(canvas, size, r, seed, t, 1);
@@ -40,6 +68,177 @@ class CardWeatherPainter extends CustomPainter {
     if (fx.contains(Fx.snow)) _snowPile(canvas, size, r, seed, t, 1);
     if (fx.contains(Fx.hail)) _hail(canvas, size, r, seed, t);
     if (fx.contains(Fx.wind)) _gusts(canvas, size, r, seed, t);
+
+    if (wiping) {
+      _erase(canvas, t);
+      canvas.restore();
+    }
+  }
+
+  /// Stays clean for a while, then the weather slowly comes back.
+  void _erase(Canvas c, double t) {
+    for (final w in wipes) {
+      final age = (t - w.time) / WipePoint.lifetime;
+      if (age < 0 || age >= 1) continue;
+      final strength = ((1 - age) * 1.7).clamp(0.0, 1.0);
+      c.drawLine(
+        w.from,
+        w.to,
+        Paint()
+          ..blendMode = BlendMode.dstOut
+          ..strokeWidth = 32
+          ..strokeCap = StrokeCap.round
+          ..color = Colors.black.withValues(alpha: strength)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
+      );
+    }
+  }
+
+  /// What sticks to the face of the pane.
+  void _glass(Canvas c, Size s, int seed, double t) {
+    final power = fx.contains(Fx.heavyRain)
+        ? 1.7
+        : fx.contains(Fx.rain)
+        ? 1.0
+        : fx.contains(Fx.drizzle) || fx.contains(Fx.sleet)
+        ? .55
+        : 0.0;
+    if (power > 0) {
+      _beads(c, s, seed, t, power);
+      _runners(c, s, seed, t, power);
+    }
+    if (fx.contains(Fx.snow) || fx.contains(Fx.sleet)) {
+      _frost(c, s, t);
+      _stuckFlakes(c, s, seed, t);
+    }
+  }
+
+  /// A drop works like a tiny lens: it shows the scene upside down, so it is
+  /// darker at the top and brighter at the bottom, with one sharp glint.
+  void _drop(Canvas c, Offset o, double d, double alpha) {
+    if (alpha <= 0 || d <= 0) return;
+    final rect = Rect.fromCenter(center: o, width: d * 2, height: d * 2.3);
+    c.drawOval(
+      rect.shift(Offset(0, d * .35)),
+      Paint()..color = Colors.black.withValues(alpha: .16 * alpha),
+    );
+    c.drawOval(
+      rect,
+      Paint()
+        ..shader = ui.Gradient.linear(
+          rect.topCenter,
+          rect.bottomCenter,
+          [
+            const Color(0xFF0A1630).withValues(alpha: .34 * alpha),
+            Colors.white.withValues(alpha: .08 * alpha),
+            Colors.white.withValues(alpha: .55 * alpha),
+          ],
+          [0, .55, 1],
+        ),
+    );
+    c.drawCircle(
+      o + Offset(-d * .35, -d * .45),
+      math.max(.5, d * .22),
+      Paint()..color = Colors.white.withValues(alpha: .95 * alpha),
+    );
+  }
+
+  /// Still drops that land, stay a while and dry.
+  void _beads(Canvas c, Size s, int seed, double t, double power) {
+    final count = math.min(45, (s.width * s.height / 1500 * power).round());
+    for (var i = 0; i < count; i++) {
+      final cycle = t / (5 + _rand(i, 2) * 7) + _rand(i, seed);
+      final p = cycle % 1;
+      final n = i + cycle.floor() * 53;
+      final alpha = math.min(1.0, math.min(p * 25, (1 - p) * 4));
+      _drop(
+        c,
+        Offset(_rand(n, seed) * s.width, _rand(n, seed + 1) * s.height),
+        1 + math.pow(_rand(n, 3), 2) * 2.8,
+        alpha,
+      );
+    }
+  }
+
+  /// Heavy drops that hang, then slide down in jerks and leave a wet trail.
+  void _runners(Canvas c, Size s, int seed, double t, double power) {
+    final count = math.max(1, (s.width / 120 * power).round());
+    for (var i = 0; i < count; i++) {
+      final cycle = t * (.13 + _rand(i, 8) * .1) * power + _rand(i, seed + 9);
+      final p = cycle % 1;
+      final n = i + cycle.floor() * 29;
+      final x0 = 8 + _rand(n, seed + 2) * math.max(0, s.width - 16);
+      double xAt(double y) => x0 + math.sin(y * .09 + n) * 2.2;
+      // The first 30% of the cycle it only grows.
+      final k = ((p - .3) / .7).clamp(0.0, 1.0);
+      final slide = (k * k + math.sin(k * math.pi * 8) * .012).clamp(0.0, 1.0);
+      final top = s.height * _rand(n, seed + 4) * .35;
+      final y = top + slide * (s.height + 12 - top);
+
+      if (y - top > 2) {
+        final trail = Path()..moveTo(xAt(top), top);
+        for (var v = top + 4; v < y; v += 4) {
+          trail.lineTo(xAt(v), v);
+        }
+        c.drawPath(
+          trail,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2.2
+            ..strokeCap = StrokeCap.round
+            ..shader = ui.Gradient.linear(Offset(0, top), Offset(0, y), [
+              Colors.white.withValues(alpha: 0),
+              Colors.white.withValues(alpha: .24),
+            ]),
+        );
+        for (var v = top + 9; v < y - 8; v += 13) {
+          _drop(c, Offset(xAt(v), v), 1.1, .7);
+        }
+      }
+      _drop(c, Offset(xAt(y), y), 2.4 + 2 * math.min(1, p / .3), 1);
+    }
+  }
+
+  /// Frost creeping in from the edges.
+  void _frost(Canvas c, Size s, double t) {
+    final grow = (t / 30).clamp(0.0, 1.0);
+    final rect = Offset.zero & s;
+    c.drawRect(
+      rect.deflate(3),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 6 + 10 * grow
+        ..color = Colors.white.withValues(alpha: .1 + .16 * grow)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
+    );
+  }
+
+  /// Flakes hit the glass, then melt into a drop of water.
+  void _stuckFlakes(Canvas c, Size s, int seed, double t) {
+    final count = math.min(14, (s.width * s.height / 3500).round());
+    for (var i = 0; i < count; i++) {
+      final cycle = t / (4 + _rand(i, 2) * 4) + _rand(i, seed);
+      final p = cycle % 1;
+      final n = i + cycle.floor() * 41;
+      final o = Offset(
+        _rand(n, seed + 5) * s.width,
+        _rand(n, seed + 6) * s.height,
+      );
+      final size = 2.5 + _rand(n, 3) * 2.5;
+      if (p < .6) {
+        final arm = size * (1 - p * .5);
+        final paint = Paint()
+          ..strokeWidth = 1
+          ..strokeCap = StrokeCap.round
+          ..color = Colors.white.withValues(alpha: math.min(1, p * 20) * .85);
+        for (var a = 0; a < 3; a++) {
+          final v = Offset.fromDirection(a * math.pi / 3 + n, arm);
+          c.drawLine(o - v, o + v, paint);
+        }
+      } else {
+        _drop(c, o, size * .55, (1 - p) / .4);
+      }
+    }
   }
 
   /// The y of the card's top edge at [x] (it curves down at the corners).
@@ -84,7 +283,16 @@ class CardWeatherPainter extends CustomPainter {
         ..color = Colors.black.withValues(alpha: .12)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
     );
-    c.drawPath(path, Paint()..color = const Color(0xF2F4F8FF));
+    c.drawPath(
+      path,
+      Paint()
+        ..shader = ui.Gradient.linear(
+          Offset(0, -depth),
+          Offset(0, depth * .5),
+          const [Color(0xFFFFFFFF), Color(0xE6C9DBF2)],
+        )
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, .8),
+    );
   }
 
   void _rain(Canvas c, Size s, double r, int seed, double t, double power) {
