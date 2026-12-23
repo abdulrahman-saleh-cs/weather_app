@@ -84,6 +84,8 @@ class _TopBar extends StatelessWidget {
         onTap: onBack,
         child: GlassCard(
           radius: 99,
+          // This screen has its own calm sky.
+          weatherEffects: false,
           padding: const EdgeInsets.all(10),
           child: const AdaptiveBackIcon(color: Colors.white, size: 22),
         ),

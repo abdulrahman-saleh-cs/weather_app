@@ -1,5 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'card_weather.dart';
+import 'card_weather_painter.dart';
 
 /// Frosted-glass container: blur + light gradient fill + highlight border.
 class GlassCard extends StatelessWidget {
@@ -8,16 +10,20 @@ class GlassCard extends StatelessWidget {
     required this.child,
     this.padding = const EdgeInsets.all(16),
     this.radius = 22,
+    this.weatherEffects = true,
   });
 
   final Widget child;
   final EdgeInsetsGeometry padding;
   final double radius;
 
+  /// Whether the weather may land on this card.
+  final bool weatherEffects;
+
   @override
   Widget build(BuildContext context) {
     final r = BorderRadius.circular(radius);
-    return DecoratedBox(
+    final card = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: r,
         boxShadow: [
@@ -50,6 +56,34 @@ class GlassCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+
+    final weather = weatherEffects ? CardWeatherScope.maybeOf(context) : null;
+    if (weather == null) return card;
+
+    // The Stack stays even with no weather, so the card's child keeps its
+    // state (e.g. a text field) when the effect turns on or off.
+    return Stack(
+      clipBehavior: Clip.none,
+      fit: StackFit.passthrough,
+      children: [
+        card,
+        if (weather.fx.isNotEmpty)
+          Positioned.fill(
+            child: IgnorePointer(
+              child: RepaintBoundary(
+                child: CustomPaint(
+                  painter: CardWeatherPainter(
+                    fx: weather.fx,
+                    clock: weather.clock,
+                    radius: radius,
+                    repaint: weather.ticker,
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

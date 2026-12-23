@@ -122,6 +122,8 @@ class _SettingsViewState extends State<SettingsView> {
                         children: [
                           const UnitsSection(),
                           const SizedBox(height: 20),
+                          const EffectsSection(),
+                          const SizedBox(height: 20),
                           LocationSection(
                             onLocationChanged: _onLocationChanged,
                             onClearTap: _confirmClear,

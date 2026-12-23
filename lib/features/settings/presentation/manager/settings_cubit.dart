@@ -70,6 +70,9 @@ class SettingsCubit extends Cubit<SettingsState> {
   void setWeatherAlerts(bool value) =>
       _update(state.settings.copyWith(weatherAlertsEnabled: value));
 
+  void setCardEffects(bool value) =>
+      _update(state.settings.copyWith(cardEffectsEnabled: value));
+
   /// Shows the new choice straight away, then saves it. If saving fails the
   /// choice still works until the app is closed.
   Future<void> _update(AppSettings next) async {

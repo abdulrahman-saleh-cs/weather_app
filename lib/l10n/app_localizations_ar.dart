@@ -419,6 +419,15 @@ class AppLocalizationsAr extends AppLocalizations {
       'سيؤدي هذا إلى إزالة الطقس المحفوظ على هذا الهاتف. تبقى مدنك وإشعاراتك وإعداداتك. يتم تحميل طقس جديد عند اتصالك بالإنترنت.';
 
   @override
+  String get settingsEffects => 'التأثيرات';
+
+  @override
+  String get settingsCardEffects => 'الطقس على البطاقات';
+
+  @override
+  String get settingsCardEffectsNote => 'يتراكم الثلج ويتناثر المطر ويرتد البَرَد على البطاقات الزجاجية.';
+
+  @override
   String get settingsWeatherAlerts => 'تنبيهات الطقس';
 
   @override

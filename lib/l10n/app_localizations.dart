@@ -787,6 +787,18 @@ abstract class AppLocalizations {
   /// **'Weather alerts'**
   String get settingsWeatherAlerts;
 
+  /// In en, this message translates to:
+  /// **'Effects'**
+  String get settingsEffects;
+
+  /// In en, this message translates to:
+  /// **'Weather on cards'**
+  String get settingsCardEffects;
+
+  /// In en, this message translates to:
+  /// **'Snow piles up, rain splashes and hail bounces on the glass cards.'**
+  String get settingsCardEffectsNote;
+
   /// No description provided for @settingsWeatherAlertsNote.
   ///
   /// In en, this message translates to:

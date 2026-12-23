@@ -104,7 +104,16 @@ class MyApp extends StatelessWidget {
               textDirection: language.isRtl
                   ? TextDirection.rtl
                   : TextDirection.ltr,
-              child: OpenSkySplash(child: child!),
+              // The weather of the sky also lands on the glass cards.
+              child: Builder(
+                builder: (context) => CardWeather(
+                  fx: context.select((SkyCubit c) => c.state.theme.fx),
+                  enabled: context.select(
+                    (SettingsCubit c) => c.state.settings.cardEffectsEnabled,
+                  ),
+                  child: OpenSkySplash(child: child!),
+                ),
+              ),
             ),
             home: const WeatherView(),
           ),

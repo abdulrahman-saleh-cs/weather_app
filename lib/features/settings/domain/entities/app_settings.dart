@@ -58,6 +58,7 @@ class AppSettings extends Equatable {
     this.language = AppLanguage.english,
     this.useCurrentLocation = false,
     this.weatherAlertsEnabled = true,
+    this.cardEffectsEnabled = true,
     this.hasAskedLocationOnFirstLaunch = false,
   });
 
@@ -77,12 +78,16 @@ class AppSettings extends Equatable {
   /// bell on the home screen does nothing and shows no number.
   final bool weatherAlertsEnabled;
 
+  /// Weather landing on the glass cards.
+  final bool cardEffectsEnabled;
+
   AppSettings copyWith({
     TemperatureUnit? temperatureUnit,
     WindSpeedUnit? windSpeedUnit,
     AppLanguage? language,
     bool? useCurrentLocation,
     bool? weatherAlertsEnabled,
+    bool? cardEffectsEnabled,
     bool? hasAskedLocationOnFirstLaunch,
   }) => AppSettings(
     temperatureUnit: temperatureUnit ?? this.temperatureUnit,
@@ -90,6 +95,7 @@ class AppSettings extends Equatable {
     language: language ?? this.language,
     useCurrentLocation: useCurrentLocation ?? this.useCurrentLocation,
     weatherAlertsEnabled: weatherAlertsEnabled ?? this.weatherAlertsEnabled,
+    cardEffectsEnabled: cardEffectsEnabled ?? this.cardEffectsEnabled,
     hasAskedLocationOnFirstLaunch:
         hasAskedLocationOnFirstLaunch ?? this.hasAskedLocationOnFirstLaunch,
   );
@@ -101,6 +107,7 @@ class AppSettings extends Equatable {
     language,
     useCurrentLocation,
     weatherAlertsEnabled,
+    cardEffectsEnabled,
     hasAskedLocationOnFirstLaunch,
   ];
 }

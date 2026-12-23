@@ -242,5 +242,8 @@
   "alertHighWavesTitleCaution": "أمواج عالية",
   "alertHighWavesTitleSevere": "أمواج خطيرة",
   "alertHighWavesDetail": "أمواج يصل ارتفاعها إلى {height} م.",
-  "alertHighWavesTip": "ابتعد عن الشاطئ وتجنّب النزول إلى الماء."
+  "alertHighWavesTip": "ابتعد عن الشاطئ وتجنّب النزول إلى الماء.",
+  "settingsEffects": "التأثيرات",
+  "settingsCardEffects": "الطقس على البطاقات",
+  "settingsCardEffectsNote": "يتراكم الثلج ويتناثر المطر ويرتد البَرَد على البطاقات الزجاجية."
 }

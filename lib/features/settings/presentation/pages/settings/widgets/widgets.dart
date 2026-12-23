@@ -2,6 +2,7 @@ library;
 
 export 'about_section.dart';
 export 'clear_cache_dialog.dart';
+export 'effects_section.dart';
 export 'location_section.dart';
 export 'notifications_section.dart';
 export 'settings_confirm_dialog.dart';

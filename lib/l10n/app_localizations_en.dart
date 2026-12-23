@@ -412,6 +412,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'This removes the weather saved on this phone. Your cities, notifications and settings stay. Fresh weather loads when you are online.';
 
   @override
+  String get settingsEffects => 'Effects';
+
+  @override
+  String get settingsCardEffects => 'Weather on cards';
+
+  @override
+  String get settingsCardEffectsNote => 'Snow piles up, rain splashes and hail bounces on the glass cards.';
+
+  @override
   String get settingsWeatherAlerts => 'Weather alerts';
 
   @override
