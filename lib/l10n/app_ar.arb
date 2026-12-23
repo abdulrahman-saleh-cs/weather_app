@@ -132,7 +132,7 @@
   "alertWindTitleNotice": "رياح مندفعة",
   "alertWindTitleCaution": "هبّات رياح قوية",
   "alertWindTitleSevere": "هبّات رياح مدمّرة",
-  "alertWindDetail": "هبّات رياح تصل إلى {speed} كم/س.",
+  "alertWindDetail": "هبّات رياح تصل إلى {speed}.",
   "alertWindTipNotice": "انتبه للأغراض الخفيفة في الخارج.",
   "alertWindTipCaution": "أدخل أي أغراض خفيفة من الشرفة أو الحديقة.",
   "alertWindTipSevere": "ابقَ في المنزل إن أمكن وابتعد عن الأشجار واللافتات.",

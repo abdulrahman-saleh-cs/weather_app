@@ -96,7 +96,7 @@ class PushCubit extends Cubit<PushState> {
     if (turnedOn || !next.alertsOn) {
       _apply(ask: turnedOn);
     } else {
-      _scheduleSync(); // the language changed
+      _scheduleSync(); // the language or units changed
     }
   }
 
@@ -135,6 +135,8 @@ class PushCubit extends Cubit<PushState> {
 
     final next = PushRegistration(
       language: _inputs.language,
+      temperatureUnit: _inputs.temperatureUnit,
+      windUnit: _inputs.windUnit,
       cities: _cities.take(_maxCities).toList(),
     );
     if (next == _registered) return;

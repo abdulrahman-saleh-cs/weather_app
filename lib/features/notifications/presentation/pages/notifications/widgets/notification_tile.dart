@@ -1,6 +1,8 @@
 import 'package:weather_app/features/cities/presentation/manager/manager.dart';
 import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:weather_app/features/settings/presentation/manager/manager.dart';
 import 'package:weather_app/features/alerts/presentation/mappers/alert_texts.dart';
 import 'package:weather_app/features/notifications/domain/domain.dart';
 import '../../../mappers/notification_texts.dart';
@@ -21,7 +23,18 @@ class NotificationTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final text = alertTextFor(l, item.alert);
+    final (tempUnit, windUnit) = context.select(
+      (SettingsCubit c) => (
+        c.state.settings.temperatureUnit,
+        c.state.settings.windSpeedUnit,
+      ),
+    );
+    final text = alertTextFor(
+      l,
+      item.alert,
+      tempUnit: tempUnit,
+      windUnit: windUnit,
+    );
     final unread = !item.read;
 
     return Padding(

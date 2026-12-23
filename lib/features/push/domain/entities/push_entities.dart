@@ -37,13 +37,20 @@ class PushCity extends Equatable {
 
 /// Everything the server needs to know about this phone (besides its token).
 class PushRegistration extends Equatable {
-  const PushRegistration({required this.language, required this.cities});
+  const PushRegistration({
+    required this.language,
+    required this.cities,
+    this.temperatureUnit = 'celsius',
+    this.windUnit = 'kmh',
+  });
 
   final String language;
+  final String temperatureUnit;
+  final String windUnit;
   final List<PushCity> cities;
 
   @override
-  List<Object?> get props => [language, cities];
+  List<Object?> get props => [language, cities, temperatureUnit, windUnit];
 }
 
 /// A push that arrived while the app is open.
@@ -64,12 +71,19 @@ class PushMessage extends Equatable {
 
 /// The settings that decide if and how this phone is registered.
 class PushInputs extends Equatable {
-  const PushInputs({required this.alertsOn, required this.language});
+  const PushInputs({
+    required this.alertsOn,
+    required this.language,
+    this.temperatureUnit = 'celsius',
+    this.windUnit = 'kmh',
+  });
 
   /// The "Weather alerts" switch.
   final bool alertsOn;
   final String language;
+  final String temperatureUnit;
+  final String windUnit;
 
   @override
-  List<Object?> get props => [alertsOn, language];
+  List<Object?> get props => [alertsOn, language, temperatureUnit, windUnit];
 }

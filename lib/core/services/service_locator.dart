@@ -255,6 +255,8 @@ void setUp() {
     PushInputs inputsOf(SettingsState s) => PushInputs(
       alertsOn: s.settings.weatherAlertsEnabled,
       language: s.settings.language.languageCode,
+      temperatureUnit: s.settings.temperatureUnit.name,
+      windUnit: s.settings.windSpeedUnit.name,
     );
     return PushCubit(
       repository: getIt(),

@@ -21,6 +21,7 @@ import 'dart:math' as math;
 
 import 'package:googleapis_auth/auth_io.dart';
 import 'package:http/http.dart' as http;
+import 'package:weather_app/features/settings/domain/entities/app_settings.dart';
 import 'package:weather_app/core/databases/api/end_points.dart';
 import 'package:weather_app/features/alerts/data/models/models.dart';
 import 'package:weather_app/features/alerts/domain/entities/entities.dart';
@@ -167,7 +168,12 @@ Future<void> _run(AuthClient auth, String project) async {
     var changed = false;
     var gone = false;
     for (final d in due.take(_maxPerPhone)) {
-      final text = alertTextFor(w, d.alert);
+      final text = alertTextFor(
+        w,
+        d.alert,
+        tempUnit: phone.temperatureUnit,
+        windUnit: phone.windUnit,
+      );
       final when = alertWhen(w, d.alert, d.cityNow);
       final place = d.city.label.isNotEmpty ? d.city.label : d.city.name;
       final result = await _send(
@@ -398,6 +404,8 @@ class _Phone {
     required this.id,
     required this.token,
     required this.language,
+    required this.temperatureUnit,
+    required this.windUnit,
     required this.enabled,
     required this.updatedAt,
     required this.cities,
@@ -434,6 +442,13 @@ class _Phone {
       id: (doc['name'] as String).split('/').last,
       token: read('token') is String ? read('token') as String : '',
       language: read('language') is String ? read('language') as String : 'en',
+      // Phones registered before units were saved get °C and km/h.
+      temperatureUnit:
+          TemperatureUnit.values.asNameMap()[read('temperatureUnit')] ??
+          TemperatureUnit.celsius,
+      windUnit:
+          WindSpeedUnit.values.asNameMap()[read('windUnit')] ??
+          WindSpeedUnit.kmh,
       enabled: read('enabled') == true,
       updatedAt: read('updatedAt') is DateTime
           ? read('updatedAt') as DateTime
@@ -446,6 +461,8 @@ class _Phone {
   final String id;
   final String token;
   final String language;
+  final TemperatureUnit temperatureUnit;
+  final WindSpeedUnit windUnit;
   final bool enabled;
   final DateTime? updatedAt;
   final List<_City> cities;

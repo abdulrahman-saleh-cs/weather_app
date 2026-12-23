@@ -1,5 +1,7 @@
 import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:weather_app/features/settings/presentation/manager/manager.dart';
 import 'package:weather_app/features/alerts/domain/entities/entities.dart';
 import '../../../mappers/alert_texts.dart';
 
@@ -20,7 +22,18 @@ class AlertCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final text = alertTextFor(l, alert);
+    final (tempUnit, windUnit) = context.select(
+      (SettingsCubit c) => (
+        c.state.settings.temperatureUnit,
+        c.state.settings.windSpeedUnit,
+      ),
+    );
+    final text = alertTextFor(
+      l,
+      alert,
+      tempUnit: tempUnit,
+      windUnit: windUnit,
+    );
     final color = severityColor(alert.severity);
     final showStrip = alert.type.hasStrip && alert.values.length >= 5;
 

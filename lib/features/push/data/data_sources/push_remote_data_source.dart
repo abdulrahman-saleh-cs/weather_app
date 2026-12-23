@@ -67,6 +67,8 @@ class PushRemoteDataSourceImpl implements PushRemoteDataSource {
     await FirebaseFirestore.instance.collection(_collection).doc(user.uid).set({
       'token': token,
       'language': registration.language,
+      'temperatureUnit': registration.temperatureUnit,
+      'windUnit': registration.windUnit,
       'enabled': true,
       'platform': 'android',
       'cities': [

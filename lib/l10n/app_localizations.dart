@@ -898,7 +898,7 @@ abstract class AppLocalizations {
   /// No description provided for @alertWindDetail.
   ///
   /// In en, this message translates to:
-  /// **'Gusts up to {speed} km/h.'**
+  /// **'Gusts up to {speed}.'**
   String alertWindDetail(String speed);
 
   /// No description provided for @alertWindTipNotice.

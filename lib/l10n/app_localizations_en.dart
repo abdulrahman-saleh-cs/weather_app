@@ -476,7 +476,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String alertWindDetail(String speed) {
-    return 'Gusts up to $speed km/h.';
+    return 'Gusts up to $speed.';
   }
 
   @override

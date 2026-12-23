@@ -482,7 +482,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String alertWindDetail(String speed) {
-    return 'هبّات رياح تصل إلى $speed كم/س.';
+    return 'هبّات رياح تصل إلى $speed.';
   }
 
   @override

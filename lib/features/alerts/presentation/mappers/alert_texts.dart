@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:weather_app/features/alerts/domain/entities/entities.dart';
+import 'package:weather_app/features/settings/domain/entities/app_settings.dart';
 import 'package:weather_app/l10n/app_localizations.dart';
 
 /// The words of one alert, in the app's language. The alert logic never builds
@@ -31,11 +32,25 @@ String _dec(double v) {
   return t.endsWith('.0') ? t.substring(0, t.length - 2) : t;
 }
 
-AlertText alertTextFor(AppLocalizations l, AlertEntity a) {
+AlertText alertTextFor(
+  AppLocalizations l,
+  AlertEntity a, {
+  TemperatureUnit tempUnit = TemperatureUnit.celsius,
+  WindSpeedUnit windUnit = WindSpeedUnit.kmh,
+}) {
   final s = a.severity;
   final p = a.peak;
   final x = a.extra ?? 0;
   final severe = s == AlertSeverity.severe;
+
+  // The alert rules work in °C and km/h; only the text is converted.
+  String degrees(double celsius) => '${tempUnit.fromCelsius(celsius)}';
+  // A difference between two temperatures: no +32 for Fahrenheit.
+  String degreesApart(double celsius) =>
+      _n(tempUnit == TemperatureUnit.fahrenheit ? celsius * 9 / 5 : celsius);
+  String speed(double kmh) =>
+      '${windUnit.fromKmh(kmh)} '
+      '${windUnit == WindSpeedUnit.mph ? l.windUnitMph : l.windUnitKmh}';
 
   return switch (a.type) {
     AlertType.wind => AlertText(
@@ -45,7 +60,7 @@ AlertText alertTextFor(AppLocalizations l, AlertEntity a) {
         l.alertWindTitleCaution,
         l.alertWindTitleSevere,
       ),
-      detail: l.alertWindDetail(_n(p)),
+      detail: l.alertWindDetail(speed(p)),
       tip: _by(
         s,
         l.alertWindTipNotice,
@@ -111,7 +126,7 @@ AlertText alertTextFor(AppLocalizations l, AlertEntity a) {
     ),
     AlertType.icyRoads => AlertText(
       title: l.alertIcyRoadsTitle,
-      detail: l.alertIcyRoadsDetail(_n(p)),
+      detail: l.alertIcyRoadsDetail(degrees(p)),
       tip: l.alertIcyRoadsTip,
     ),
     AlertType.cold => AlertText(
@@ -121,7 +136,7 @@ AlertText alertTextFor(AppLocalizations l, AlertEntity a) {
         l.alertColdTitleCaution,
         l.alertColdTitleSevere,
       ),
-      detail: l.alertColdDetail(_n(p)),
+      detail: l.alertColdDetail(degrees(p)),
       tip: _by(
         s,
         l.alertColdTipNotice,
@@ -136,7 +151,7 @@ AlertText alertTextFor(AppLocalizations l, AlertEntity a) {
         l.alertHeatTitleCaution,
         l.alertHeatTitleSevere,
       ),
-      detail: l.alertHeatDetail(_n(p)),
+      detail: l.alertHeatDetail(degrees(p)),
       tip: _by(
         s,
         l.alertHeatTipNotice,
@@ -158,19 +173,19 @@ AlertText alertTextFor(AppLocalizations l, AlertEntity a) {
               l.alertFeelsLikeHotTitleCaution,
               l.alertFeelsLikeHotTitleSevere,
             ),
-      detail: l.alertFeelsLikeDetail(_n(x)),
+      detail: l.alertFeelsLikeDetail(degrees(x)),
       tip: x < 0 ? l.alertFeelsLikeColdTip : l.alertFeelsLikeHotTip,
     ),
     AlertType.tempSwing => AlertText(
       title: x > 0 ? l.alertTempSwingWarmTitle : l.alertTempSwingCoolTitle,
       detail: x > 0
-          ? l.alertTempSwingWarmDetail(_n(p))
-          : l.alertTempSwingCoolDetail(_n(p)),
+          ? l.alertTempSwingWarmDetail(degreesApart(p))
+          : l.alertTempSwingCoolDetail(degreesApart(p)),
       tip: l.alertTempSwingTip,
     ),
     AlertType.warmNight => AlertText(
       title: l.alertWarmNightTitle,
-      detail: l.alertWarmNightDetail(_n(p)),
+      detail: l.alertWarmNightDetail(degrees(p)),
       tip: l.alertWarmNightTip,
     ),
     AlertType.fog => AlertText(

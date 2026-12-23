@@ -309,7 +309,7 @@
   "alertWindTitleNotice": "Gusty wind",
   "alertWindTitleCaution": "Strong gusts",
   "alertWindTitleSevere": "Damaging gusts",
-  "alertWindDetail": "Gusts up to {speed} km/h.",
+  "alertWindDetail": "Gusts up to {speed}.",
   "@alertWindDetail": {
     "placeholders": {
       "speed": {
