@@ -60,8 +60,9 @@ class _WeatherSoundState extends State<WeatherSound>
   int _claps = 0;
   double _thunderGain = 0;
 
-  int _strike = -1; // the last flash that was noticed
+  int? _strike; // the last flash that was noticed
   double? _clapAt; // when its thunder is heard
+  int _clapStrike = 0;
 
   @override
   void initState() {
@@ -212,7 +213,8 @@ class _WeatherSoundState extends State<WeatherSound>
   Future<void> _advanceThunder() async {
     final before = _thunderGain;
     _thunderGain = _towards(before, _storm ? .8 : 0);
-    if (_thunderGain != before) {
+    // Only while fading out, so each clap keeps its own loudness.
+    if (!_storm && _thunderGain != before) {
       for (final p in _thunder) {
         await p.setVolume(_thunderGain);
       }
@@ -223,28 +225,33 @@ class _WeatherSoundState extends State<WeatherSound>
           await p.stop();
         }
       }
-      _strike = -1;
+      _strike = null;
       _clapAt = null;
       return;
     }
 
     final now = LightningClock.seconds;
     final strike = LightningClock.strike;
-    if (_strike < 0) {
+    if (_strike == null) {
       _strike = strike; // wait for the next flash the user can see
     } else if (strike != _strike) {
       _strike = strike;
-      // One clap for every flash. Sound travels slower than light, so it
-      // follows 0.4 to 2 seconds later.
-      _clapAt =
-          strike * LightningClock.cycle + .4 + math.Random().nextDouble() * 1.6;
+      // One clap for every flash, later when the strike is farther.
+      _clapAt = LightningClock.timeOf(strike) + LightningClock.delayOf(strike);
+      _clapStrike = strike;
     }
     final due = _clapAt;
     if (due == null || now < due) return;
     _clapAt = null;
-    if (_thunder.length < 2) _thunder.add(await _newPlayer());
+    if (_thunder.length < 3) _thunder.add(await _newPlayer());
     final player = _thunder[_claps++ % _thunder.length];
-    await player.play(AssetSource('sounds/thunder.wav'), volume: _thunderGain);
+    // Far thunder is quieter and more drawn out.
+    final far = LightningClock.distanceOf(_clapStrike);
+    await player.play(
+      AssetSource('sounds/thunder.wav'),
+      volume: _thunderGain * (1 - .65 * far),
+    );
+    await player.setPlaybackRate(1 - .25 * far);
   }
 
   Future<AudioPlayer> _newPlayer() async {
@@ -274,7 +281,7 @@ class _WeatherSoundState extends State<WeatherSound>
     }
     _thunder.clear();
     _thunderGain = 0;
-    _strike = -1;
+    _strike = null;
     _clapAt = null;
   }
 

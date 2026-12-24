@@ -235,8 +235,10 @@ class FxPainter extends CustomPainter {
   }
 
   void _lightning(Canvas c, Size s) {
-    final k = LightningClock.seconds % LightningClock.cycle;
     final n = LightningClock.strike;
+    final k = LightningClock.seconds - LightningClock.timeOf(n);
+    // A far strike lights the sky less.
+    final power = 1 - .65 * LightningClock.distanceOf(n);
     var flash = 0.0;
     if (k < .12) {
       flash = .55;
@@ -246,7 +248,7 @@ class FxPainter extends CustomPainter {
     if (flash > 0) {
       c.drawRect(
         Offset.zero & s,
-        Paint()..color = Colors.white.withValues(alpha: flash * .6),
+        Paint()..color = Colors.white.withValues(alpha: flash * .75 * power),
       );
     }
     if (k < .4) {
@@ -265,7 +267,7 @@ class FxPainter extends CustomPainter {
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 7
-          ..color = const Color(0xFFB28CFF).withValues(alpha: .5)
+          ..color = const Color(0xFFB28CFF).withValues(alpha: .6 * power)
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
       );
       c.drawPath(
