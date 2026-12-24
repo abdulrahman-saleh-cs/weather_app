@@ -55,15 +55,13 @@ class _WeatherSoundState extends State<WeatherSound>
   bool _busy = false;
   bool _foreground = true;
 
-  AudioPlayer? _thunder;
+  /// Two players take turns, so a new clap never cuts the tail of the last one.
+  final List<AudioPlayer> _thunder = [];
+  int _claps = 0;
   double _thunderGain = 0;
 
   int _strike = -1; // the last flash that was noticed
   double? _clapAt; // when its thunder is heard
-  double _lastClap = -100;
-
-  /// A clap lasts 6 seconds: this keeps claps from piling up.
-  static const _minClapGap = 9.0;
 
   @override
   void initState() {
@@ -214,9 +212,17 @@ class _WeatherSoundState extends State<WeatherSound>
   Future<void> _advanceThunder() async {
     final before = _thunderGain;
     _thunderGain = _towards(before, _storm ? .8 : 0);
-    if (_thunderGain != before) await _thunder?.setVolume(_thunderGain);
+    if (_thunderGain != before) {
+      for (final p in _thunder) {
+        await p.setVolume(_thunderGain);
+      }
+    }
     if (!_storm) {
-      if (_thunderGain == 0 && before > 0) await _thunder?.stop();
+      if (_thunderGain == 0 && before > 0) {
+        for (final p in _thunder) {
+          await p.stop();
+        }
+      }
       _strike = -1;
       _clapAt = null;
       return;
@@ -228,19 +234,16 @@ class _WeatherSoundState extends State<WeatherSound>
       _strike = strike; // wait for the next flash the user can see
     } else if (strike != _strike) {
       _strike = strike;
-      if (now - _lastClap >= _minClapGap) {
-        // Sound travels slower than light: 0.4 to 2 seconds later.
-        _clapAt =
-            strike * LightningClock.cycle +
-            .4 +
-            math.Random().nextDouble() * 1.6;
-      }
+      // One clap for every flash. Sound travels slower than light, so it
+      // follows 0.4 to 2 seconds later.
+      _clapAt =
+          strike * LightningClock.cycle + .4 + math.Random().nextDouble() * 1.6;
     }
     final due = _clapAt;
     if (due == null || now < due) return;
     _clapAt = null;
-    _lastClap = now;
-    final player = _thunder ??= await _newPlayer();
+    if (_thunder.length < 2) _thunder.add(await _newPlayer());
+    final player = _thunder[_claps++ % _thunder.length];
     await player.play(AssetSource('sounds/thunder.wav'), volume: _thunderGain);
   }
 
@@ -266,8 +269,10 @@ class _WeatherSoundState extends State<WeatherSound>
       }
     }
     _voices.clear();
-    _thunder?.dispose();
-    _thunder = null;
+    for (final p in _thunder) {
+      p.dispose();
+    }
+    _thunder.clear();
     _thunderGain = 0;
     _strike = -1;
     _clapAt = null;

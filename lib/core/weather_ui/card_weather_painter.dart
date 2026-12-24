@@ -403,9 +403,20 @@ class CardWeatherPainter extends CustomPainter {
       ..quadraticBezierTo(o.dx + d * .35, o.dy - d, o.dx + d, o.dy)
       ..arcToPoint(Offset(o.dx - d, o.dy), radius: Radius.circular(d))
       ..quadraticBezierTo(o.dx - d * .35, o.dy - d, o.dx, top);
+    // The same lens shading as the drops on the glass.
     c.drawPath(
       path,
-      Paint()..color = const Color(0xFFBEE1FF).withValues(alpha: .7 * alpha),
+      Paint()
+        ..shader = ui.Gradient.linear(
+          Offset(o.dx, top),
+          Offset(o.dx, o.dy + d),
+          [
+            const Color(0xFF0A1630).withValues(alpha: .34 * alpha),
+            Colors.white.withValues(alpha: .08 * alpha),
+            Colors.white.withValues(alpha: .55 * alpha),
+          ],
+          [0, .55, 1],
+        ),
     );
     c.drawCircle(
       o + Offset(-d * .3, -d * .1),
