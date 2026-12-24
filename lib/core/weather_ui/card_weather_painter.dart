@@ -1,19 +1,8 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
+import 'card_weather_surface.dart';
 import 'weather_theme.dart';
-
-/// One small piece of a finger's path across the glass.
-class WipePoint {
-  const WipePoint({required this.from, required this.to, required this.time});
-
-  /// Seconds until the glass is fully covered again.
-  static const double lifetime = 6;
-
-  final Offset from;
-  final Offset to;
-  final double time;
-}
 
 /// Paints what the weather leaves on one card. It may paint a little outside
 /// the card (snow above it, drops below it).
@@ -22,14 +11,14 @@ class CardWeatherPainter extends CustomPainter {
     required this.fx,
     required this.clock,
     required this.radius,
-    required this.wipes,
+    required this.surface,
     required Listenable repaint,
   }) : super(repaint: repaint);
 
   final Set<Fx> fx;
   final Stopwatch clock;
   final double radius;
-  final List<WipePoint> wipes;
+  final WeatherSurface surface;
 
   static double _rand(int i, int salt) {
     final x = math.sin(i * 127.1 + salt * 311.7) * 43758.5453;
@@ -44,10 +33,15 @@ class CardWeatherPainter extends CustomPainter {
     // Different for every card size, so two cards never look identical.
     final seed = (size.width * 7 + size.height * 13).round();
 
-    // Everything goes on its own layer, so wiping removes only the weather.
-    final wiping = wipes.any((w) => t - w.time < WipePoint.lifetime);
-    if (wiping) canvas.saveLayer((Offset.zero & size).inflate(40), Paint());
+    final sleet = fx.contains(Fx.sleet);
+    final amount = fx.contains(Fx.snow) ? 1.0 : (sleet ? .45 : 0.0);
+    final depth = math.min(11.0, size.height * .18) * amount;
+    final (start, end) = _ledge(size, r);
+    surface.settle(t, end - start, depth);
 
+    // The face has its own layer, so wiping removes only what is on it.
+    final wiping = surface.wipes.isNotEmpty;
+    if (wiping) canvas.saveLayer(Offset.zero & size, Paint());
     if (size.shortestSide >= 56) {
       canvas.save();
       canvas.clipRRect(
@@ -56,40 +50,42 @@ class CardWeatherPainter extends CustomPainter {
       _glass(canvas, size, seed, t);
       canvas.restore();
     }
-
     if (fx.contains(Fx.fog)) _mist(canvas, size, r, seed);
-    if (fx.contains(Fx.drizzle)) _rain(canvas, size, r, seed, t, .5);
-    if (fx.contains(Fx.rain)) _rain(canvas, size, r, seed, t, 1);
-    if (fx.contains(Fx.heavyRain)) _rain(canvas, size, r, seed, t, 1.8);
-    if (fx.contains(Fx.sleet)) {
-      _rain(canvas, size, r, seed, t, .6);
-      _snowPile(canvas, size, r, seed, t, .45);
-    }
-    if (fx.contains(Fx.snow)) _snowPile(canvas, size, r, seed, t, 1);
-    if (fx.contains(Fx.hail)) _hail(canvas, size, r, seed, t);
-    if (fx.contains(Fx.wind)) _gusts(canvas, size, r, seed, t);
-
     if (wiping) {
       _erase(canvas, t);
       canvas.restore();
     }
+
+    if (fx.contains(Fx.drizzle)) _rain(canvas, size, r, seed, t, .5);
+    if (fx.contains(Fx.rain)) _rain(canvas, size, r, seed, t, 1);
+    if (fx.contains(Fx.heavyRain)) _rain(canvas, size, r, seed, t, 1.8);
+    if (sleet) _rain(canvas, size, r, seed, t, .6);
+    if (amount > 0) _snowPile(canvas, size, r);
+    if (fx.contains(Fx.hail)) _hail(canvas, size, r, seed, t);
+    if (fx.contains(Fx.wind)) _gusts(canvas, size, r, seed, t);
+    _falling(canvas, t);
   }
 
   /// Stays clean for a while, then the weather slowly comes back.
   void _erase(Canvas c, double t) {
-    for (final w in wipes) {
-      final age = (t - w.time) / WipePoint.lifetime;
-      if (age < 0 || age >= 1) continue;
-      final strength = ((1 - age) * 1.7).clamp(0.0, 1.0);
-      c.drawLine(
-        w.from,
-        w.to,
+    final paths = [Path(), Path(), Path()];
+    for (final w in surface.wipes) {
+      final age = ((t - w.time) / WipePoint.lifetime).clamp(0.0, .99);
+      paths[(age * 3).floor()]
+        ..moveTo(w.from.dx, w.from.dy)
+        ..lineTo(w.to.dx, w.to.dy);
+    }
+    const strength = [1.0, .75, .35];
+    for (var i = 0; i < 3; i++) {
+      c.drawPath(
+        paths[i],
         Paint()
+          ..style = PaintingStyle.stroke
           ..blendMode = BlendMode.dstOut
-          ..strokeWidth = 32
+          ..strokeWidth = 30
           ..strokeCap = StrokeCap.round
-          ..color = Colors.black.withValues(alpha: strength)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
+          ..color = Colors.black.withValues(alpha: strength[i])
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
       );
     }
   }
@@ -113,14 +109,18 @@ class CardWeatherPainter extends CustomPainter {
     }
   }
 
-  /// A drop works like a tiny lens: it shows the scene upside down, so it is
-  /// darker at the top and brighter at the bottom, with one sharp glint.
-  void _drop(Canvas c, Offset o, double d, double alpha) {
-    if (alpha <= 0 || d <= 0) return;
-    final rect = Rect.fromCenter(center: o, width: d * 2, height: d * 2.3);
+  /// Drawn once, then reused for every drop.
+  static final ui.Image _sprite = _makeSprite();
+
+  /// A drop works like a tiny lens: darker at the top, brighter at the bottom,
+  /// with one sharp glint.
+  static ui.Image _makeSprite() {
+    final recorder = ui.PictureRecorder();
+    final c = Canvas(recorder);
+    const rect = Rect.fromLTWH(4, 2, 40, 46);
     c.drawOval(
-      rect.shift(Offset(0, d * .35)),
-      Paint()..color = Colors.black.withValues(alpha: .16 * alpha),
+      rect.shift(const Offset(0, 7)),
+      Paint()..color = Colors.black.withValues(alpha: .16),
     );
     c.drawOval(
       rect,
@@ -128,18 +128,23 @@ class CardWeatherPainter extends CustomPainter {
         ..shader = ui.Gradient.linear(
           rect.topCenter,
           rect.bottomCenter,
-          [
-            const Color(0xFF0A1630).withValues(alpha: .34 * alpha),
-            Colors.white.withValues(alpha: .08 * alpha),
-            Colors.white.withValues(alpha: .55 * alpha),
-          ],
-          [0, .55, 1],
+          const [Color(0x570A1630), Color(0x14FFFFFF), Color(0x8CFFFFFF)],
+          const [0, .55, 1],
         ),
     );
-    c.drawCircle(
-      o + Offset(-d * .35, -d * .45),
-      math.max(.5, d * .22),
-      Paint()..color = Colors.white.withValues(alpha: .95 * alpha),
+    c.drawCircle(const Offset(17, 16), 4.5, Paint()..color = Colors.white);
+    return recorder.endRecording().toImageSync(48, 56);
+  }
+
+  void _drop(Canvas c, Offset o, double d, double alpha) {
+    if (alpha <= 0 || d <= 0) return;
+    c.drawImageRect(
+      _sprite,
+      const Rect.fromLTWH(0, 0, 48, 56),
+      Rect.fromLTWH(o.dx - d * 1.2, o.dy - d * 1.25, d * 2.4, d * 2.8),
+      Paint()
+        ..color = Colors.white.withValues(alpha: math.min(1, alpha))
+        ..filterQuality = FilterQuality.low,
     );
   }
 
@@ -250,49 +255,67 @@ class CardWeatherPainter extends CustomPainter {
   /// The part of the top edge that is flat enough to hold something.
   (double, double) _ledge(Size s, double r) => (r * .3, s.width - r * .3);
 
-  void _snowPile(Canvas c, Size s, double r, int seed, double t, double amount) {
+  /// Draws the snow as it lies now, including heaps the finger pushed.
+  void _snowPile(Canvas c, Size s, double r) {
     final (start, end) = _ledge(s, r);
-    if (end <= start) return;
+    final snow = surface.snow;
+    if (end <= start || snow.length < 2) return;
+    final step = (end - start) / (snow.length - 1);
+    double x(int i) => start + i * step;
 
-    // Grows from a thin dusting to full height in about 20 seconds.
-    final grow = .25 + .75 * Curves.easeOut.transform((t / 20).clamp(0, 1));
-    final depth = math.min(11.0, s.height * .18) * grow * amount;
-    final phase = _rand(seed, 1) * math.pi * 2;
-
-    double height(double x) {
-      final k = (x - start) / (end - start);
-      final taper = math.pow(math.sin(k * math.pi).abs(), .25).toDouble();
-      final bumps =
-          .78 + .14 * math.sin(x * .07 + phase) + .08 * math.sin(x * .19);
-      return depth * taper * bumps;
-    }
-
-    final xs = <double>[for (var x = start; x < end; x += 4) x, end];
     final path = Path()..moveTo(start, _edge(start, s.width, r));
-    for (final x in xs) {
-      path.lineTo(x, _edge(x, s.width, r) - height(x));
+    for (var i = 0; i < snow.length - 1; i++) {
+      final y = _edge(x(i), s.width, r) - snow[i];
+      final next = _edge(x(i + 1), s.width, r) - snow[i + 1];
+      path.quadraticBezierTo(x(i), y, (x(i) + x(i + 1)) / 2, (y + next) / 2);
     }
-    for (final x in xs.reversed) {
-      path.lineTo(x, _edge(x, s.width, r) + height(x) * .3);
+    for (var i = snow.length - 1; i >= 0; i--) {
+      final under = math.min(3.5, snow[i] * .35);
+      path.lineTo(x(i), _edge(x(i), s.width, r) + under);
     }
     path.close();
 
     c.drawPath(
-      path.shift(const Offset(0, 2)),
-      Paint()
-        ..color = Colors.black.withValues(alpha: .12)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
+      path.shift(const Offset(0, 2.5)),
+      Paint()..color = const Color(0x2E0A1630),
     );
     c.drawPath(
       path,
       Paint()
         ..shader = ui.Gradient.linear(
-          Offset(0, -depth),
-          Offset(0, depth * .5),
-          const [Color(0xFFFFFFFF), Color(0xE6C9DBF2)],
-        )
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, .8),
+          const Offset(0, -11),
+          const Offset(0, 4),
+          const [Color(0xFFFFFFFF), Color(0xFFC3D6F0)],
+        ),
     );
+    // Grain: small glints and hollows, so it does not look like paint.
+    final light = Paint()..color = Colors.white;
+    final shade = Paint()..color = const Color(0x557A98C4);
+    for (var i = 1; i < snow.length - 1; i++) {
+      if (snow[i] < 3) continue;
+      final y = _edge(x(i), s.width, r) - snow[i] * _rand(i, 12) * .8;
+      c.drawCircle(Offset(x(i), y), .9, i.isEven ? shade : light);
+    }
+  }
+
+  /// Snow clumps, water and hail knocked loose by the finger.
+  void _falling(Canvas c, double t) {
+    for (final b in surface.bits) {
+      final age = t - b.born;
+      if (age < 0 || age > Bit.lifetime) continue;
+      final alpha = math.min(1.0, (1 - age / Bit.lifetime) * 2);
+      final o = b.at(age);
+      if (b.kind == BitKind.water) {
+        _drop(c, o, b.size, alpha);
+        continue;
+      }
+      final paint = Paint()..color = Colors.white.withValues(alpha: alpha);
+      c.drawCircle(o, b.size, paint);
+      if (b.kind == BitKind.snow) {
+        c.drawCircle(o + Offset(b.size * .8, b.size * .4), b.size * .7, paint);
+        c.drawCircle(o + Offset(-b.size * .7, b.size * .5), b.size * .5, paint);
+      }
+    }
   }
 
   void _rain(Canvas c, Size s, double r, int seed, double t, double power) {

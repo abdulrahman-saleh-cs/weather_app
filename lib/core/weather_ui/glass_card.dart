@@ -2,6 +2,8 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'card_weather.dart';
 import 'card_weather_painter.dart';
+import 'card_weather_surface.dart';
+import 'weather_theme.dart';
 
 /// Frosted-glass container: blur + light gradient fill + highlight border.
 class GlassCard extends StatelessWidget {
@@ -86,25 +88,40 @@ class _WeatherPane extends StatefulWidget {
 }
 
 class _WeatherPaneState extends State<_WeatherPane> {
-  final List<WipePoint> _wipes = [];
+  final WeatherSurface _surface = WeatherSurface();
 
   /// A Listener only watches the finger, so taps and scrolling keep working.
   void _wipe(PointerMoveEvent event) {
     final box = context.findRenderObject() as RenderBox?;
-    if (box == null || widget.weather.fx.isEmpty) return;
-    final now = widget.weather.clock.elapsedMicroseconds / 1e6;
-    _wipes.removeWhere((w) {
-      final age = now - w.time;
-      return age < 0 || age > WipePoint.lifetime;
-    });
-    if (_wipes.length > 150) _wipes.removeAt(0);
-    _wipes.add(
-      WipePoint(
-        from: box.globalToLocal(event.position - event.delta),
-        to: box.globalToLocal(event.position),
-        time: now,
-      ),
+    final fx = widget.weather.fx;
+    if (box == null || fx.isEmpty) return;
+    final t = widget.weather.clock.elapsedMicroseconds / 1e6;
+    final to = box.globalToLocal(event.position);
+    final dx = event.delta.dx;
+
+    if (_surface.wipes.length > 150) _surface.wipes.removeAt(0);
+    _surface.wipes.add(
+      WipePoint(from: to - event.delta, to: to, time: t),
     );
+
+    final nearTop = to.dy < 30;
+    if (nearTop && (fx.contains(Fx.snow) || fx.contains(Fx.sleet))) {
+      final r = widget.radius.clamp(0, box.size.shortestSide / 2);
+      _surface.push(to, dx, r * .3, t);
+    }
+    // One piece every few moves is enough.
+    if (_surface.wipes.length % 3 != 0) return;
+    final wet =
+        fx.contains(Fx.drizzle) ||
+        fx.contains(Fx.rain) ||
+        fx.contains(Fx.heavyRain) ||
+        fx.contains(Fx.sleet);
+    if (wet && box.size.shortestSide >= 56) {
+      _surface.knock(BitKind.water, to, Offset(dx * 3, 15), t, 2.8);
+    }
+    if (nearTop && fx.contains(Fx.hail)) {
+      _surface.knock(BitKind.hail, Offset(to.dx, 0), Offset(dx * 8, -90), t, 2.5);
+    }
   }
 
   @override
@@ -129,7 +146,7 @@ class _WeatherPaneState extends State<_WeatherPane> {
                       fx: weather.fx,
                       clock: weather.clock,
                       radius: widget.radius,
-                      wipes: _wipes,
+                      surface: _surface,
                       repaint: weather.ticker,
                     ),
                   ),
