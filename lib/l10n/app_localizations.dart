@@ -1590,6 +1590,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rain, wind and thunder while the app is open.'**
   String get settingsSoundsNote;
+
+  /// No description provided for @alertThunderstormRainDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Lightning and heavy rain up to {amount} mm per hour are possible.'**
+  String alertThunderstormRainDetail(String amount);
+
+  /// No description provided for @alertThunderstormRainDetailSevere.
+  ///
+  /// In en, this message translates to:
+  /// **'Lightning, hail and heavy rain up to {amount} mm per hour are possible.'**
+  String alertThunderstormRainDetailSevere(String amount);
 }
 
 class _AppLocalizationsDelegate

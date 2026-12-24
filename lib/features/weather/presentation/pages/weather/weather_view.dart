@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/features/alerts/alerts.dart';
 import 'package:weather_app/features/cities/cities.dart';
+import 'package:weather_app/features/cities/presentation/manager/country_names_ar.dart';
 import 'package:weather_app/features/notifications/notifications.dart';
 import 'package:weather_app/features/settings/settings.dart';
 import 'package:weather_app/features/weather/weather.dart';
@@ -21,7 +22,10 @@ void _syncPushCities(BuildContext context) {
     for (final c in context.read<CitiesCubit>().state.saved)
       PushCity(
         name: c.name,
-        label: labels.nameOf(c.name),
+        label: countryName(
+          labels.nameOf(c.name),
+          Localizations.localeOf(context).languageCode,
+        ),
         // About 1 km is precise enough for a forecast, and tells less.
         latitude: double.parse(c.latitude.toStringAsFixed(2)),
         longitude: double.parse(c.longitude.toStringAsFixed(2)),

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'lightning_clock.dart';
 import 'weather_theme.dart';
 
 /// Plays what the current weather sounds like. Snow, fog, clouds and a clear
@@ -56,7 +57,13 @@ class _WeatherSoundState extends State<WeatherSound>
 
   AudioPlayer? _thunder;
   double _thunderGain = 0;
-  int _untilThunder = 30; // ticks
+
+  int _strike = -1; // the last flash that was noticed
+  double? _clapAt; // when its thunder is heard
+  double _lastClap = -100;
+
+  /// A clap lasts 6 seconds: this keeps claps from piling up.
+  static const _minClapGap = 9.0;
 
   @override
   void initState() {
@@ -210,12 +217,31 @@ class _WeatherSoundState extends State<WeatherSound>
     if (_thunderGain != before) await _thunder?.setVolume(_thunderGain);
     if (!_storm) {
       if (_thunderGain == 0 && before > 0) await _thunder?.stop();
-      _untilThunder = 30;
-    } else if (--_untilThunder <= 0) {
-      _untilThunder = 120 + math.Random().nextInt(180);
-      final player = _thunder ??= await _newPlayer();
-      await player.play(AssetSource('sounds/thunder.wav'), volume: _thunderGain);
+      _strike = -1;
+      _clapAt = null;
+      return;
     }
+
+    final now = LightningClock.seconds;
+    final strike = LightningClock.strike;
+    if (_strike < 0) {
+      _strike = strike; // wait for the next flash the user can see
+    } else if (strike != _strike) {
+      _strike = strike;
+      if (now - _lastClap >= _minClapGap) {
+        // Sound travels slower than light: 0.4 to 2 seconds later.
+        _clapAt =
+            strike * LightningClock.cycle +
+            .4 +
+            math.Random().nextDouble() * 1.6;
+      }
+    }
+    final due = _clapAt;
+    if (due == null || now < due) return;
+    _clapAt = null;
+    _lastClap = now;
+    final player = _thunder ??= await _newPlayer();
+    await player.play(AssetSource('sounds/thunder.wav'), volume: _thunderGain);
   }
 
   Future<AudioPlayer> _newPlayer() async {
@@ -243,7 +269,8 @@ class _WeatherSoundState extends State<WeatherSound>
     _thunder?.dispose();
     _thunder = null;
     _thunderGain = 0;
-    _untilThunder = 30;
+    _strike = -1;
+    _clapAt = null;
   }
 
   @override

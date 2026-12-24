@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/core.dart';
 import 'package:weather_app/features/cities/domain/domain.dart';
+import 'country_names_ar.dart';
 import 'place_labels_state.dart';
 
 /// Finds the name of each saved place in the app's language, so a city saved as
@@ -173,5 +174,8 @@ extension PlaceNameContext on BuildContext {
   /// (the saved name itself until the other one is known). Use it inside
   /// `build`: the text updates by itself when the name arrives.
   String placeName(String storedName) =>
-      watch<PlaceLabelsCubit>().state.nameOf(storedName);
+      countryName(
+        watch<PlaceLabelsCubit>().state.nameOf(storedName),
+        Localizations.localeOf(this).languageCode,
+      );
 }

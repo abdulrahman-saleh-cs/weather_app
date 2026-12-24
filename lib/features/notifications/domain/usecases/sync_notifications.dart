@@ -73,7 +73,10 @@ class SyncNotifications {
       if (n.cityName != cityName || claimed.contains(i)) continue;
       final covered = alerts.any(
         (a) =>
-            a.type == n.alert.type &&
+            (a.type == n.alert.type ||
+                // An old "heavy rain" card that is now part of a storm.
+                (a.type == AlertType.thunderstorm &&
+                    n.alert.type == AlertType.heavyRain)) &&
             n.alert.start.isBefore(a.end) &&
             a.start.isBefore(n.alert.end),
       );

@@ -553,5 +553,9 @@
   "settingsCardEffects": "Weather on cards",
   "settingsCardEffectsNote": "Snow piles up, rain splashes and hail bounces on the glass cards.",
   "settingsSounds": "Weather sounds",
-  "settingsSoundsNote": "Rain, wind and thunder while the app is open."
+  "settingsSoundsNote": "Rain, wind and thunder while the app is open.",
+  "alertThunderstormRainDetail": "Lightning and heavy rain up to {amount} mm per hour are possible.",
+  "@alertThunderstormRainDetail": {"placeholders": {"amount": {"type": "String"}}},
+  "alertThunderstormRainDetailSevere": "Lightning, hail and heavy rain up to {amount} mm per hour are possible.",
+  "@alertThunderstormRainDetailSevere": {"placeholders": {"amount": {"type": "String"}}}
 }

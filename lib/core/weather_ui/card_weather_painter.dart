@@ -47,7 +47,7 @@ class CardWeatherPainter extends CustomPainter {
       canvas.clipRRect(
         RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(r)),
       );
-      _glass(canvas, size, seed, t);
+      _glass(canvas, size, seed, t, r);
       canvas.restore();
     }
     if (fx.contains(Fx.fog)) _mist(canvas, size, r, seed);
@@ -91,7 +91,7 @@ class CardWeatherPainter extends CustomPainter {
   }
 
   /// What sticks to the face of the pane.
-  void _glass(Canvas c, Size s, int seed, double t) {
+  void _glass(Canvas c, Size s, int seed, double t, double r) {
     final power = fx.contains(Fx.heavyRain)
         ? 1.7
         : fx.contains(Fx.rain)
@@ -101,7 +101,7 @@ class CardWeatherPainter extends CustomPainter {
         : 0.0;
     if (power > 0) {
       _beads(c, s, seed, t, power);
-      _runners(c, s, seed, t, power);
+      _runners(c, s, seed, t, power, r);
     }
     if (fx.contains(Fx.snow) || fx.contains(Fx.sleet)) {
       _frost(c, s, t);
@@ -166,7 +166,14 @@ class CardWeatherPainter extends CustomPainter {
   }
 
   /// Heavy drops that hang, then slide down in jerks and leave a wet trail.
-  void _runners(Canvas c, Size s, int seed, double t, double power) {
+  void _runners(
+    Canvas c,
+    Size s,
+    int seed,
+    double t,
+    double power,
+    double r,
+  ) {
     final count = math.max(1, (s.width / 120 * power).round());
     for (var i = 0; i < count; i++) {
       final cycle = t * (.13 + _rand(i, 8) * .1) * power + _rand(i, seed + 9);
@@ -176,9 +183,15 @@ class CardWeatherPainter extends CustomPainter {
       double xAt(double y) => x0 + math.sin(y * .09 + n) * 2.2;
       // The first 30% of the cycle it only grows.
       final k = ((p - .3) / .7).clamp(0.0, 1.0);
-      final slide = (k * k + math.sin(k * math.pi * 8) * .012).clamp(0.0, 1.0);
+      // Stick and slip: it stops a moment, then runs, faster each time.
+      final stage = k * 4;
+      final step = ((stage % 1 - .45) / .55).clamp(0.0, 1.0);
+      final moved = (stage.floor() + Curves.easeIn.transform(step)) / 4;
+      final slide = math.pow(moved, 1.4).toDouble();
       final top = s.height * _rand(n, seed + 4) * .35;
-      final y = top + slide * (s.height + 12 - top);
+      final bottom = s.height - _edge(x0, s.width, r) - 3;
+      final y = top + slide * math.max(0, bottom - top);
+      final fade = ((1 - p) * 12).clamp(0.0, 1.0);
 
       if (y - top > 2) {
         final trail = Path()..moveTo(xAt(top), top);
@@ -193,14 +206,14 @@ class CardWeatherPainter extends CustomPainter {
             ..strokeCap = StrokeCap.round
             ..shader = ui.Gradient.linear(Offset(0, top), Offset(0, y), [
               Colors.white.withValues(alpha: 0),
-              Colors.white.withValues(alpha: .24),
+              Colors.white.withValues(alpha: .24 * fade),
             ]),
         );
         for (var v = top + 9; v < y - 8; v += 13) {
-          _drop(c, Offset(xAt(v), v), 1.1, .7);
+          _drop(c, Offset(xAt(v), v), 1.1, .7 * fade);
         }
       }
-      _drop(c, Offset(xAt(y), y), 2.4 + 2 * math.min(1, p / .3), 1);
+      _drop(c, Offset(xAt(y), y), 2.4 + 2 * math.min(1, p / .3), fade);
     }
   }
 
@@ -342,25 +355,63 @@ class CardWeatherPainter extends CustomPainter {
       }
     }
 
-    // Drops that gather under the card, stretch, then fall.
+    // Drops that gather under the card, hang on, then break off and fall.
     final drips = math.max(1, (s.width / 110 * power).round());
     for (var i = 0; i < drips; i++) {
-      final p = (t * (.25 + _rand(i, 5) * .2) * power + _rand(i, seed + 3)) % 1;
-      final x = start + _rand(i, seed + 7) * (end - start);
-      final bottom = s.height - _edge(x, s.width, r);
-      final hanging = p < .7;
-      final fall = hanging ? 0.0 : (p - .7) / .3;
-      final size = hanging ? 1 + 1.6 * (p / .7) : 2.4;
-      paint.color = const Color(0xFFBEE1FF).withValues(alpha: .8 * (1 - fall));
-      c.drawOval(
-        Rect.fromCenter(
-          center: Offset(x, bottom + size + 22 * fall * fall),
-          width: size * 1.7,
-          height: size * (hanging ? 2.2 : 3),
-        ),
-        paint,
-      );
+      final period = (2.6 + _rand(i, 5) * 2.8) / math.sqrt(power);
+      final cycle = t / period + _rand(i, seed + 3);
+      final n = i + cycle.floor() * 37;
+      final time = (cycle % 1) * period;
+      final hang = period * (.6 + _rand(n, 8) * .15);
+      final grow = (time / hang).clamp(0.0, 1.0);
+
+      // It may form on a rounded corner and creep towards the flat part.
+      final from = _rand(n, seed + 7) * s.width;
+      final to = from.clamp(math.min(r, s.width / 2), s.width - r * .9);
+      final x = from + (to - from) * Curves.easeInOut.transform(grow);
+      final edge = s.height - _edge(x, s.width, r);
+      final big = 1.6 + _rand(n, 4) * 1.4;
+
+      if (time < hang) {
+        // Surface tension holds it; the neck stretches just before it lets go.
+        final neck = math.pow(grow, 6).toDouble() * 5;
+        final radius = big * (.45 + .55 * math.sqrt(grow));
+        _teardrop(c, Offset(x, edge + radius * .7 + neck), radius, neck, 1);
+      } else {
+        final fallen = time - hang;
+        final distance = 210 * fallen * fallen;
+        if (distance > 38) continue;
+        final alpha = 1 - distance / 38;
+        _teardrop(
+          c,
+          Offset(x, edge + big * .7 + 5 + distance),
+          big * (.6 + .4 * alpha),
+          math.min(7.0, fallen * 30),
+          alpha,
+        );
+        // The bead left behind on the edge.
+        _drop(c, Offset(x, edge + .5), big * .4, alpha);
+      }
     }
+  }
+
+  /// A drop with its thin end pointing up; [tail] is how far it is drawn out.
+  void _teardrop(Canvas c, Offset o, double d, double tail, double alpha) {
+    final top = o.dy - d - tail;
+    final path = Path()
+      ..moveTo(o.dx, top)
+      ..quadraticBezierTo(o.dx + d * .35, o.dy - d, o.dx + d, o.dy)
+      ..arcToPoint(Offset(o.dx - d, o.dy), radius: Radius.circular(d))
+      ..quadraticBezierTo(o.dx - d * .35, o.dy - d, o.dx, top);
+    c.drawPath(
+      path,
+      Paint()..color = const Color(0xFFBEE1FF).withValues(alpha: .7 * alpha),
+    );
+    c.drawCircle(
+      o + Offset(-d * .3, -d * .1),
+      d * .25,
+      Paint()..color = Colors.white.withValues(alpha: .9 * alpha),
+    );
   }
 
   void _hail(Canvas c, Size s, double r, int seed, double t) {

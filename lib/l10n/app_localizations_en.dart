@@ -879,4 +879,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsSoundsNote =>
       'Rain, wind and thunder while the app is open.';
+
+  @override
+  String alertThunderstormRainDetail(String amount) {
+    return 'Lightning and heavy rain up to $amount mm per hour are possible.';
+  }
+
+  @override
+  String alertThunderstormRainDetailSevere(String amount) {
+    return 'Lightning, hail and heavy rain up to $amount mm per hour are possible.';
+  }
 }

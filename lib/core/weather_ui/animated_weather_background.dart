@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'lightning_clock.dart';
 import 'weather_theme.dart';
 
 /// Smoothly cross-fading gradient + glow + ambient weather effects.
@@ -234,9 +235,8 @@ class FxPainter extends CustomPainter {
   }
 
   void _lightning(Canvas c, Size s) {
-    const cycle = 6.5;
-    final k = t % cycle;
-    final n = (t / cycle).floor();
+    final k = LightningClock.seconds % LightningClock.cycle;
+    final n = LightningClock.strike;
     var flash = 0.0;
     if (k < .12) {
       flash = .55;

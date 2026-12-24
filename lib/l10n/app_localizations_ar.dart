@@ -172,7 +172,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String highLow(String high, String low) {
-    return 'أعلى:$high°  أدنى:$low°';
+    return 'أعلى:⁦$high°⁩  أدنى:⁦$low°⁩';
   }
 
   @override
@@ -472,7 +472,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get locationMessageTitle => 'الموقع';
 
   @override
-  String get alertWindTitleNotice => 'رياح مندفعة';
+  String get alertWindTitleNotice => 'هبّات رياح قوية';
 
   @override
   String get alertWindTitleCaution => 'هبّات رياح قوية';
@@ -631,7 +631,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String alertIcyRoadsDetail(String temp) {
-    return 'قد تتجمد الأرض الرطبة عند حوالي $temp°.';
+    return 'قد تتجمد الأرض الرطبة عند حوالي ⁦$temp°⁩.';
   }
 
   @override
@@ -648,7 +648,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String alertColdDetail(String temp) {
-    return 'تنخفض إلى $temp°.';
+    return 'تنخفض إلى ⁦$temp°⁩.';
   }
 
   @override
@@ -671,7 +671,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String alertHeatDetail(String temp) {
-    return 'تصل إلى $temp°.';
+    return 'تصل إلى ⁦$temp°⁩.';
   }
 
   @override
@@ -704,7 +704,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String alertFeelsLikeDetail(String temp) {
-    return 'ستشعر وكأنها $temp°.';
+    return 'ستشعر وكأنها ⁦$temp°⁩.';
   }
 
   @override
@@ -721,12 +721,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String alertTempSwingWarmDetail(String temp) {
-    return 'أدفأ بحوالي $temp° من نفس الوقت أمس.';
+    return 'أدفأ بحوالي ⁦$temp°⁩ من نفس الوقت أمس.';
   }
 
   @override
   String alertTempSwingCoolDetail(String temp) {
-    return 'أبرد بحوالي $temp° من نفس الوقت أمس.';
+    return 'أبرد بحوالي ⁦$temp°⁩ من نفس الوقت أمس.';
   }
 
   @override
@@ -737,7 +737,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String alertWarmNightDetail(String temp) {
-    return 'تبقى الحرارة حوالي $temp° طوال الليل.';
+    return 'تبقى الحرارة حوالي ⁦$temp°⁩ طوال الليل.';
   }
 
   @override
@@ -878,4 +878,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsSoundsNote => 'المطر والرياح والرعد أثناء فتح التطبيق.';
+
+  @override
+  String alertThunderstormRainDetail(String amount) {
+    return 'من المحتمل حدوث برق وأمطار غزيرة تصل إلى $amount مم في الساعة.';
+  }
+
+  @override
+  String alertThunderstormRainDetailSevere(String amount) {
+    return 'من المحتمل حدوث برق وبرَد وأمطار غزيرة تصل إلى $amount مم في الساعة.';
+  }
 }

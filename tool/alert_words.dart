@@ -155,7 +155,11 @@ AlertText alertTextFor(
     ),
     AlertType.thunderstorm => AlertText(
       title: severe ? l.alertThunderstormTitleSevere : l.alertThunderstormTitle,
-      detail: severe
+      detail: a.extra != null
+          ? (severe
+                ? l.alertThunderstormRainDetailSevere(_dec(x))
+                : l.alertThunderstormRainDetail(_dec(x)))
+          : severe
           ? l.alertThunderstormDetailSevere
           : l.alertThunderstormDetail,
       tip: severe ? l.alertThunderstormTipSevere : l.alertThunderstormTip,
