@@ -87,3 +87,14 @@ class PushInputs extends Equatable {
   @override
   List<Object?> get props => [alertsOn, language, temperatureUnit, windUnit];
 }
+
+/// The alert of the notification the user tapped, until a screen takes it.
+class PushTap {
+  static Map<String, dynamic>? data;
+
+  static Map<String, dynamic>? take() {
+    final tapped = data;
+    data = null;
+    return tapped;
+  }
+}

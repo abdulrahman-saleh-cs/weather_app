@@ -55,7 +55,6 @@ const _maxPerPhone = 5;
 /// A phone that has not opened the app for this long is forgotten.
 const _forgetAfter = Duration(days: 120);
 
-const _channelId = 'weather_alerts';
 const _forecastHourly =
     'temperature_2m,weather_code,is_day,apparent_temperature,'
     'precipitation_probability,precipitation,rain,showers,snowfall,'
@@ -180,9 +179,15 @@ Future<void> _run(AuthClient auth, String project) async {
         auth,
         project,
         token: phone.token,
-        title: text.title,
-        body: '$place · $when\n${text.detail} ${text.tip}',
-        tag: _tag(d.id),
+        data: {
+          'title': '${text.title} · $place',
+          'body': '$when\n${text.detail} ${text.tip}',
+          'type': d.alert.type.name,
+          'severity': d.alert.severity.name,
+          // The saved name: the app finds the tapped alert with it.
+          'city': d.city.name,
+          'start': d.alert.start.toIso8601String(),
+        },
       );
       if (result == _Result.sent) {
         phone.sent[d.id] = {
@@ -338,10 +343,6 @@ bool _isNew(Object? recorded, AlertEntity alert) {
   return v is int && alert.severity.index > v;
 }
 
-/// A pushed alert of the same kind and city REPLACES the one already on the
-/// phone's screen instead of stacking up.
-String _tag(String id) => id.replaceAll(RegExp(r'[^A-Za-z0-9_-]'), '_');
-
 // --------------------------------------------------------------------- FCM
 
 enum _Result { sent, deadToken, failed }
@@ -350,9 +351,7 @@ Future<_Result> _send(
   http.Client auth,
   String project, {
   required String token,
-  required String title,
-  required String body,
-  required String tag,
+  required Map<String, String> data,
 }) async {
   try {
     final res = await auth.post(
@@ -363,14 +362,11 @@ Future<_Result> _send(
       body: jsonEncode({
         'message': {
           'token': token,
-          'notification': {'title': title, 'body': body},
-          'data': {'route': 'notifications'},
-          'android': {
-            'priority': 'HIGH',
-            'ttl': '21600s',
-            'collapse_key': tag,
-            'notification': {'channel_id': _channelId, 'tag': tag},
-          },
+          // Data only: the app draws the notification itself, so every alert
+          // is a separate one. A message with "notification" would be drawn
+          // by Android instead.
+          'data': data,
+          'android': {'priority': 'HIGH', 'ttl': '21600s'},
         },
       }),
     );

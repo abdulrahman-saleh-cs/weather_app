@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:weather_app/features/push/domain/domain.dart';
+
+import 'local_alert_notifications.dart';
 
 /// The only file that uses the Firebase packages.
 abstract class PushRemoteDataSource {
@@ -30,6 +34,8 @@ class PushRemoteDataSourceImpl implements PushRemoteDataSource {
     // Push is Android only for now (iPhone needs a paid Apple account).
     if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return false;
     await Firebase.initializeApp();
+    await LocalAlertNotifications.init();
+    FirebaseMessaging.onBackgroundMessage(showBackgroundAlert);
     return true;
   }
 
@@ -107,14 +113,43 @@ class PushRemoteDataSourceImpl implements PushRemoteDataSource {
 
   @override
   Stream<PushMessage> get foregroundMessages =>
-      FirebaseMessaging.onMessage.map(_toMessage);
+      FirebaseMessaging.onMessage
+          .where((message) {
+            // Data-only alerts become real notifications, also while the app
+            // is open. The others keep the in-app banner.
+            if (message.notification != null) return true;
+            LocalAlertNotifications.show(message.data);
+            return false;
+          })
+          .map(_toMessage);
 
   @override
-  Stream<void> get opened => FirebaseMessaging.onMessageOpenedApp;
+  Stream<void> get opened {
+    final controller = StreamController<void>();
+    final subscriptions = [
+      FirebaseMessaging.onMessageOpenedApp.listen((message) {
+        PushTap.data = message.data;
+        controller.add(null);
+      }),
+      LocalAlertNotifications.taps.listen(controller.add),
+    ];
+    controller.onCancel = () async {
+      for (final s in subscriptions) {
+        await s.cancel();
+      }
+    };
+    return controller.stream;
+  }
 
   @override
-  Future<bool> launchedFromNotification() async =>
-      (await _messaging.getInitialMessage()) != null;
+  Future<bool> launchedFromNotification() async {
+    final message = await _messaging.getInitialMessage();
+    if (message != null) {
+      PushTap.data = message.data;
+      return true;
+    }
+    return LocalAlertNotifications.launchedApp();
+  }
 
   PushMessage _toMessage(RemoteMessage message) => PushMessage(
     id: message.messageId ?? '${DateTime.now().microsecondsSinceEpoch}',

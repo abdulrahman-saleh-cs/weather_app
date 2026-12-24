@@ -11,6 +11,7 @@ import 'package:weather_app/features/weather/weather.dart';
 import 'package:weather_app/core/services/services.dart';
 
 import 'widgets/auto_refresh.dart';
+import 'widgets/open_tapped_alert.dart';
 
 /// Tells the push feature which cities are saved, and how they are called in the
 /// app's language (the server writes the text of the push with that name).
@@ -152,7 +153,7 @@ class WeatherView extends StatelessWidget {
                 current.openRequested && !previous.openRequested,
             listener: (context, _) {
               context.read<PushCubit>().consumeOpenRequest();
-              NotificationsView.open(context);
+              openTappedAlert(context);
             },
           ),
           // The phone is in a named city: make sure it is in the Cities list.
