@@ -111,7 +111,13 @@ class MyApp extends StatelessWidget {
                   enabled: context.select(
                     (SettingsCubit c) => c.state.settings.cardEffectsEnabled,
                   ),
-                  child: OpenSkySplash(child: child!),
+                  child: WeatherSound(
+                    fx: context.select((SkyCubit c) => c.state.theme.fx),
+                    enabled: context.select(
+                      (SettingsCubit c) => c.state.settings.soundsEnabled,
+                    ),
+                    child: OpenSkySplash(child: child!),
+                  ),
                 ),
               ),
             ),

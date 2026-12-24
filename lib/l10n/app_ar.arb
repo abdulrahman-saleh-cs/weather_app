@@ -245,5 +245,7 @@
   "alertHighWavesTip": "ابتعد عن الشاطئ وتجنّب النزول إلى الماء.",
   "settingsEffects": "التأثيرات",
   "settingsCardEffects": "الطقس على البطاقات",
-  "settingsCardEffectsNote": "يتراكم الثلج ويتناثر المطر ويرتد البَرَد على البطاقات الزجاجية."
+  "settingsCardEffectsNote": "يتراكم الثلج ويتناثر المطر ويرتد البَرَد على البطاقات الزجاجية.",
+  "settingsSounds": "أصوات الطقس",
+  "settingsSoundsNote": "المطر والرياح والرعد أثناء فتح التطبيق."
 }

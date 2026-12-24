@@ -872,4 +872,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsCardEffectsNote =>
       'Snow piles up, rain splashes and hail bounces on the glass cards.';
+
+  @override
+  String get settingsSounds => 'Weather sounds';
+
+  @override
+  String get settingsSoundsNote =>
+      'Rain, wind and thunder while the app is open.';
 }

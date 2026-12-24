@@ -872,4 +872,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get settingsCardEffectsNote =>
       'يتراكم الثلج ويتناثر المطر ويرتد البَرَد على البطاقات الزجاجية.';
+
+  @override
+  String get settingsSounds => 'أصوات الطقس';
+
+  @override
+  String get settingsSoundsNote => 'المطر والرياح والرعد أثناء فتح التطبيق.';
 }

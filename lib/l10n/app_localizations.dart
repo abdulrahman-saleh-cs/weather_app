@@ -1578,6 +1578,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Snow piles up, rain splashes and hail bounces on the glass cards.'**
   String get settingsCardEffectsNote;
+
+  /// No description provided for @settingsSounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather sounds'**
+  String get settingsSounds;
+
+  /// No description provided for @settingsSoundsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain, wind and thunder while the app is open.'**
+  String get settingsSoundsNote;
 }
 
 class _AppLocalizationsDelegate

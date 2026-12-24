@@ -59,6 +59,7 @@ class AppSettings extends Equatable {
     this.useCurrentLocation = false,
     this.weatherAlertsEnabled = true,
     this.cardEffectsEnabled = true,
+    this.soundsEnabled = false,
     this.hasAskedLocationOnFirstLaunch = false,
   });
 
@@ -81,6 +82,9 @@ class AppSettings extends Equatable {
   /// Weather landing on the glass cards.
   final bool cardEffectsEnabled;
 
+  /// Weather sounds, off until the user asks for them.
+  final bool soundsEnabled;
+
   AppSettings copyWith({
     TemperatureUnit? temperatureUnit,
     WindSpeedUnit? windSpeedUnit,
@@ -88,6 +92,7 @@ class AppSettings extends Equatable {
     bool? useCurrentLocation,
     bool? weatherAlertsEnabled,
     bool? cardEffectsEnabled,
+    bool? soundsEnabled,
     bool? hasAskedLocationOnFirstLaunch,
   }) => AppSettings(
     temperatureUnit: temperatureUnit ?? this.temperatureUnit,
@@ -96,6 +101,7 @@ class AppSettings extends Equatable {
     useCurrentLocation: useCurrentLocation ?? this.useCurrentLocation,
     weatherAlertsEnabled: weatherAlertsEnabled ?? this.weatherAlertsEnabled,
     cardEffectsEnabled: cardEffectsEnabled ?? this.cardEffectsEnabled,
+    soundsEnabled: soundsEnabled ?? this.soundsEnabled,
     hasAskedLocationOnFirstLaunch:
         hasAskedLocationOnFirstLaunch ?? this.hasAskedLocationOnFirstLaunch,
   );
@@ -108,6 +114,7 @@ class AppSettings extends Equatable {
     useCurrentLocation,
     weatherAlertsEnabled,
     cardEffectsEnabled,
+    soundsEnabled,
     hasAskedLocationOnFirstLaunch,
   ];
 }

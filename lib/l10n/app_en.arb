@@ -551,5 +551,7 @@
   "alertHighWavesTip": "Stay away from the shore and keep out of the water.",
   "settingsEffects": "Effects",
   "settingsCardEffects": "Weather on cards",
-  "settingsCardEffectsNote": "Snow piles up, rain splashes and hail bounces on the glass cards."
+  "settingsCardEffectsNote": "Snow piles up, rain splashes and hail bounces on the glass cards.",
+  "settingsSounds": "Weather sounds",
+  "settingsSoundsNote": "Rain, wind and thunder while the app is open."
 }

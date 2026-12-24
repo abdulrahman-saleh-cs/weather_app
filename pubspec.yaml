@@ -31,6 +31,7 @@ dependencies:
   firebase_messaging: ^17.0.1
   firebase_auth: ^7.0.1
   cloud_firestore: ^7.1.0
+  audioplayers: ^6.7.1
 
 dev_dependencies:
   flutter_test:
@@ -50,6 +51,7 @@ flutter:
     - assets/images/weather_icons/
     - assets/icons/
     - assets/animations/
+    - assets/sounds/
   fonts:
     # Used for Arabic only (see lib/core/theme/app_fonts.dart).
     - family: IBMPlexSansArabic

@@ -17,6 +17,9 @@ class EffectsSection extends StatelessWidget {
     final on = context.select(
       (SettingsCubit c) => c.state.settings.cardEffectsEnabled,
     );
+    final sounds = context.select(
+      (SettingsCubit c) => c.state.settings.soundsEnabled,
+    );
     final l = context.l10n;
     return SettingsSection(
       title: l.settingsEffects,
@@ -27,6 +30,14 @@ class EffectsSection extends StatelessWidget {
           trailing: SettingsSwitch(
             value: on,
             onChanged: context.read<SettingsCubit>().setCardEffects,
+          ),
+        ),
+        SettingsRow(
+          title: l.settingsSounds,
+          subtitle: l.settingsSoundsNote,
+          trailing: SettingsSwitch(
+            value: sounds,
+            onChanged: context.read<SettingsCubit>().setSounds,
           ),
         ),
       ],
