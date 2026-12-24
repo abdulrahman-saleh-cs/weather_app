@@ -1,4 +1,7 @@
 import 'dart:convert';
+import 'dart:ui' show PlatformDispatcher;
+
+import 'package:weather_app/features/settings/domain/domain.dart';
 import 'package:weather_app/core/databases/cache/cache_helper.dart';
 import 'package:weather_app/core/sky/sky.dart';
 import 'package:weather_app/features/weather/data/data_sources/data_sources.dart';
@@ -32,9 +35,16 @@ class SettingsLocalDataSourceImpl implements SettingsLocalDataSource {
   @override
   AppSettingsModel getSettings() {
     final raw = cache.getString(key: _settingsKey);
-    if (raw == null) return const AppSettingsModel();
+    // Nothing chosen yet (first launch): follow the phone's language.
+    if (raw == null) return AppSettingsModel(language: _systemLanguage());
     return AppSettingsModel.fromJson(jsonDecode(raw) as Map<String, dynamic>);
   }
+
+  /// Arabic for an Arabic phone, English for every other language.
+  static AppLanguage _systemLanguage() =>
+      PlatformDispatcher.instance.locale.languageCode == 'ar'
+      ? AppLanguage.arabic
+      : AppLanguage.english;
 
   @override
   Future<void> saveSettings(AppSettingsModel settings) async {

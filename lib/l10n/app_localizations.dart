@@ -1602,6 +1602,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lightning, hail and heavy rain up to {amount} mm per hour are possible.'**
   String alertThunderstormRainDetailSevere(String amount);
+
+  /// No description provided for @tourCityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your city'**
+  String get tourCityTitle;
+
+  /// No description provided for @tourCityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to switch cities or add a new one.'**
+  String get tourCityBody;
+
+  /// No description provided for @tourHourlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hour by hour'**
+  String get tourHourlyTitle;
+
+  /// No description provided for @tourHourlyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an hour to preview how its sky looks.'**
+  String get tourHourlyBody;
+
+  /// No description provided for @tourAlertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather alerts'**
+  String get tourAlertsTitle;
+
+  /// No description provided for @tourAlertsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Active warnings appear here. Tap to read them.'**
+  String get tourAlertsBody;
+
+  /// No description provided for @tourSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get tourSettingsTitle;
+
+  /// No description provided for @tourSettingsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Units, language, effects and sounds live here.'**
+  String get tourSettingsBody;
+
+  /// No description provided for @tourNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get tourNext;
+
+  /// No description provided for @tourDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get tourDone;
+
+  /// No description provided for @tourSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get tourSkip;
+
+  /// No description provided for @tourSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get tourSection;
+
+  /// No description provided for @tourReplayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay app tour'**
+  String get tourReplayTitle;
+
+  /// No description provided for @tourReplayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See the 4 tips again'**
+  String get tourReplayBody;
 }
 
 class _AppLocalizationsDelegate

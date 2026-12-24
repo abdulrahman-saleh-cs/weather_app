@@ -1,3 +1,5 @@
+import 'package:weather_app/features/tour/presentation/tour_cubit.dart';
+import 'package:weather_app/features/tour/presentation/tour_target.dart';
 import 'package:weather_app/core/l10n/l10n.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
@@ -33,7 +35,9 @@ class WeatherHeader extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     children: [
-      GestureDetector(
+      TourTarget(
+        step: TourStep.city,
+        child: GestureDetector(
         onTap: onCityTap,
         child: GlassCard(
           radius: 99,
@@ -56,6 +60,7 @@ class WeatherHeader extends StatelessWidget {
           ),
         ),
       ),
+      ),
       Row(
         mainAxisSize: MainAxisSize.min,
         spacing: _buttonGap,
@@ -73,8 +78,13 @@ class WeatherHeader extends StatelessWidget {
                 ),
               ),
             ),
-          _AlertsBell(onTap: onBellTap, count: alertCount),
-          Semantics(
+          TourTarget(
+            step: TourStep.alerts,
+            child: _AlertsBell(onTap: onBellTap, count: alertCount),
+          ),
+          TourTarget(
+            step: TourStep.settings,
+            child: Semantics(
             button: true,
             label: context.l10n.settings,
             child: GestureDetector(
@@ -89,6 +99,7 @@ class WeatherHeader extends StatelessWidget {
                 ),
               ),
             ),
+          ),
           ),
         ],
       ),

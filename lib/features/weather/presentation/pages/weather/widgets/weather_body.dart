@@ -1,3 +1,5 @@
+import 'package:weather_app/features/tour/presentation/tour_cubit.dart';
+import 'package:weather_app/features/tour/presentation/tour_target.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -119,11 +121,14 @@ class _Content extends StatelessWidget {
       windSpeed: weather.windSpeed,
       windUnit: settings.windSpeedUnit,
     );
-    final hourly = HourlyForecastCard(
-      hours: weather.hourlyForecast,
-      onSelected: cubit.selectHour,
-      selectedIndex: state.selectedHour,
-      cityNow: weather.cityNow,
+    final hourly = TourTarget(
+      step: TourStep.hourly,
+      child: HourlyForecastCard(
+        hours: weather.hourlyForecast,
+        onSelected: cubit.selectHour,
+        selectedIndex: state.selectedHour,
+        cityNow: weather.cityNow,
+      ),
     );
     final daily = NextForecastCard(days: weather.dailyForecast);
     // Mouse users cannot pull to refresh, so wide layouts get a refresh button.

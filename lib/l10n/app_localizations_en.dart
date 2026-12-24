@@ -889,4 +889,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String alertThunderstormRainDetailSevere(String amount) {
     return 'Lightning, hail and heavy rain up to $amount mm per hour are possible.';
   }
+
+  @override
+  String get tourCityTitle => 'Your city';
+
+  @override
+  String get tourCityBody => 'Tap to switch cities or add a new one.';
+
+  @override
+  String get tourHourlyTitle => 'Hour by hour';
+
+  @override
+  String get tourHourlyBody => 'Tap an hour to preview how its sky looks.';
+
+  @override
+  String get tourAlertsTitle => 'Weather alerts';
+
+  @override
+  String get tourAlertsBody => 'Active warnings appear here. Tap to read them.';
+
+  @override
+  String get tourSettingsTitle => 'Make it yours';
+
+  @override
+  String get tourSettingsBody =>
+      'Units, language, effects and sounds live here.';
+
+  @override
+  String get tourNext => 'Next';
+
+  @override
+  String get tourDone => 'Done';
+
+  @override
+  String get tourSkip => 'Skip';
+
+  @override
+  String get tourSection => 'Help';
+
+  @override
+  String get tourReplayTitle => 'Replay app tour';
+
+  @override
+  String get tourReplayBody => 'See the 4 tips again';
 }

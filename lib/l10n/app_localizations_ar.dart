@@ -172,7 +172,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String highLow(String high, String low) {
-    return 'أعلى:⁦$high°⁩  أدنى:⁦$low°⁩';
+    return 'أعلى:‎$high°‎  أدنى:‎$low°‎';
   }
 
   @override
@@ -631,7 +631,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String alertIcyRoadsDetail(String temp) {
-    return 'قد تتجمد الأرض الرطبة عند حوالي ⁦$temp°⁩.';
+    return 'قد تتجمد الأرض الرطبة عند حوالي ‎$temp°‎.';
   }
 
   @override
@@ -648,7 +648,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String alertColdDetail(String temp) {
-    return 'تنخفض إلى ⁦$temp°⁩.';
+    return 'تنخفض إلى ‎$temp°‎.';
   }
 
   @override
@@ -671,7 +671,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String alertHeatDetail(String temp) {
-    return 'تصل إلى ⁦$temp°⁩.';
+    return 'تصل إلى ‎$temp°‎.';
   }
 
   @override
@@ -704,7 +704,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String alertFeelsLikeDetail(String temp) {
-    return 'ستشعر وكأنها ⁦$temp°⁩.';
+    return 'ستشعر وكأنها ‎$temp°‎.';
   }
 
   @override
@@ -721,12 +721,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String alertTempSwingWarmDetail(String temp) {
-    return 'أدفأ بحوالي ⁦$temp°⁩ من نفس الوقت أمس.';
+    return 'أدفأ بحوالي ‎$temp°‎ من نفس الوقت أمس.';
   }
 
   @override
   String alertTempSwingCoolDetail(String temp) {
-    return 'أبرد بحوالي ⁦$temp°⁩ من نفس الوقت أمس.';
+    return 'أبرد بحوالي ‎$temp°‎ من نفس الوقت أمس.';
   }
 
   @override
@@ -737,7 +737,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String alertWarmNightDetail(String temp) {
-    return 'تبقى الحرارة حوالي ⁦$temp°⁩ طوال الليل.';
+    return 'تبقى الحرارة حوالي ‎$temp°‎ طوال الليل.';
   }
 
   @override
@@ -888,4 +888,46 @@ class AppLocalizationsAr extends AppLocalizations {
   String alertThunderstormRainDetailSevere(String amount) {
     return 'من المحتمل حدوث برق وبرَد وأمطار غزيرة تصل إلى $amount مم في الساعة.';
   }
+
+  @override
+  String get tourCityTitle => 'مدينتك';
+
+  @override
+  String get tourCityBody => 'اضغط لتغيير المدينة أو إضافة مدينة جديدة.';
+
+  @override
+  String get tourHourlyTitle => 'ساعة بساعة';
+
+  @override
+  String get tourHourlyBody => 'اضغط على ساعة لترى شكل السماء وقتها.';
+
+  @override
+  String get tourAlertsTitle => 'تنبيهات الطقس';
+
+  @override
+  String get tourAlertsBody => 'تظهر التحذيرات هنا. اضغط لقراءتها.';
+
+  @override
+  String get tourSettingsTitle => 'على ذوقك';
+
+  @override
+  String get tourSettingsBody => 'الوحدات واللغة والتأثيرات والأصوات من هنا.';
+
+  @override
+  String get tourNext => 'التالي';
+
+  @override
+  String get tourDone => 'تم';
+
+  @override
+  String get tourSkip => 'تخطّي';
+
+  @override
+  String get tourSection => 'المساعدة';
+
+  @override
+  String get tourReplayTitle => 'إعادة جولة التطبيق';
+
+  @override
+  String get tourReplayBody => 'شاهد النصائح الأربع مجدداً';
 }

@@ -1,3 +1,6 @@
+import 'package:weather_app/features/tour/data/tour_repository_impl.dart';
+import 'package:weather_app/features/tour/domain/tour_repository.dart';
+import 'package:weather_app/features/tour/presentation/tour_cubit.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
@@ -289,4 +292,10 @@ void setUp() {
     ),
   );
   getIt.registerLazySingleton(() => InternetConnection());
+
+  // The home screen walkthrough.
+  getIt.registerLazySingleton<TourRepository>(
+    () => TourRepositoryImpl(getIt()),
+  );
+  getIt.registerLazySingleton<TourCubit>(() => TourCubit(getIt()));
 }

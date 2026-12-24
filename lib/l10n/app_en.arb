@@ -557,5 +557,19 @@
   "alertThunderstormRainDetail": "Lightning and heavy rain up to {amount} mm per hour are possible.",
   "@alertThunderstormRainDetail": {"placeholders": {"amount": {"type": "String"}}},
   "alertThunderstormRainDetailSevere": "Lightning, hail and heavy rain up to {amount} mm per hour are possible.",
-  "@alertThunderstormRainDetailSevere": {"placeholders": {"amount": {"type": "String"}}}
+  "@alertThunderstormRainDetailSevere": {"placeholders": {"amount": {"type": "String"}}},
+  "tourCityTitle": "Your city",
+  "tourCityBody": "Tap to switch cities or add a new one.",
+  "tourHourlyTitle": "Hour by hour",
+  "tourHourlyBody": "Tap an hour to preview how its sky looks.",
+  "tourAlertsTitle": "Weather alerts",
+  "tourAlertsBody": "Active warnings appear here. Tap to read them.",
+  "tourSettingsTitle": "Make it yours",
+  "tourSettingsBody": "Units, language, effects and sounds live here.",
+  "tourNext": "Next",
+  "tourDone": "Done",
+  "tourSkip": "Skip",
+  "tourSection": "Help",
+  "tourReplayTitle": "Replay app tour",
+  "tourReplayBody": "See the 4 tips again"
 }

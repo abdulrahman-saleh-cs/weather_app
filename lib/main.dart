@@ -1,3 +1,5 @@
+import 'package:weather_app/features/tour/presentation/tour_cubit.dart';
+import 'package:weather_app/features/tour/presentation/tour_host.dart';
 import 'package:weather_app/features/push/push.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -81,6 +83,7 @@ class MyApp extends StatelessWidget {
         // City names in the app's language, for every screen.
         BlocProvider.value(value: getIt<PlaceLabelsCubit>()),
         BlocProvider.value(value: getIt<PushCubit>()),
+        BlocProvider.value(value: getIt<TourCubit>()),
       ],
       // The app follows the language chosen in the settings: its texts, its
       // font (Arabic has its own) and its direction (Arabic is right-to-left).
@@ -121,7 +124,7 @@ class MyApp extends StatelessWidget {
                 ),
               ),
             ),
-            home: const WeatherView(),
+            home: const TourHost(child: WeatherView()),
           ),
         ),
       ),
