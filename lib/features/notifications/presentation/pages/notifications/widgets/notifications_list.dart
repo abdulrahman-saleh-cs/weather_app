@@ -11,7 +11,7 @@ import 'notification_tile.dart';
 import 'notifications_empty_state.dart';
 import 'notifications_disclaimer.dart';
 
-/// The list: a "NEW" section (found in the last 24 hours), an "EARLIER"
+/// The list: a "NEW" section (not seen before this visit), an "EARLIER"
 /// section, or the empty state.
 class NotificationsList extends StatelessWidget {
   const NotificationsList({super.key});
@@ -22,13 +22,14 @@ class NotificationsList extends StatelessWidget {
       builder: (context, state) {
         if (state.items.isEmpty) return const NotificationsEmptyState();
 
+        final freshIds = context.read<NotificationsCubit>().freshIds;
         final fresh = [
           for (final n in state.items)
-            if (n.isRecent) n,
+            if (freshIds.contains(n.id)) n,
         ];
         final older = [
           for (final n in state.items)
-            if (!n.isRecent) n,
+            if (!freshIds.contains(n.id)) n,
         ];
 
         return ListView(

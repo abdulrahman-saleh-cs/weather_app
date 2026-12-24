@@ -19,7 +19,7 @@ class NotificationsView extends StatelessWidget {
   static Future<void> open(BuildContext context) {
     final notifications = context.read<NotificationsCubit>();
     final alerts = context.read<AlertsCubit>();
-    notifications.markAllSeen();
+    notifications.openList();
     return Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => MultiBlocProvider(

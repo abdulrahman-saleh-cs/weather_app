@@ -22,15 +22,41 @@ class WeatherSound extends StatefulWidget {
   State<WeatherSound> createState() => _WeatherSoundState();
 }
 
+/// One looping sound. Two players take turns and overlap at the seam, because
+/// a single looping player leaves an audible gap on some phones.
+class _Voice {
+  _Voice(this.name, this.seconds);
+
+  static const double overlap = 1.7;
+
+  final String name;
+  final double seconds;
+  final List<AudioPlayer> players = [];
+  final Stopwatch played = Stopwatch();
+  int current = 0;
+  double gain = 0;
+  double target = 0;
+
+  /// 0..1 while the next player is taking over, otherwise null.
+  double? mix;
+}
+
 class _WeatherSoundState extends State<WeatherSound>
     with WidgetsBindingObserver {
-  final Map<String, AudioPlayer> _loops = {};
-  AudioPlayer? _thunder;
-  Timer? _nextThunder;
+  static const _tick = Duration(milliseconds: 100);
+  static const _lengths = {'rain': 8.0, 'hail': 8.0, 'wind': 10.0};
+
+  /// How much the volume changes per tick: a full fade takes about 2 seconds.
+  static const _step = .05;
+
+  final Map<String, _Voice> _voices = {};
+  Timer? _timer;
+  bool _busy = false;
   bool _foreground = true;
 
-  /// Audio calls are asynchronous, so they run one after another.
-  Future<void> _queue = Future.value();
+  AudioPlayer? _thunder;
+  double _thunderGain = 0;
+  int _untilThunder = 30; // ticks
 
   @override
   void initState() {
@@ -51,11 +77,20 @@ class _WeatherSoundState extends State<WeatherSound>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    final foreground = state == AppLifecycleState.resumed;
-    if (foreground == _foreground) return;
-    _foreground = foreground;
-    _refresh();
+    // "inactive" is only a pulled-down notification shade or a dialog: the
+    // sound goes on. It stops when the app really leaves the screen.
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
+      _foreground = false;
+      _stopNow();
+    } else if (state == AppLifecycleState.resumed && !_foreground) {
+      _foreground = true;
+      _refresh();
+    }
   }
+
+  bool get _storm =>
+      widget.enabled && _foreground && widget.fx.contains(Fx.lightning);
 
   /// The loops that should be playing now, with their volume.
   Map<String, double> _wanted() {
@@ -76,11 +111,111 @@ class _WeatherSoundState extends State<WeatherSound>
     };
   }
 
+  /// Only sets the goals; the timer moves the volumes there smoothly.
   void _refresh() {
-    _queue = _queue.then((_) => _apply()).catchError((Object e) {
+    final wanted = _wanted();
+    for (final voice in _voices.values) {
+      voice.target = wanted[voice.name] ?? 0;
+    }
+    for (final entry in wanted.entries) {
+      _voices.putIfAbsent(
+        entry.key,
+        () => _Voice(entry.key, _lengths[entry.key]!)..target = entry.value,
+      );
+    }
+    if (_voices.isNotEmpty || _storm) {
+      _timer ??= Timer.periodic(_tick, (_) => _onTick());
+    }
+  }
+
+  Future<void> _onTick() async {
+    if (_busy) return;
+    _busy = true;
+    try {
+      for (final voice in _voices.values.toList()) {
+        await _advance(voice);
+      }
+      await _advanceThunder();
+      if (_voices.isEmpty && !_storm && _thunderGain == 0) {
+        _timer?.cancel();
+        _timer = null;
+      }
+    } catch (e) {
       // A sound that cannot play must never break the app.
       debugPrint('WeatherSound: $e');
-    });
+    } finally {
+      _busy = false;
+    }
+  }
+
+  static double _towards(double value, double target) => value < target
+      ? math.min(target, value + _step)
+      : math.max(target, value - _step);
+
+  Future<void> _advance(_Voice v) async {
+    v.gain = _towards(v.gain, v.target);
+    if (v.gain == 0 && v.target == 0) {
+      _voices.remove(v.name);
+      for (final p in v.players) {
+        await p.dispose();
+      }
+      return;
+    }
+
+    final source = AssetSource('sounds/${v.name}.wav');
+    if (v.players.isEmpty) {
+      v.players.add(await _newPlayer());
+      v.players.add(await _newPlayer());
+      await v.players[0].play(source, volume: v.gain);
+      // The app may have left the screen while the player was starting.
+      if (_voices[v.name] != v) {
+        for (final p in v.players) {
+          await p.dispose();
+        }
+        return;
+      }
+      v.played.start();
+      return;
+    }
+
+    var mix = v.mix;
+    final next = v.players[1 - v.current];
+    if (mix == null &&
+        v.played.elapsedMilliseconds / 1000 >= v.seconds - _Voice.overlap) {
+      await next.play(source, volume: 0);
+      v.played.reset();
+      mix = 0;
+    }
+    if (mix == null) {
+      await v.players[v.current].setVolume(v.gain);
+      return;
+    }
+
+    mix = math.min(1, mix + _tick.inMilliseconds / 1500);
+    // Equal power, so the loudness stays level through the overlap.
+    await next.setVolume(v.gain * math.sin(mix * math.pi / 2));
+    await v.players[v.current].setVolume(v.gain * math.cos(mix * math.pi / 2));
+    if (mix >= 1) {
+      await v.players[v.current].stop();
+      v.current = 1 - v.current;
+      v.mix = null;
+    } else {
+      v.mix = mix;
+    }
+  }
+
+  Future<void> _advanceThunder() async {
+    final before = _thunderGain;
+    _thunderGain = _towards(before, _storm ? .8 : 0);
+    if (_thunderGain != before) await _thunder?.setVolume(_thunderGain);
+    if (!_storm) {
+      if (_thunderGain == 0 && before > 0) await _thunder?.stop();
+      _untilThunder = 30;
+    } else if (--_untilThunder <= 0) {
+      _untilThunder = 120 + math.Random().nextInt(180);
+      final player = _thunder ??= await _newPlayer();
+      await player.play(AssetSource('sounds/thunder.wav'), volume: _thunderGain);
+    }
   }
 
   Future<AudioPlayer> _newPlayer() async {
@@ -92,65 +227,29 @@ class _WeatherSoundState extends State<WeatherSound>
         focus: AudioContextConfigFocus.mixWithOthers,
       ).build(),
     );
+    await player.setReleaseMode(ReleaseMode.stop);
     return player;
   }
 
-  Future<void> _apply() async {
-    if (!mounted) return;
-    final wanted = _wanted();
-
-    for (final name in _loops.keys.toList()) {
-      if (!wanted.containsKey(name)) await _loops.remove(name)!.dispose();
-    }
-    for (final entry in wanted.entries) {
-      var player = _loops[entry.key];
-      if (player == null) {
-        player = await _newPlayer();
-        _loops[entry.key] = player;
-        await player.setReleaseMode(ReleaseMode.loop);
-        await player.play(
-          AssetSource('sounds/${entry.key}.wav'),
-          volume: entry.value,
-        );
-      } else {
-        await player.setVolume(entry.value);
+  void _stopNow() {
+    _timer?.cancel();
+    _timer = null;
+    for (final voice in _voices.values) {
+      for (final p in voice.players) {
+        p.dispose();
       }
     }
-
-    final storm =
-        widget.enabled && _foreground && widget.fx.contains(Fx.lightning);
-    if (!storm) {
-      _nextThunder?.cancel();
-      _nextThunder = null;
-      await _thunder?.stop();
-    } else if (_nextThunder == null) {
-      _scheduleThunder(3);
-    }
-  }
-
-  void _scheduleThunder(int seconds) {
-    _nextThunder = Timer(Duration(seconds: seconds), () async {
-      try {
-        final player = _thunder ??= await _newPlayer();
-        if (!mounted || _nextThunder == null) return;
-        await player.play(AssetSource('sounds/thunder.wav'), volume: .8);
-      } catch (e) {
-        debugPrint('WeatherSound: $e');
-      }
-      if (mounted && _nextThunder != null) {
-        _scheduleThunder(12 + math.Random().nextInt(18));
-      }
-    });
+    _voices.clear();
+    _thunder?.dispose();
+    _thunder = null;
+    _thunderGain = 0;
+    _untilThunder = 30;
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    _nextThunder?.cancel();
-    for (final player in _loops.values) {
-      player.dispose();
-    }
-    _thunder?.dispose();
+    _stopNow();
     super.dispose();
   }
 

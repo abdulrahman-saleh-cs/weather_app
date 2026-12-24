@@ -19,6 +19,16 @@ class NotificationsCubit extends Cubit<NotificationsState> {
 
   Future<void>? _loading;
 
+  /// Shown under "New" during this visit to the list. On the next visit they
+  /// are under "Earlier", read or not.
+  final Set<String> freshIds = {};
+
+  /// The list is being opened.
+  Future<void> openList() {
+    freshIds.clear();
+    return markAllSeen();
+  }
+
   /// Reads the saved notifications once. Safe to call as often as needed.
   Future<void> load() => _loading ??= _load();
 
@@ -53,6 +63,10 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   Future<void> markAllSeen() async {
     await load();
     if (state.unseenCount == 0) return;
+    freshIds.addAll([
+      for (final n in state.items)
+        if (!n.seen) n.id,
+    ]);
     await _apply([
       for (final n in state.items) n.seen ? n : n.copyWith(seen: true),
     ]);
