@@ -78,7 +78,10 @@ class _WeatherSoundState extends State<WeatherSound>
   @override
   void didUpdateWidget(WeatherSound old) {
     super.didUpdateWidget(old);
+    // The audio mode is set when a player is made, so make them again.
+    if (old.inBackground != widget.inBackground) _stopNow();
     final changed =
+        old.inBackground != widget.inBackground ||
         old.enabled != widget.enabled ||
         old.fx.length != widget.fx.length ||
         !old.fx.containsAll(widget.fx);
@@ -263,10 +266,12 @@ class _WeatherSoundState extends State<WeatherSound>
 
   Future<AudioPlayer> _newPlayer() async {
     final player = AudioPlayer();
-    // Keeps the user's music playing and stays quiet in silent mode.
+    // Keeps the user's music playing. Silent mode is respected, except with
+    // background play: iOS only continues in the background in "playback"
+    // mode, which also ignores the silent switch.
     await player.setAudioContext(
       AudioContextConfig(
-        respectSilence: true,
+        respectSilence: !widget.inBackground,
         focus: AudioContextConfigFocus.mixWithOthers,
       ).build(),
     );
