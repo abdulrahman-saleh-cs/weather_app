@@ -1,7 +1,19 @@
 import SwiftUI
 import WidgetKit
 
-private let appGroupId = "group.com.abdulrahman.daycast"
+private let defaultGroupId = "group.com.abdulrahman.daycast"
+
+// Sideload tools rename the group, so read the real name from the signing profile.
+private let appGroupId: String = {
+    guard let url = Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision"),
+          let data = try? Data(contentsOf: url),
+          let text = String(data: data, encoding: .isoLatin1),
+          let range = text.range(
+              of: "group\\.com\\.abdulrahman\\.daycast[^<]*",
+              options: .regularExpression)
+    else { return defaultGroupId }
+    return String(text[range])
+}()
 
 struct WeatherEntry: TimelineEntry {
     let date: Date
@@ -13,11 +25,13 @@ struct WeatherEntry: TimelineEntry {
 
     static func load() -> WeatherEntry {
         let data = UserDefaults(suiteName: appGroupId)
+        let hasGroup = FileManager.default
+            .containerURL(forSecurityApplicationGroupIdentifier: appGroupId) != nil
         return WeatherEntry(
             date: Date(),
             city: data?.string(forKey: "city") ?? "Daycast",
             temp: data?.string(forKey: "temp") ?? "--",
-            condition: data?.string(forKey: "condition") ?? "Open the app",
+            condition: data?.string(forKey: "condition") ?? (hasGroup ? "Open the app" : "No App Group"),
             updated: data?.string(forKey: "updated") ?? "",
             isRtl: data?.string(forKey: "rtl") == "true"
         )
