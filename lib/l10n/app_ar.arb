@@ -263,5 +263,7 @@
   "tourSkip": "تخطّي",
   "tourSection": "المساعدة",
   "tourReplayTitle": "إعادة جولة التطبيق",
-  "tourReplayBody": "شاهد النصائح الأربع مجدداً"
+  "tourReplayBody": "شاهد النصائح الأربع مجدداً",
+  "settingsBackgroundSounds": "التشغيل في الخلفية",
+  "settingsBackgroundSoundsNote": "استمرار الأصوات بعد الخروج من التطبيق. قد يوقفها الهاتف."
 }

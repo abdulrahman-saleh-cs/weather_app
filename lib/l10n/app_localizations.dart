@@ -787,6 +787,98 @@ abstract class AppLocalizations {
   /// **'Weather alerts'**
   String get settingsWeatherAlerts;
 
+  /// In en, this message translates to:
+  /// **'Effects'**
+  String get settingsEffects;
+
+  /// In en, this message translates to:
+  /// **'Weather on cards'**
+  String get settingsCardEffects;
+
+  /// In en, this message translates to:
+  /// **'Weather sounds'**
+  String get settingsSounds;
+
+  /// In en, this message translates to:
+  /// **'Play in background'**
+  String get settingsBackgroundSounds;
+
+  /// In en, this message translates to:
+  /// **'Keep the sounds after leaving the app. The phone may stop them.'**
+  String get settingsBackgroundSoundsNote;
+
+  /// In en, this message translates to:
+  /// **'Your city'**
+  String get tourCityTitle;
+
+  /// In en, this message translates to:
+  /// **'Tap to switch cities or add a new one.'**
+  String get tourCityBody;
+
+  /// In en, this message translates to:
+  /// **'Hour by hour'**
+  String get tourHourlyTitle;
+
+  /// In en, this message translates to:
+  /// **'Tap an hour to preview how its sky looks.'**
+  String get tourHourlyBody;
+
+  /// In en, this message translates to:
+  /// **'Weather alerts'**
+  String get tourAlertsTitle;
+
+  /// In en, this message translates to:
+  /// **'Active warnings appear here. Tap to read them.'**
+  String get tourAlertsBody;
+
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get tourSettingsTitle;
+
+  /// In en, this message translates to:
+  /// **'Units, language, effects and sounds live here.'**
+  String get tourSettingsBody;
+
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get tourNext;
+
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get tourDone;
+
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get tourSkip;
+
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get tourSection;
+
+  /// In en, this message translates to:
+  /// **'Replay app tour'**
+  String get tourReplayTitle;
+
+  /// In en, this message translates to:
+  /// **'See the 4 tips again'**
+  String get tourReplayBody;
+
+  /// In en, this message translates to:
+  /// **'Lightning and heavy rain up to {amount} mm per hour are possible.'**
+  String alertThunderstormRainDetail(String amount);
+
+  /// In en, this message translates to:
+  /// **'Lightning, hail and heavy rain up to {amount} mm per hour are possible.'**
+  String alertThunderstormRainDetailSevere(String amount);
+
+  /// In en, this message translates to:
+  /// **'Rain, wind and thunder while the app is open.'**
+  String get settingsSoundsNote;
+
+  /// In en, this message translates to:
+  /// **'Snow piles up, rain splashes and hail bounces on the glass cards.'**
+  String get settingsCardEffectsNote;
+
   /// No description provided for @settingsWeatherAlertsNote.
   ///
   /// In en, this message translates to:
@@ -1560,132 +1652,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stay away from the shore and keep out of the water.'**
   String get alertHighWavesTip;
-
-  /// No description provided for @settingsEffects.
-  ///
-  /// In en, this message translates to:
-  /// **'Effects'**
-  String get settingsEffects;
-
-  /// No description provided for @settingsCardEffects.
-  ///
-  /// In en, this message translates to:
-  /// **'Weather on cards'**
-  String get settingsCardEffects;
-
-  /// No description provided for @settingsCardEffectsNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Snow piles up, rain splashes and hail bounces on the glass cards.'**
-  String get settingsCardEffectsNote;
-
-  /// No description provided for @settingsSounds.
-  ///
-  /// In en, this message translates to:
-  /// **'Weather sounds'**
-  String get settingsSounds;
-
-  /// No description provided for @settingsSoundsNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Rain, wind and thunder while the app is open.'**
-  String get settingsSoundsNote;
-
-  /// No description provided for @alertThunderstormRainDetail.
-  ///
-  /// In en, this message translates to:
-  /// **'Lightning and heavy rain up to {amount} mm per hour are possible.'**
-  String alertThunderstormRainDetail(String amount);
-
-  /// No description provided for @alertThunderstormRainDetailSevere.
-  ///
-  /// In en, this message translates to:
-  /// **'Lightning, hail and heavy rain up to {amount} mm per hour are possible.'**
-  String alertThunderstormRainDetailSevere(String amount);
-
-  /// No description provided for @tourCityTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your city'**
-  String get tourCityTitle;
-
-  /// No description provided for @tourCityBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to switch cities or add a new one.'**
-  String get tourCityBody;
-
-  /// No description provided for @tourHourlyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Hour by hour'**
-  String get tourHourlyTitle;
-
-  /// No description provided for @tourHourlyBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap an hour to preview how its sky looks.'**
-  String get tourHourlyBody;
-
-  /// No description provided for @tourAlertsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Weather alerts'**
-  String get tourAlertsTitle;
-
-  /// No description provided for @tourAlertsBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Active warnings appear here. Tap to read them.'**
-  String get tourAlertsBody;
-
-  /// No description provided for @tourSettingsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Make it yours'**
-  String get tourSettingsTitle;
-
-  /// No description provided for @tourSettingsBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Units, language, effects and sounds live here.'**
-  String get tourSettingsBody;
-
-  /// No description provided for @tourNext.
-  ///
-  /// In en, this message translates to:
-  /// **'Next'**
-  String get tourNext;
-
-  /// No description provided for @tourDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Done'**
-  String get tourDone;
-
-  /// No description provided for @tourSkip.
-  ///
-  /// In en, this message translates to:
-  /// **'Skip'**
-  String get tourSkip;
-
-  /// No description provided for @tourSection.
-  ///
-  /// In en, this message translates to:
-  /// **'Help'**
-  String get tourSection;
-
-  /// No description provided for @tourReplayTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Replay app tour'**
-  String get tourReplayTitle;
-
-  /// No description provided for @tourReplayBody.
-  ///
-  /// In en, this message translates to:
-  /// **'See the 4 tips again'**
-  String get tourReplayBody;
 }
 
 class _AppLocalizationsDelegate

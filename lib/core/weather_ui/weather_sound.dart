@@ -12,11 +12,15 @@ class WeatherSound extends StatefulWidget {
     super.key,
     required this.fx,
     required this.enabled,
+    required this.inBackground,
     required this.child,
   });
 
   final Set<Fx> fx;
   final bool enabled;
+
+  /// Whether to go on playing after the user leaves the app.
+  final bool inBackground;
   final Widget child;
 
   @override
@@ -85,8 +89,11 @@ class _WeatherSoundState extends State<WeatherSound>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // "inactive" is only a pulled-down notification shade or a dialog: the
     // sound goes on. It stops when the app really leaves the screen.
-    if (state == AppLifecycleState.paused ||
-        state == AppLifecycleState.hidden) {
+    final left =
+        state == AppLifecycleState.paused || state == AppLifecycleState.hidden;
+    // "detached" means the app is being closed: always stop then.
+    if (state == AppLifecycleState.detached ||
+        (left && !widget.inBackground)) {
       _foreground = false;
       _stopNow();
     } else if (state == AppLifecycleState.resumed && !_foreground) {

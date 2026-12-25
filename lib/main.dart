@@ -119,6 +119,9 @@ class MyApp extends StatelessWidget {
                     enabled: context.select(
                       (SettingsCubit c) => c.state.settings.soundsEnabled,
                     ),
+                    inBackground: context.select(
+                      (SettingsCubit c) => c.state.settings.soundsInBackground,
+                    ),
                     child: OpenSkySplash(child: child!),
                   ),
                 ),

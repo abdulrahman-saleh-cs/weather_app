@@ -9,6 +9,7 @@ class AppSettingsModel extends AppSettings {
     super.weatherAlertsEnabled,
     super.cardEffectsEnabled,
     super.soundsEnabled,
+    super.soundsInBackground,
     super.hasAskedLocationOnFirstLaunch,
   });
 
@@ -20,6 +21,7 @@ class AppSettingsModel extends AppSettings {
     weatherAlertsEnabled: e.weatherAlertsEnabled,
     cardEffectsEnabled: e.cardEffectsEnabled,
     soundsEnabled: e.soundsEnabled,
+    soundsInBackground: e.soundsInBackground,
     hasAskedLocationOnFirstLaunch: e.hasAskedLocationOnFirstLaunch,
   );
 
@@ -44,6 +46,8 @@ class AppSettingsModel extends AppSettings {
       cardEffectsEnabled:
           json['cardEffectsEnabled'] as bool? ?? defaults.cardEffectsEnabled,
       soundsEnabled: json['soundsEnabled'] as bool? ?? defaults.soundsEnabled,
+      soundsInBackground:
+          json['soundsInBackground'] as bool? ?? defaults.soundsInBackground,
       hasAskedLocationOnFirstLaunch:
           json['hasAskedLocationOnFirstLaunch'] as bool? ??
           defaults.hasAskedLocationOnFirstLaunch,
@@ -58,6 +62,7 @@ class AppSettingsModel extends AppSettings {
     'weatherAlertsEnabled': weatherAlertsEnabled,
     'cardEffectsEnabled': cardEffectsEnabled,
     'soundsEnabled': soundsEnabled,
+    'soundsInBackground': soundsInBackground,
     'hasAskedLocationOnFirstLaunch': hasAskedLocationOnFirstLaunch,
   };
 }

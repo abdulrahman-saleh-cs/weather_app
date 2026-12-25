@@ -172,7 +172,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String highLow(String high, String low) {
-    return 'أعلى:‎$high°‎  أدنى:‎$low°‎';
+    return 'أعلى:\u200E$high°\u200E  أدنى:\u200E$low°\u200E';
   }
 
   @override
@@ -419,6 +419,79 @@ class AppLocalizationsAr extends AppLocalizations {
       'سيؤدي هذا إلى إزالة الطقس المحفوظ على هذا الهاتف. تبقى مدنك وإشعاراتك وإعداداتك. يتم تحميل طقس جديد عند اتصالك بالإنترنت.';
 
   @override
+  String get settingsEffects => 'التأثيرات';
+
+  @override
+  String alertThunderstormRainDetail(String amount) {
+    return 'من المحتمل حدوث برق وأمطار غزيرة تصل إلى $amount مم في الساعة.';
+  }
+
+  @override
+  String alertThunderstormRainDetailSevere(String amount) {
+    return 'من المحتمل حدوث برق وبرَد وأمطار غزيرة تصل إلى $amount مم في الساعة.';
+  }
+
+  @override
+  String get tourCityTitle => 'مدينتك';
+
+  @override
+  String get tourCityBody => 'اضغط لتغيير المدينة أو إضافة مدينة جديدة.';
+
+  @override
+  String get tourHourlyTitle => 'ساعة بساعة';
+
+  @override
+  String get tourHourlyBody => 'اضغط على ساعة لترى شكل السماء وقتها.';
+
+  @override
+  String get tourAlertsTitle => 'تنبيهات الطقس';
+
+  @override
+  String get tourAlertsBody => 'تظهر التحذيرات هنا. اضغط لقراءتها.';
+
+  @override
+  String get tourSettingsTitle => 'على ذوقك';
+
+  @override
+  String get tourSettingsBody => 'الوحدات واللغة والتأثيرات والأصوات من هنا.';
+
+  @override
+  String get tourNext => 'التالي';
+
+  @override
+  String get tourDone => 'تم';
+
+  @override
+  String get tourSkip => 'تخطّي';
+
+  @override
+  String get tourSection => 'المساعدة';
+
+  @override
+  String get tourReplayTitle => 'إعادة جولة التطبيق';
+
+  @override
+  String get tourReplayBody => 'شاهد النصائح الأربع مجدداً';
+
+  @override
+  String get settingsBackgroundSounds => 'التشغيل في الخلفية';
+
+  @override
+  String get settingsBackgroundSoundsNote => 'استمرار الأصوات بعد الخروج من التطبيق. قد يوقفها الهاتف.';
+
+  @override
+  String get settingsSounds => 'أصوات الطقس';
+
+  @override
+  String get settingsSoundsNote => 'المطر والرياح والرعد أثناء فتح التطبيق.';
+
+  @override
+  String get settingsCardEffects => 'الطقس على البطاقات';
+
+  @override
+  String get settingsCardEffectsNote => 'يتراكم الثلج ويتناثر المطر ويرتد البَرَد على البطاقات الزجاجية.';
+
+  @override
   String get settingsWeatherAlerts => 'تنبيهات الطقس';
 
   @override
@@ -631,7 +704,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String alertIcyRoadsDetail(String temp) {
-    return 'قد تتجمد الأرض الرطبة عند حوالي ‎$temp°‎.';
+    return 'قد تتجمد الأرض الرطبة عند حوالي \u200E$temp°\u200E.';
   }
 
   @override
@@ -648,7 +721,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String alertColdDetail(String temp) {
-    return 'تنخفض إلى ‎$temp°‎.';
+    return 'تنخفض إلى \u200E$temp°\u200E.';
   }
 
   @override
@@ -671,7 +744,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String alertHeatDetail(String temp) {
-    return 'تصل إلى ‎$temp°‎.';
+    return 'تصل إلى \u200E$temp°\u200E.';
   }
 
   @override
@@ -704,7 +777,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String alertFeelsLikeDetail(String temp) {
-    return 'ستشعر وكأنها ‎$temp°‎.';
+    return 'ستشعر وكأنها \u200E$temp°\u200E.';
   }
 
   @override
@@ -721,12 +794,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String alertTempSwingWarmDetail(String temp) {
-    return 'أدفأ بحوالي ‎$temp°‎ من نفس الوقت أمس.';
+    return 'أدفأ بحوالي \u200E$temp°\u200E من نفس الوقت أمس.';
   }
 
   @override
   String alertTempSwingCoolDetail(String temp) {
-    return 'أبرد بحوالي ‎$temp°‎ من نفس الوقت أمس.';
+    return 'أبرد بحوالي \u200E$temp°\u200E من نفس الوقت أمس.';
   }
 
   @override
@@ -737,7 +810,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String alertWarmNightDetail(String temp) {
-    return 'تبقى الحرارة حوالي ‎$temp°‎ طوال الليل.';
+    return 'تبقى الحرارة حوالي \u200E$temp°\u200E طوال الليل.';
   }
 
   @override
@@ -862,72 +935,4 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get alertHighWavesTip => 'ابتعد عن الشاطئ وتجنّب النزول إلى الماء.';
-
-  @override
-  String get settingsEffects => 'التأثيرات';
-
-  @override
-  String get settingsCardEffects => 'الطقس على البطاقات';
-
-  @override
-  String get settingsCardEffectsNote =>
-      'يتراكم الثلج ويتناثر المطر ويرتد البَرَد على البطاقات الزجاجية.';
-
-  @override
-  String get settingsSounds => 'أصوات الطقس';
-
-  @override
-  String get settingsSoundsNote => 'المطر والرياح والرعد أثناء فتح التطبيق.';
-
-  @override
-  String alertThunderstormRainDetail(String amount) {
-    return 'من المحتمل حدوث برق وأمطار غزيرة تصل إلى $amount مم في الساعة.';
-  }
-
-  @override
-  String alertThunderstormRainDetailSevere(String amount) {
-    return 'من المحتمل حدوث برق وبرَد وأمطار غزيرة تصل إلى $amount مم في الساعة.';
-  }
-
-  @override
-  String get tourCityTitle => 'مدينتك';
-
-  @override
-  String get tourCityBody => 'اضغط لتغيير المدينة أو إضافة مدينة جديدة.';
-
-  @override
-  String get tourHourlyTitle => 'ساعة بساعة';
-
-  @override
-  String get tourHourlyBody => 'اضغط على ساعة لترى شكل السماء وقتها.';
-
-  @override
-  String get tourAlertsTitle => 'تنبيهات الطقس';
-
-  @override
-  String get tourAlertsBody => 'تظهر التحذيرات هنا. اضغط لقراءتها.';
-
-  @override
-  String get tourSettingsTitle => 'على ذوقك';
-
-  @override
-  String get tourSettingsBody => 'الوحدات واللغة والتأثيرات والأصوات من هنا.';
-
-  @override
-  String get tourNext => 'التالي';
-
-  @override
-  String get tourDone => 'تم';
-
-  @override
-  String get tourSkip => 'تخطّي';
-
-  @override
-  String get tourSection => 'المساعدة';
-
-  @override
-  String get tourReplayTitle => 'إعادة جولة التطبيق';
-
-  @override
-  String get tourReplayBody => 'شاهد النصائح الأربع مجدداً';
 }

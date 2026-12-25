@@ -70,6 +70,9 @@ class SettingsCubit extends Cubit<SettingsState> {
   void setWeatherAlerts(bool value) =>
       _update(state.settings.copyWith(weatherAlertsEnabled: value));
 
+  void setSoundsInBackground(bool value) =>
+      _update(state.settings.copyWith(soundsInBackground: value));
+
   void setSounds(bool value) =>
       _update(state.settings.copyWith(soundsEnabled: value));
 

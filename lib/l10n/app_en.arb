@@ -571,5 +571,7 @@
   "tourSkip": "Skip",
   "tourSection": "Help",
   "tourReplayTitle": "Replay app tour",
-  "tourReplayBody": "See the 4 tips again"
+  "tourReplayBody": "See the 4 tips again",
+  "settingsBackgroundSounds": "Play in background",
+  "settingsBackgroundSoundsNote": "Keep the sounds after leaving the app. The phone may stop them."
 }

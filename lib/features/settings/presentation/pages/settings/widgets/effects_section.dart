@@ -20,6 +20,9 @@ class EffectsSection extends StatelessWidget {
     final sounds = context.select(
       (SettingsCubit c) => c.state.settings.soundsEnabled,
     );
+    final background = context.select(
+      (SettingsCubit c) => c.state.settings.soundsInBackground,
+    );
     final l = context.l10n;
     return SettingsSection(
       title: l.settingsEffects,
@@ -40,6 +43,16 @@ class EffectsSection extends StatelessWidget {
             onChanged: context.read<SettingsCubit>().setSounds,
           ),
         ),
+        // Only means something while the sounds are on.
+        if (sounds)
+          SettingsRow(
+            title: l.settingsBackgroundSounds,
+            subtitle: l.settingsBackgroundSoundsNote,
+            trailing: SettingsSwitch(
+              value: background,
+              onChanged: context.read<SettingsCubit>().setSoundsInBackground,
+            ),
+          ),
       ],
     );
   }
