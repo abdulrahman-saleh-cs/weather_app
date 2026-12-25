@@ -5,8 +5,7 @@ import 'package:flutter/material.dart';
 import 'lightning_clock.dart';
 import 'weather_theme.dart';
 
-/// Plays what the current weather sounds like. Snow, fog, clouds and a clear
-/// sky are silent.
+/// Plays what the current weather sounds like, also on quiet days and nights.
 class WeatherSound extends StatefulWidget {
   const WeatherSound({
     super.key,
@@ -49,7 +48,19 @@ class _Voice {
 class _WeatherSoundState extends State<WeatherSound>
     with WidgetsBindingObserver {
   static const _tick = Duration(milliseconds: 100);
-  static const _lengths = {'rain': 8.0, 'hail': 8.0, 'wind': 10.0};
+  /// Seconds each file lasts, so the next player starts before it ends.
+  static const _lengths = {
+    'drizzle': 40.0,
+    'rain': 40.0,
+    'heavy_rain': 21.8,
+    'sleet': 26.5,
+    'hail': 10.0,
+    'wind': 14.8,
+    'strong_wind': 40.0,
+    'breeze': 40.0,
+    'day': 40.0,
+    'night': 40.0,
+  };
 
   /// How much the volume changes per tick: a full fade takes about 2 seconds.
   static const _step = .05;
@@ -112,18 +123,36 @@ class _WeatherSoundState extends State<WeatherSound>
   Map<String, double> _wanted() {
     if (!widget.enabled || !_foreground) return {};
     final fx = widget.fx;
+    bool has(Fx f) => fx.contains(f);
+    final falling = [
+      Fx.drizzle,
+      Fx.rain,
+      Fx.heavyRain,
+      Fx.sleet,
+      Fx.hail,
+    ].any(has);
+
     return {
-      if (fx.contains(Fx.heavyRain))
-        'rain': .8
-      else if (fx.contains(Fx.rain))
-        'rain': .5
-      else if (fx.contains(Fx.drizzle) || fx.contains(Fx.sleet))
-        'rain': .22,
-      if (fx.contains(Fx.hail))
-        'hail': .6
-      else if (fx.contains(Fx.sleet))
-        'hail': .3,
-      if (fx.contains(Fx.wind)) 'wind': .45,
+      if (has(Fx.drizzle)) 'drizzle': .7,
+      if (has(Fx.rain)) 'rain': .7,
+      if (has(Fx.heavyRain)) 'heavy_rain': .85,
+      if (has(Fx.sleet)) 'sleet': .7,
+      if (has(Fx.hail)) 'hail': .8,
+      // Wind that comes with heavy rain or hail is the strong one.
+      if (has(Fx.wind) && falling)
+        'strong_wind': .25
+      else if (has(Fx.wind))
+        'wind': .6,
+      // A quiet day or night.
+      if (!falling && !has(Fx.wind))
+        if (has(Fx.snow) || has(Fx.fog))
+          'breeze': .4
+        else if (has(Fx.stars))
+          'night': .4
+        else if (has(Fx.clouds))
+          'breeze': .35
+        else
+          'day': .4,
     };
   }
 
@@ -178,7 +207,7 @@ class _WeatherSoundState extends State<WeatherSound>
       return;
     }
 
-    final source = AssetSource('sounds/${v.name}.wav');
+    final source = AssetSource('sounds/${v.name}.mp3');
     if (v.players.isEmpty) {
       v.players.add(await _newPlayer());
       v.players.add(await _newPlayer());
@@ -258,7 +287,7 @@ class _WeatherSoundState extends State<WeatherSound>
     // Far thunder is quieter and more drawn out.
     final far = LightningClock.distanceOf(_clapStrike);
     await player.play(
-      AssetSource('sounds/thunder.wav'),
+      AssetSource('sounds/thunder.mp3'),
       volume: _thunderGain * (1 - .65 * far),
     );
     await player.setPlaybackRate(1 - .25 * far);
