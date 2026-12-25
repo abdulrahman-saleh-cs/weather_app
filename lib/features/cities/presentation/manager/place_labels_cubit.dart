@@ -43,6 +43,9 @@ class PlaceLabelsCubit extends Cubit<PlaceLabelsState> {
   /// Every place asked for in this session, by coordinates.
   final Map<String, PlaceRef> _known = {};
   Map<String, dynamic>? _store;
+
+  /// Places with no name in a language, so they are not asked for again today.
+  final Set<String> _missing = {};
   int _round = 0;
 
   /// Remembers these places and finds their names in the app's language.
@@ -68,10 +71,22 @@ class PlaceLabelsCubit extends Cubit<PlaceLabelsState> {
       for (final p in places) {
         if (isClosed || round != _round) return; // a newer request took over
         final key = _entryKey(p, lang);
-        if (_data.containsKey(key)) continue;
+        final saved = _data[key];
+        if (saved is Map && _fits('${saved['n']}', lang)) {
+          // Remembered by name too: notifications know only the name.
+          _data[_nameKey(p.name, lang)] = saved;
+          continue;
+        }
+        if (_missing.contains(key)) continue;
         final label = await _lookup(p);
-        if (label == null) continue;
-        _data[key] = {'n': label.name, 's': label.subtitle};
+        // An English answer must not be kept as the Arabic name.
+        if (label == null || !_fits(label.name, lang)) {
+          _missing.add(key);
+          continue;
+        }
+        final entry = {'n': label.name, 's': label.subtitle};
+        _data[key] = entry;
+        _data[_nameKey(p.name, lang)] = entry;
         await _save();
         if (isClosed || round != _round) return;
         _emitKnown(lang, places);
@@ -108,9 +123,18 @@ class PlaceLabelsCubit extends Cubit<PlaceLabelsState> {
   void _emitKnown(String lang, List<PlaceRef> places) {
     final byCoords = <String, PlaceLabel>{};
     final byName = <String, PlaceLabel>{};
+    // Cities looked up before, also ones that are no longer saved.
+    for (final e in _data.entries) {
+      final value = e.value;
+      if (!e.key.startsWith('name|$lang|') || value is! Map) continue;
+      byName[e.key.substring('name|$lang|'.length)] = PlaceLabel(
+        name: '${value['n']}',
+        subtitle: '${value['s']}',
+      );
+    }
     for (final p in places) {
       final entry = _data[_entryKey(p, lang)];
-      if (entry is! Map) continue;
+      if (entry is! Map || !_fits('${entry['n']}', lang)) continue;
       final label = PlaceLabel(
         name: '${entry['n']}',
         subtitle: '${entry['s']}',
@@ -120,6 +144,12 @@ class PlaceLabelsCubit extends Cubit<PlaceLabelsState> {
     }
     emit(PlaceLabelsState(byCoords: byCoords, byName: byName));
   }
+
+  static String _nameKey(String name, String lang) => 'name|$lang|$name';
+
+  /// Whether [name] can be shown in [lang].
+  static bool _fits(String name, String lang) =>
+      lang != 'ar' || RegExp(r'[\u0621-\u064A]').hasMatch(name);
 
   static String _entryKey(PlaceRef p, String lang) =>
       '${p.latitude}|${p.longitude}|$lang';

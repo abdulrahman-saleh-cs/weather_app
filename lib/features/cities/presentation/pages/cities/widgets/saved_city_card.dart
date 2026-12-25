@@ -1,3 +1,4 @@
+import 'package:weather_app/features/cities/presentation/manager/country_names_ar.dart';
 import '../../../manager/manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -98,7 +99,12 @@ class _CityInfo extends StatelessWidget {
     // The name and the region in the app's language (the saved ones until
     // they are known).
     final label = context.watch<PlaceLabelsCubit>().state.forCity(city);
-    final name = withoutTashkeel(label?.name ?? city.name);
+    final name = withoutTashkeel(
+      countryName(
+        label?.name ?? city.name,
+        Localizations.localeOf(context).languageCode,
+      ),
+    );
     final subtitle = withoutTashkeel(label?.subtitle ?? city.subtitle);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

@@ -2,6 +2,7 @@ import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:weather_app/core/databases/api/api.dart';
 import 'package:weather_app/features/cities/domain/entities/entities.dart';
 import '../models/models.dart';
+import 'arabic_spellings.dart';
 
 abstract class CitiesRemoteDataSource {
   Future<List<CityModel>> searchCities(String query);
@@ -20,6 +21,16 @@ class CitiesRemoteDataSourceImpl implements CitiesRemoteDataSource {
 
   @override
   Future<List<CityModel>> searchCities(String query) async {
+    var found = await _search(query);
+    // Nothing: try the other spellings, one by one, until one is found.
+    for (final other in arabicSpellings(query)) {
+      if (found.isNotEmpty) break;
+      found = await _search(other);
+    }
+    return found;
+  }
+
+  Future<List<CityModel>> _search(String query) async {
     final response = await api.get(
       '${EndPoints.geocodingBaseUrl}${EndPoints.search}',
       queryParameters: {
