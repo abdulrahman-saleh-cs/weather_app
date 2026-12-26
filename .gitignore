@@ -119,3 +119,6 @@ app.*.symbols
 !/dev/ci/**/Gemfile.lock
 # The app's locked package versions are committed.
 !/pubspec.lock
+server.zip
+.idea/
+*.iml

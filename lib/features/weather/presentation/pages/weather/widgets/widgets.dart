@@ -1,7 +1,6 @@
-library;
+﻿library;
 
 export 'current_weather_section.dart';
-export 'degree_text.dart';
 export 'forecast_day_row.dart';
 export 'hourly_forecast_card.dart';
 export 'hourly_item_widget.dart';
