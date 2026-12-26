@@ -214,7 +214,7 @@ class _RingingBellState extends State<_RingingBell>
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: _c,
-    builder: (_, __) {
+    builder: (_, _) {
       final hasAlerts = widget.count > 0;
       final v = _c.value;
       final k = ((v - .88) / .11).clamp(0.0, 1.0);

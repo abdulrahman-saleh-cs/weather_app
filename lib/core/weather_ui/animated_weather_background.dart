@@ -98,12 +98,15 @@ class FxPainter extends CustomPainter {
     if (fx.contains(Fx.fog)) _fog(c, s);
     if (fx.contains(Fx.stars)) _stars(c, s);
     if (fx.contains(Fx.wind)) _wind(c, s);
-    if (fx.contains(Fx.drizzle))
+    if (fx.contains(Fx.drizzle)) {
       _rain(c, s, n: 45, speed: .55, len: 10, w: 1, a: .45);
-    if (fx.contains(Fx.rain))
+    }
+    if (fx.contains(Fx.rain)) {
       _rain(c, s, n: 80, speed: 1.0, len: 18, w: 1.3, a: .55);
-    if (fx.contains(Fx.heavyRain))
+    }
+    if (fx.contains(Fx.heavyRain)) {
       _rain(c, s, n: 150, speed: 1.6, len: 26, w: 1.7, a: .6, slant: .22);
+    }
     if (fx.contains(Fx.sleet)) {
       _rain(c, s, n: 45, speed: 1.0, len: 12, w: 1.2, a: .5);
       _snow(c, s, n: 30);

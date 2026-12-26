@@ -10,7 +10,6 @@ import 'package:weather_app/features/cities/cities.dart';
 import 'package:weather_app/features/settings/settings.dart';
 import 'package:weather_app/features/weather/presentation/pages/weather/weather.dart';
 
-import 'core/services/service_locator.dart';
 
 /// Lets the app show a banner for a push that arrives while it is open, on top
 /// of whatever screen is showing.

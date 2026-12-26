@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/theme/theme.dart';
 import 'package:weather_app/features/notifications/domain/domain.dart';
 import '../../../manager/manager.dart';
-import '../../../mappers/notification_texts.dart';
 import 'notification_detail_sheet.dart';
 import 'notification_section_header.dart';
 import 'notification_tile.dart';

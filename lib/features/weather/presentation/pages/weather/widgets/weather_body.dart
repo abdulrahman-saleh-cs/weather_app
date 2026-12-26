@@ -53,7 +53,7 @@ class WeatherBody extends StatelessWidget {
               duration: const Duration(milliseconds: 350),
               layoutBuilder: (current, previous) => Stack(
                 fit: StackFit.expand,
-                children: [...previous, if (current != null) current],
+                children: [...previous, ?current],
               ),
               child: switch (state) {
                 final WeatherSuccess success => _Content(
@@ -132,7 +132,7 @@ class _Content extends StatelessWidget {
     );
     final daily = NextForecastCard(days: weather.dailyForecast);
     // Mouse users cannot pull to refresh, so wide layouts get a refresh button.
-    final openCities = () => CitiesView.open(context);
+    Future<void> openCities() => CitiesView.open(context);
     // The bell number counts notifications the user has not seen yet.
     final alertCount = context.select(
       (NotificationsCubit c) => c.state.unseenCount,

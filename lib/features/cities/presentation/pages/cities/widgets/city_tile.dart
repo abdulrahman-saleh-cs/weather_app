@@ -187,7 +187,7 @@ class _CityTexts extends StatelessWidget {
     final population = _population(context.l10n);
     final details = [
       if (city.subtitle.isNotEmpty) withoutTashkeel(city.subtitle),
-      if (population != null) population,
+      ?population,
     ].join(' · ');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

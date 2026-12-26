@@ -51,7 +51,7 @@ class ForecastDayRow extends StatelessWidget {
               tween: Tween(begin: 0, end: 1),
               duration: const Duration(milliseconds: 900),
               curve: Curves.easeOutCubic,
-              builder: (_, g, __) => SizedBox(
+              builder: (_, g, _) => SizedBox(
                 height: 7,
                 child: Stack(
                   children: [

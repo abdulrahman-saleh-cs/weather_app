@@ -47,7 +47,7 @@ class CurrentWeatherSection extends StatelessWidget {
           tween: Tween(end: currentDegree.toDouble()),
           duration: const Duration(milliseconds: 350),
           curve: Curves.easeOutCubic,
-          builder: (_, v, __) => Row(
+          builder: (_, v, _) => Row(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

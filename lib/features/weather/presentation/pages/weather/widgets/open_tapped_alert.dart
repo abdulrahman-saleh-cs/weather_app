@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/features/notifications/notifications.dart';
-import 'package:weather_app/features/notifications/presentation/pages/notifications/widgets/notification_detail_sheet.dart';
 import 'package:weather_app/features/push/push.dart';
 
 /// Opens the Notifications screen and, over it, the alert that was tapped.
