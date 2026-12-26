@@ -116,7 +116,7 @@ class _Content extends StatelessWidget {
         : weather.weatherCode;
     final metrics = WeatherMetricsBar(
       precipitationChance: weather.rainChance,
-      precipitationKind: precipitationKindFor(kDebugWeatherCode ?? dayCode),
+      precipitationKind: precipitationKindFor(dayCode),
       humidity: weather.humidity,
       windSpeed: weather.windSpeed,
       windUnit: settings.windSpeedUnit,

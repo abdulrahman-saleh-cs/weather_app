@@ -5,7 +5,6 @@ class DailyForecastModel extends DailyForecastEntity {
     required super.day,
     required super.maxTemp,
     required super.minTemp,
-    required super.image,
     required super.weatherCode,
   });
 }

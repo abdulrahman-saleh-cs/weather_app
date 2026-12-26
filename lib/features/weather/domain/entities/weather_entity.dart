@@ -16,7 +16,6 @@ class WeatherEntity extends Equatable {
   final List<DailyForecastEntity> dailyForecast;
   final int weatherCode;
   final bool isDay;
-  final String image;
   final int utcOffsetSeconds;
 
   /// Set only when this weather comes from the phone's saved copy because the
@@ -36,7 +35,6 @@ class WeatherEntity extends Equatable {
     required this.dailyForecast,
     required this.weatherCode,
     required this.isDay,
-    required this.image,
     required this.utcOffsetSeconds,
     this.savedAt,
   });
@@ -55,7 +53,6 @@ class WeatherEntity extends Equatable {
     dailyForecast,
     weatherCode,
     isDay,
-    image,
     utcOffsetSeconds,
     savedAt,
   ];

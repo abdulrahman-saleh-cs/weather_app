@@ -1,5 +1,4 @@
 import 'package:weather_app/features/weather/domain/entities/entities.dart';
-import 'package:weather_app/core/utils/utils.dart';
 
 import 'daily_forecast_model.dart';
 import 'hourly_forecast_model.dart';
@@ -18,7 +17,6 @@ class WeatherModel extends WeatherEntity {
     required super.dailyForecast,
     required super.weatherCode,
     required super.isDay,
-    required super.image,
     required super.utcOffsetSeconds,
     super.savedAt,
   });
@@ -45,10 +43,6 @@ class WeatherModel extends WeatherEntity {
       dailyForecast: _parseDaily(daily),
       weatherCode: current['weather_code'] as int,
       isDay: current['is_day'] == 1,
-      image: WeatherCodeMapper.image(
-        current['weather_code'] as int,
-        isDay: current['is_day'] == 1,
-      ),
       utcOffsetSeconds:
           (json['utc_offset_seconds'] as num?)?.toInt() ??
           DateTime.now().timeZoneOffset.inSeconds,
@@ -107,7 +101,6 @@ class WeatherModel extends WeatherEntity {
         temperature: temp.toDouble(),
         weatherCode: code,
         isDay: day,
-        image: WeatherCodeMapper.image(code, isDay: day),
       );
     });
   }
@@ -124,7 +117,6 @@ class WeatherModel extends WeatherEntity {
         day: times[i].toString(),
         maxTemp: (maxTemps[i] as num).round(),
         minTemp: (minTemps[i] as num).round(),
-        image: WeatherCodeMapper.image(codes[i] as int),
         weatherCode: codes[i] as int,
       ),
     );
