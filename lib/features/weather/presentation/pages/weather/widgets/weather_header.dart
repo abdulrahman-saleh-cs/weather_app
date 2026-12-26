@@ -27,7 +27,7 @@ class WeatherHeader extends StatelessWidget {
   final VoidCallback? onSettingsTap;
 
   /// When set, a refresh button is shown (used on tablet / desktop).
-  final VoidCallback? onRefreshTap;
+  final Future<void> Function()? onRefreshTap;
 
   /// Number of active alerts. The bell shows a badge only when this is above 0.
   final int alertCount;
@@ -39,54 +39,37 @@ class WeatherHeader extends StatelessWidget {
       TourTarget(
         step: TourStep.city,
         child: HoverEffect(
-          scale: 1.05,
-          child: GestureDetector(
-            onTap: onCityTap,
-            child: GlassCard(
-              radius: 99,
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(
-                    Icons.location_on_rounded,
-                    color: Colors.white,
-                    size: 20,
-                  ),
-                  const SizedBox(width: 6),
-                  Text(cityName, style: AppTextStyles.bodyLarge),
-                  const Icon(
-                    Icons.keyboard_arrow_down_rounded,
-                    color: Colors.white,
-                  ),
-                ],
+scale: 1.05,
+child: GestureDetector(
+        onTap: onCityTap,
+        child: GlassCard(
+          radius: 99,
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                Icons.location_on_rounded,
+                color: Colors.white,
+                size: 20,
               ),
-            ),
+              const SizedBox(width: 6),
+              Text(cityName, style: AppTextStyles.bodyLarge),
+              const Icon(
+                Icons.keyboard_arrow_down_rounded,
+                color: Colors.white,
+              ),
+            ],
           ),
         ),
+      ),
+),
       ),
       Row(
         mainAxisSize: MainAxisSize.min,
         spacing: _buttonGap,
         children: [
-          if (onRefreshTap != null)
-            HoverEffect(
-              tooltip: MaterialLocalizations.of(
-                context,
-              ).refreshIndicatorSemanticLabel,
-              child: GestureDetector(
-                onTap: onRefreshTap,
-                child: const GlassCard(
-                  radius: 99,
-                  padding: EdgeInsets.all(_buttonPadding),
-                  child: Icon(
-                    Icons.refresh_rounded,
-                    color: Colors.white,
-                    size: _iconSize,
-                  ),
-                ),
-              ),
-            ),
+          if (onRefreshTap != null) _RefreshButton(onTap: onRefreshTap!),
           TourTarget(
             step: TourStep.alerts,
             child: _AlertsBell(onTap: onBellTap, count: alertCount),
@@ -94,28 +77,86 @@ class WeatherHeader extends StatelessWidget {
           TourTarget(
             step: TourStep.settings,
             child: Semantics(
-              button: true,
-              label: context.l10n.settings,
-              child: HoverEffect(
-                tooltip: context.l10n.settings,
-                child: GestureDetector(
-                  onTap: onSettingsTap,
-                  child: const GlassCard(
-                    radius: 99,
-                    padding: EdgeInsets.all(_buttonPadding),
-                    child: Icon(
-                      Icons.settings_rounded,
-                      color: Colors.white,
-                      size: _iconSize,
-                    ),
-                  ),
+            button: true,
+            label: context.l10n.settings,
+            child: HoverEffect(
+tooltip: context.l10n.settings,
+child: GestureDetector(
+              onTap: onSettingsTap,
+              child: const GlassCard(
+                radius: 99,
+                padding: EdgeInsets.all(_buttonPadding),
+                child: Icon(
+                  Icons.settings_rounded,
+                  color: Colors.white,
+                  size: _iconSize,
                 ),
               ),
             ),
+),
+          ),
           ),
         ],
       ),
     ],
+  );
+}
+
+/// Reloads the weather. The icon spins until the reload has finished.
+class _RefreshButton extends StatefulWidget {
+  const _RefreshButton({required this.onTap});
+
+  final Future<void> Function() onTap;
+
+  @override
+  State<_RefreshButton> createState() => _RefreshButtonState();
+}
+
+class _RefreshButtonState extends State<_RefreshButton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _spin = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 700),
+  );
+  bool _loading = false;
+
+  Future<void> _reload() async {
+    if (_loading) return; // a second click while loading does nothing
+    _loading = true;
+    _spin.repeat();
+    try {
+      await widget.onTap();
+    } finally {
+      _loading = false;
+      // Finish the current turn, so even a very fast reload is visible.
+      if (mounted) _spin.forward();
+    }
+  }
+
+  @override
+  void dispose() {
+    _spin.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => HoverEffect(
+    tooltip: MaterialLocalizations.of(context).refreshIndicatorSemanticLabel,
+    child: GestureDetector(
+      onTap: _reload,
+      child: GlassCard(
+        radius: 99,
+        padding: const EdgeInsets.all(_buttonPadding),
+        child: RotationTransition(
+          turns: _spin,
+          child: const Icon(
+            Icons.refresh_rounded,
+            color: Colors.white,
+            size: _iconSize,
+          ),
+        ),
+      ),
+    ),
   );
 }
 
@@ -139,13 +180,13 @@ class _AlertsBell extends StatelessWidget {
       (SettingsCubit c) => c.state.settings.weatherAlertsEnabled,
     );
     return HoverEffect(
-      enabled: alertsOn,
-      tooltip: context.l10n.notifications,
-      child: GestureDetector(
-        onTap: alertsOn ? onTap : null,
-        child: _RingingBell(count: alertsOn ? count : 0),
-      ),
-    );
+enabled: alertsOn,
+tooltip: context.l10n.notifications,
+child: GestureDetector(
+      onTap: alertsOn ? onTap : null,
+      child: _RingingBell(count: alertsOn ? count : 0),
+    ),
+);
   }
 }
 

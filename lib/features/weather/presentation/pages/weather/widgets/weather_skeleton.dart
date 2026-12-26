@@ -103,7 +103,7 @@ class WeatherPlaceholderHeader extends StatelessWidget {
       onBellTap: () => NotificationsView.open(context),
       onSettingsTap: () => SettingsView.open(context),
       // The refresh button keeps its place, so nothing moves when data arrives.
-      onRefreshTap: wide ? () {} : null,
+      onRefreshTap: wide ? () async {} : null,
       alertCount: alertCount,
     );
   }
@@ -119,11 +119,7 @@ class _HeroSkeleton extends StatelessWidget {
       children: [
         BreathingOrb(size: m.heroIconSize),
         const SizedBox(height: 8),
-        SkeletonBox(
-          width: m.tempFontSize * 1.7,
-          height: m.tempFontSize * .95,
-          radius: 26,
-        ),
+        SkeletonBox(width: m.tempFontSize * 1.7, height: m.tempFontSize * .95, radius: 26),
         const SizedBox(height: 14),
         const SkeletonBox(width: 112, height: 16),
         const SizedBox(height: 14),
@@ -197,8 +193,7 @@ class _HourlySkeleton extends StatelessWidget {
               spacing: 14,
               children: [
                 const SkeletonBox(width: 66, height: 150, radius: 33),
-                for (var i = 0; i < slots; i++)
-                  const Expanded(child: _HourSlotSkeleton()),
+                for (var i = 0; i < slots; i++) const Expanded(child: _HourSlotSkeleton()),
               ],
             ),
           ),
