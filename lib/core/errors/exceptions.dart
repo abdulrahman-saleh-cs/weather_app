@@ -83,7 +83,6 @@ void handleDioException(DioException e) {
       break;
     case DioExceptionType.unknown:
     case DioExceptionType.transformTimeout:
-    default:
       throw UnknownException(_handleError(e, "Something went wrong"));
   }
 }
