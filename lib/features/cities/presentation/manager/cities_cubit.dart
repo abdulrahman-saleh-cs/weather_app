@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'dart:math' as math;
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:weather_app/core/utils/distance.dart';
 import 'package:weather_app/features/cities/domain/domain.dart';
 import 'cities_state.dart';
 
@@ -100,7 +100,7 @@ class CitiesCubit extends Cubit<CitiesState> {
       final matches = state.saved.where(
         (c) =>
             c.name.toLowerCase() == lowerName &&
-            _distanceKm(c.latitude, c.longitude, latitude, longitude) <
+            distanceKm(c.latitude, c.longitude, latitude, longitude) <
                 _sameCityKm,
       );
       if (matches.isNotEmpty) {
@@ -114,7 +114,7 @@ class CitiesCubit extends Cubit<CitiesState> {
       CityEntity? nearest;
       var best = double.infinity;
       for (final c in found) {
-        final d = _distanceKm(c.latitude, c.longitude, latitude, longitude);
+        final d = distanceKm(c.latitude, c.longitude, latitude, longitude);
         if (d < best) {
           best = d;
           nearest = c;
@@ -148,23 +148,6 @@ class CitiesCubit extends Cubit<CitiesState> {
     if (state.selected == city) return;
     await _selectCity(city);
     if (!isClosed) emit(state.copyWith(selected: city));
-  }
-
-  static double _distanceKm(
-    double lat1,
-    double lon1,
-    double lat2,
-    double lon2,
-  ) {
-    double rad(double degrees) => degrees * math.pi / 180;
-    final dLat = rad(lat2 - lat1);
-    final dLon = rad(lon2 - lon1);
-    final a =
-        math.pow(math.sin(dLat / 2), 2) +
-        math.cos(rad(lat1)) *
-            math.cos(rad(lat2)) *
-            math.pow(math.sin(dLon / 2), 2);
-    return 2 * 6371.0 * math.asin(math.sqrt(a));
   }
 
   /// Debounced search; ignores answers that arrive after a newer query.
