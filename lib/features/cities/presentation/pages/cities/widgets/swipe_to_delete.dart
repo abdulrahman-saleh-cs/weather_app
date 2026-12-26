@@ -1,3 +1,4 @@
+import 'package:weather_app/core/weather_ui/hover_effect.dart';
 import 'package:weather_app/core/l10n/l10n.dart';
 import 'dart:math' as math;
 
@@ -236,35 +237,38 @@ class _DeleteActionState extends State<_DeleteAction> {
   void _setPressed(bool value) => setState(() => _pressed = value);
 
   @override
-  Widget build(BuildContext context) => GestureDetector(
-    onTapDown: (_) => _setPressed(true),
-    onTapUp: (_) => _setPressed(false),
-    onTapCancel: () => _setPressed(false),
-    onTap: widget.onTap,
-    child: AnimatedScale(
-      scale: _pressed ? .93 : 1,
-      duration: const Duration(milliseconds: 90),
-      curve: Curves.easeOut,
-      child: Container(
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: widget.armed
-              ? const Color(0xFFF0383E)
-              : const Color(0xFFE5484D),
-          borderRadius: BorderRadius.circular(
-            _SwipeToDeleteState._actionRadius,
+  Widget build(BuildContext context) => HoverEffect(
+    scale: 1.04,
+    child: GestureDetector(
+      onTapDown: (_) => _setPressed(true),
+      onTapUp: (_) => _setPressed(false),
+      onTapCancel: () => _setPressed(false),
+      onTap: widget.onTap,
+      child: AnimatedScale(
+        scale: _pressed ? .93 : 1,
+        duration: const Duration(milliseconds: 90),
+        curve: Curves.easeOut,
+        child: Container(
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: widget.armed
+                ? const Color(0xFFF0383E)
+                : const Color(0xFFE5484D),
+            borderRadius: BorderRadius.circular(
+              _SwipeToDeleteState._actionRadius,
+            ),
           ),
-        ),
-        child: AnimatedScale(
-          scale: widget.armed ? 1.15 : 1,
-          duration: const Duration(milliseconds: 150),
-          curve: Curves.easeOutBack,
-          child: Text(
-            context.l10n.delete,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: Colors.white,
+          child: AnimatedScale(
+            scale: widget.armed ? 1.15 : 1,
+            duration: const Duration(milliseconds: 150),
+            curve: Curves.easeOutBack,
+            child: Text(
+              context.l10n.delete,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
             ),
           ),
         ),

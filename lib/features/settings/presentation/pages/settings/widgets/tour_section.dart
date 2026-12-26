@@ -1,3 +1,4 @@
+import 'package:weather_app/core/weather_ui/hover_effect.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/l10n/l10n.dart';
@@ -18,16 +19,22 @@ class TourSection extends StatelessWidget {
       children: [
         Semantics(
           button: true,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () {
-              context.read<TourCubit>().replay();
-              Navigator.of(context).popUntil((route) => route.isFirst);
-            },
-            child: SettingsRow(
-              title: l.tourReplayTitle,
-              subtitle: l.tourReplayBody,
-              trailing: const Icon(Icons.play_arrow_rounded, color: Colors.white),
+          child: HoverEffect(
+            scale: 1.02,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                context.read<TourCubit>().replay();
+                Navigator.of(context).popUntil((route) => route.isFirst);
+              },
+              child: SettingsRow(
+                title: l.tourReplayTitle,
+                subtitle: l.tourReplayBody,
+                trailing: const Icon(
+                  Icons.play_arrow_rounded,
+                  color: Colors.white,
+                ),
+              ),
             ),
           ),
         ),

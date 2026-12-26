@@ -1,3 +1,4 @@
+import 'package:weather_app/core/weather_ui/hover_effect.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/core.dart';
@@ -117,12 +118,15 @@ class _TopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      GestureDetector(
-        onTap: onBack,
-        child: GlassCard(
-          radius: 99,
-          padding: const EdgeInsets.all(10),
-          child: const AdaptiveBackIcon(color: Colors.white, size: 22),
+      HoverEffect(
+        tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+        child: GestureDetector(
+          onTap: onBack,
+          child: GlassCard(
+            radius: 99,
+            padding: const EdgeInsets.all(10),
+            child: const AdaptiveBackIcon(color: Colors.white, size: 22),
+          ),
         ),
       ),
       const SizedBox(width: 14),

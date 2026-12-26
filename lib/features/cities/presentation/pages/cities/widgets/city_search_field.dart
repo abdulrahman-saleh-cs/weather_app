@@ -1,3 +1,4 @@
+import 'package:weather_app/core/weather_ui/hover_effect.dart';
 import 'package:flutter/material.dart';
 import 'package:weather_app/core/core.dart';
 
@@ -54,15 +55,18 @@ class CitySearchField extends StatelessWidget {
               valueListenable: controller,
               builder: (_, value, _) => value.text.isEmpty
                   ? const SizedBox(width: 8)
-                  : GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: onClear,
-                      child: const Padding(
-                        padding: EdgeInsets.all(8),
-                        child: Icon(
-                          Icons.close_rounded,
-                          color: Colors.white70,
-                          size: 20,
+                  : HoverEffect(
+                      tooltip: context.l10n.clear,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: onClear,
+                        child: const Padding(
+                          padding: EdgeInsets.all(8),
+                          child: Icon(
+                            Icons.close_rounded,
+                            color: Colors.white70,
+                            size: 20,
+                          ),
                         ),
                       ),
                     ),

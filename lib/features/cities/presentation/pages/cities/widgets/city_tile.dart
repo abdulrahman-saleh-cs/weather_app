@@ -1,3 +1,4 @@
+import 'package:weather_app/core/weather_ui/hover_effect.dart';
 import 'package:flutter/material.dart';
 import 'package:weather_app/core/core.dart';
 import 'package:weather_app/features/cities/domain/domain.dart';
@@ -39,30 +40,33 @@ class CityTile extends StatelessWidget {
       ],
     );
 
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: best
-          ? _BestCard(child: content)
-          : Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 12,
-                    horizontal: 6,
-                  ),
-                  child: content,
-                ),
-                if (showDivider)
+    return HoverEffect(
+      scale: 1.02,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: best
+            ? _BestCard(child: content)
+            : Column(
+                children: [
                   Padding(
-                    padding: const EdgeInsets.only(left: _dividerInset),
-                    child: Container(
-                      height: 1,
-                      color: Colors.white.withValues(alpha: .08),
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 12,
+                      horizontal: 6,
                     ),
+                    child: content,
                   ),
-              ],
-            ),
+                  if (showDivider)
+                    Padding(
+                      padding: const EdgeInsets.only(left: _dividerInset),
+                      child: Container(
+                        height: 1,
+                        color: Colors.white.withValues(alpha: .08),
+                      ),
+                    ),
+                ],
+              ),
+      ),
     );
   }
 
@@ -152,11 +156,9 @@ class _CityTexts extends StatelessWidget {
 
   /// Words of [text] that contain any word of [query] are bold white.
   List<InlineSpan> _highlight(String text) {
-    final tokens = withoutTashkeel(query)
-        .toLowerCase()
-        .split(' ')
-        .where((t) => t.isNotEmpty)
-        .toList();
+    final tokens = withoutTashkeel(
+      query,
+    ).toLowerCase().split(' ').where((t) => t.isNotEmpty).toList();
     final words = text.split(' ');
     return [
       for (var i = 0; i < words.length; i++)

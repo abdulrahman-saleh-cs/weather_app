@@ -1,3 +1,4 @@
+import 'package:weather_app/core/weather_ui/hover_effect.dart';
 import 'package:weather_app/features/tour/presentation/tour_cubit.dart';
 import 'package:weather_app/features/tour/presentation/tour_target.dart';
 import 'package:weather_app/core/l10n/l10n.dart';
@@ -37,44 +38,52 @@ class WeatherHeader extends StatelessWidget {
     children: [
       TourTarget(
         step: TourStep.city,
-        child: GestureDetector(
-        onTap: onCityTap,
-        child: GlassCard(
-          radius: 99,
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Icons.location_on_rounded,
-                color: Colors.white,
-                size: 20,
+        child: HoverEffect(
+          scale: 1.05,
+          child: GestureDetector(
+            onTap: onCityTap,
+            child: GlassCard(
+              radius: 99,
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.location_on_rounded,
+                    color: Colors.white,
+                    size: 20,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(cityName, style: AppTextStyles.bodyLarge),
+                  const Icon(
+                    Icons.keyboard_arrow_down_rounded,
+                    color: Colors.white,
+                  ),
+                ],
               ),
-              const SizedBox(width: 6),
-              Text(cityName, style: AppTextStyles.bodyLarge),
-              const Icon(
-                Icons.keyboard_arrow_down_rounded,
-                color: Colors.white,
-              ),
-            ],
+            ),
           ),
         ),
-      ),
       ),
       Row(
         mainAxisSize: MainAxisSize.min,
         spacing: _buttonGap,
         children: [
           if (onRefreshTap != null)
-            GestureDetector(
-              onTap: onRefreshTap,
-              child: const GlassCard(
-                radius: 99,
-                padding: EdgeInsets.all(_buttonPadding),
-                child: Icon(
-                  Icons.refresh_rounded,
-                  color: Colors.white,
-                  size: _iconSize,
+            HoverEffect(
+              tooltip: MaterialLocalizations.of(
+                context,
+              ).refreshIndicatorSemanticLabel,
+              child: GestureDetector(
+                onTap: onRefreshTap,
+                child: const GlassCard(
+                  radius: 99,
+                  padding: EdgeInsets.all(_buttonPadding),
+                  child: Icon(
+                    Icons.refresh_rounded,
+                    color: Colors.white,
+                    size: _iconSize,
+                  ),
                 ),
               ),
             ),
@@ -85,21 +94,24 @@ class WeatherHeader extends StatelessWidget {
           TourTarget(
             step: TourStep.settings,
             child: Semantics(
-            button: true,
-            label: context.l10n.settings,
-            child: GestureDetector(
-              onTap: onSettingsTap,
-              child: const GlassCard(
-                radius: 99,
-                padding: EdgeInsets.all(_buttonPadding),
-                child: Icon(
-                  Icons.settings_rounded,
-                  color: Colors.white,
-                  size: _iconSize,
+              button: true,
+              label: context.l10n.settings,
+              child: HoverEffect(
+                tooltip: context.l10n.settings,
+                child: GestureDetector(
+                  onTap: onSettingsTap,
+                  child: const GlassCard(
+                    radius: 99,
+                    padding: EdgeInsets.all(_buttonPadding),
+                    child: Icon(
+                      Icons.settings_rounded,
+                      color: Colors.white,
+                      size: _iconSize,
+                    ),
+                  ),
                 ),
               ),
             ),
-          ),
           ),
         ],
       ),
@@ -126,9 +138,13 @@ class _AlertsBell extends StatelessWidget {
     final alertsOn = context.select(
       (SettingsCubit c) => c.state.settings.weatherAlertsEnabled,
     );
-    return GestureDetector(
-      onTap: alertsOn ? onTap : null,
-      child: _RingingBell(count: alertsOn ? count : 0),
+    return HoverEffect(
+      enabled: alertsOn,
+      tooltip: context.l10n.notifications,
+      child: GestureDetector(
+        onTap: alertsOn ? onTap : null,
+        child: _RingingBell(count: alertsOn ? count : 0),
+      ),
     );
   }
 }

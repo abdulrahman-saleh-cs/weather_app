@@ -13,7 +13,6 @@ class WeatherLayoutMetrics {
     required this.tempFontSize,
     required this.forecastDays,
     this.hourlyCount,
-    this.sidebarWidth = 0,
     this.maxContentWidth = double.infinity,
   });
 
@@ -29,7 +28,6 @@ class WeatherLayoutMetrics {
   /// Hour slots shown side by side. `null` = horizontally scrollable list.
   final int? hourlyCount;
 
-  final double sidebarWidth;
   final double maxContentWidth;
 
   double get degreeFontSize => tempFontSize * .5;
@@ -68,8 +66,7 @@ class WeatherLayoutMetrics {
     tempFontSize: 128,
     forecastDays: 5,
     hourlyCount: 8,
-    sidebarWidth: 230,
-    maxContentWidth: 1440,
+    maxContentWidth: 1200,
   );
 
   static WeatherLayoutMetrics forScreen(ScreenType type) => switch (type) {

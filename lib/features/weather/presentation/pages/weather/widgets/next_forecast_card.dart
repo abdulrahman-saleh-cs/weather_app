@@ -26,16 +26,12 @@ class NextForecastCard extends StatelessWidget {
       child: Column(
         spacing: AppDimensions.p10,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(context.l10n.nextForecast, style: AppTextStyles.titleLarge),
-              const Icon(
-                Icons.calendar_month_rounded,
-                color: Colors.white70,
-                size: AppDimensions.iconS,
-              ),
-            ],
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              context.l10n.nextForecast,
+              style: AppTextStyles.titleLarge,
+            ),
           ),
           for (final day in next)
             ForecastDayRow(

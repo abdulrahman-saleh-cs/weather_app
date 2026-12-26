@@ -3,12 +3,11 @@ import 'weather_dashboard.dart';
 import 'weather_layout_metrics.dart';
 import 'weather_scroll_view.dart';
 
-/// Fixed sidebar + scrollable two-column dashboard, centred on very wide windows.
+/// Scrollable two-column dashboard, centred on very wide windows.
 class WeatherDesktopLayout extends StatelessWidget {
   const WeatherDesktopLayout({
     super.key,
     required this.onRefresh,
-    required this.sidebar,
     required this.header,
     required this.hero,
     required this.metrics,
@@ -17,7 +16,7 @@ class WeatherDesktopLayout extends StatelessWidget {
   });
 
   final Future<void> Function() onRefresh;
-  final Widget sidebar, header, hero, metrics, hourly, daily;
+  final Widget header, hero, metrics, hourly, daily;
 
   @override
   Widget build(BuildContext context) {
@@ -26,23 +25,15 @@ class WeatherDesktopLayout extends StatelessWidget {
         constraints: BoxConstraints(
           maxWidth: context.layoutMetrics.maxContentWidth,
         ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            sidebar,
-            Expanded(
-              child: WeatherScrollView(
-                onRefresh: onRefresh,
-                child: WeatherDashboard(
-                  header: header,
-                  hero: hero,
-                  metrics: metrics,
-                  hourly: hourly,
-                  daily: daily,
-                ),
-              ),
-            ),
-          ],
+        child: WeatherScrollView(
+          onRefresh: onRefresh,
+          child: WeatherDashboard(
+            header: header,
+            hero: hero,
+            metrics: metrics,
+            hourly: hourly,
+            daily: daily,
+          ),
         ),
       ),
     );

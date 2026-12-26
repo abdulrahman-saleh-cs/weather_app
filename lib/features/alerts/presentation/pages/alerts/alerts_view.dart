@@ -1,3 +1,4 @@
+import 'package:weather_app/core/weather_ui/hover_effect.dart';
 import 'package:weather_app/features/cities/presentation/manager/manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -55,7 +56,10 @@ class AlertsView extends StatelessWidget {
                               child: OrbitingSunLoader(),
                             ),
                             AlertsStatus.failed => _Failed(
-                              message: localizedError(context.l10n, state.errMessage),
+                              message: localizedError(
+                                context.l10n,
+                                state.errMessage,
+                              ),
                             ),
                             AlertsStatus.ready => _Ready(state: state),
                           },
@@ -80,14 +84,17 @@ class _TopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      GestureDetector(
-        onTap: onBack,
-        child: GlassCard(
-          radius: 99,
-          // This screen has its own calm sky.
-          weatherEffects: false,
-          padding: const EdgeInsets.all(10),
-          child: const AdaptiveBackIcon(color: Colors.white, size: 22),
+      HoverEffect(
+        tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+        child: GestureDetector(
+          onTap: onBack,
+          child: GlassCard(
+            radius: 99,
+            // This screen has its own calm sky.
+            weatherEffects: false,
+            padding: const EdgeInsets.all(10),
+            child: const AdaptiveBackIcon(color: Colors.white, size: 22),
+          ),
         ),
       ),
       const SizedBox(width: 14),

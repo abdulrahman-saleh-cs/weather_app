@@ -49,7 +49,6 @@ class WeatherSkeleton extends StatelessWidget {
             ),
             desktop: (_) => WeatherDesktopLayout(
               onRefresh: noRefresh,
-              sidebar: const _SidebarSkeleton(),
               header: wideHeader,
               hero: const _HeroSkeleton(),
               metrics: const _MetricsSkeleton(),
@@ -120,7 +119,11 @@ class _HeroSkeleton extends StatelessWidget {
       children: [
         BreathingOrb(size: m.heroIconSize),
         const SizedBox(height: 8),
-        SkeletonBox(width: m.tempFontSize * 1.7, height: m.tempFontSize * .95, radius: 26),
+        SkeletonBox(
+          width: m.tempFontSize * 1.7,
+          height: m.tempFontSize * .95,
+          radius: 26,
+        ),
         const SizedBox(height: 14),
         const SkeletonBox(width: 112, height: 16),
         const SizedBox(height: 14),
@@ -194,7 +197,8 @@ class _HourlySkeleton extends StatelessWidget {
               spacing: 14,
               children: [
                 const SkeletonBox(width: 66, height: 150, radius: 33),
-                for (var i = 0; i < slots; i++) const Expanded(child: _HourSlotSkeleton()),
+                for (var i = 0; i < slots; i++)
+                  const Expanded(child: _HourSlotSkeleton()),
               ],
             ),
           ),
@@ -246,37 +250,6 @@ class _DailySkeleton extends StatelessWidget {
               ],
             ),
         ],
-      ),
-    );
-  }
-}
-
-class _SidebarSkeleton extends StatelessWidget {
-  const _SidebarSkeleton();
-
-  @override
-  Widget build(BuildContext context) {
-    final m = context.layoutMetrics;
-    return SizedBox(
-      width: m.sidebarWidth,
-      child: const Padding(
-        padding: EdgeInsets.fromLTRB(16, 20, 0, 20),
-        child: GlassCard(
-          radius: 24,
-          padding: EdgeInsets.all(18),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 18,
-            children: [
-              SkeletonBox(width: 110, height: 22),
-              SkeletonBox(width: double.infinity, height: 16),
-              SkeletonBox(width: double.infinity, height: 16),
-              SkeletonBox(width: double.infinity, height: 16),
-              SkeletonBox(width: double.infinity, height: 16),
-              SkeletonBox(width: double.infinity, height: 16),
-            ],
-          ),
-        ),
       ),
     );
   }

@@ -1,3 +1,4 @@
+import 'package:weather_app/core/weather_ui/hover_effect.dart';
 import 'package:flutter/material.dart';
 import 'settings_style.dart';
 
@@ -58,31 +59,36 @@ class _Segment extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          curve: Curves.easeOut,
-          constraints: const BoxConstraints(minWidth: 44),
-          height: SettingsStyle.segmentHeight,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: selected ? SettingsStyle.segmentSelectedFill : Colors.transparent,
-            borderRadius: BorderRadius.circular(SettingsStyle.segmentRadius),
-            border: Border.all(
+      child: HoverEffect(
+        scale: 1.05,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            curve: Curves.easeOut,
+            constraints: const BoxConstraints(minWidth: 44),
+            height: SettingsStyle.segmentHeight,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
               color: selected
-                  ? SettingsStyle.segmentSelectedEdge
+                  ? SettingsStyle.segmentSelectedFill
                   : Colors.transparent,
+              borderRadius: BorderRadius.circular(SettingsStyle.segmentRadius),
+              border: Border.all(
+                color: selected
+                    ? SettingsStyle.segmentSelectedEdge
+                    : Colors.transparent,
+              ),
             ),
-          ),
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-              color: selected ? Colors.white : SettingsStyle.helperText,
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                color: selected ? Colors.white : SettingsStyle.helperText,
+              ),
             ),
           ),
         ),

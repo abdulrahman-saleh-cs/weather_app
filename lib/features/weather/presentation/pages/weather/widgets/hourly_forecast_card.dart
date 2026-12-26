@@ -1,3 +1,4 @@
+import 'package:weather_app/core/weather_ui/hover_effect.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/core.dart';
@@ -51,16 +52,21 @@ class HourlyForecastCard extends StatelessWidget {
     final realIndex = indexes[position];
     final hour = hours[realIndex];
 
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () => onSelected(realIndex),
-      child: HourlyItemWidget(
-        temperature: '${unit.fromCelsius(hour.temperature)}°',
-        condition: hour.conditionAt(),
-        isNight: hour.isNight,
-        time: position == 0 ? context.l10n.now : hour.time.replaceAll(':', '.'),
-        isNow: realIndex == selectedIndex,
-        width: width,
+    return HoverEffect(
+      scale: 1.05,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => onSelected(realIndex),
+        child: HourlyItemWidget(
+          temperature: '${unit.fromCelsius(hour.temperature)}°',
+          condition: hour.conditionAt(),
+          isNight: hour.isNight,
+          time: position == 0
+              ? context.l10n.now
+              : hour.time.replaceAll(':', '.'),
+          isNow: realIndex == selectedIndex,
+          width: width,
+        ),
       ),
     );
   }
@@ -81,7 +87,8 @@ class HourlyForecastCard extends StatelessWidget {
           if (slots == null)
             _ScrollableHours(
               itemCount: indexes.length,
-              itemBuilder: (position) => _tile(context, indexes, position, unit),
+              itemBuilder: (position) =>
+                  _tile(context, indexes, position, unit),
             )
           else
             _SpreadHours(

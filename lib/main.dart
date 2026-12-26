@@ -1,3 +1,4 @@
+import 'package:weather_app/core/weather_ui/hover_effect.dart';
 import 'package:weather_app/features/tour/presentation/tour_cubit.dart';
 import 'package:weather_app/features/tour/presentation/tour_host.dart';
 import 'package:weather_app/features/push/push.dart';
@@ -45,23 +46,26 @@ void _showPushBanner(PushMessage message) {
         behavior: SnackBarBehavior.floating,
         duration: const Duration(seconds: 8),
         backgroundColor: const Color(0xFF1F2447),
-        content: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () {
-            messenger.hideCurrentSnackBar();
-            getIt<PushCubit>().requestOpen();
-          },
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (message.title.isNotEmpty)
-                Text(
-                  message.title,
-                  style: const TextStyle(fontWeight: FontWeight.w700),
-                ),
-              if (message.body.isNotEmpty) Text(message.body),
-            ],
+        content: HoverEffect(
+          scale: 1,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () {
+              messenger.hideCurrentSnackBar();
+              getIt<PushCubit>().requestOpen();
+            },
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (message.title.isNotEmpty)
+                  Text(
+                    message.title,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                if (message.body.isNotEmpty) Text(message.body),
+              ],
+            ),
           ),
         ),
       ),

@@ -1,3 +1,4 @@
+import 'package:weather_app/core/weather_ui/hover_effect.dart';
 import 'package:weather_app/features/cities/presentation/manager/country_names_ar.dart';
 import '../../../manager/manager.dart';
 import 'package:flutter/material.dart';
@@ -40,44 +41,47 @@ class SavedCityCard extends StatelessWidget {
             condition ?? WeatherCondition.clear,
             isDay ? DayPhase.noon : DayPhase.night,
           ).gradient;
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 500),
-        curve: Curves.easeOutCubic,
-        padding: const EdgeInsets.fromLTRB(20, 16, 16, 16),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(26),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: gradient,
-          ),
-          border: Border.all(
-            color: Colors.white.withValues(alpha: selected ? .85 : .16),
-            width: selected ? 1.6 : 1,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: gradient[1].withValues(alpha: .35),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
+    return HoverEffect(
+      scale: 1.02,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 500),
+          curve: Curves.easeOutCubic,
+          padding: const EdgeInsets.fromLTRB(20, 16, 16, 16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(26),
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: gradient,
             ),
-          ],
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: _CityInfo(
-                city: city,
-                condition: condition,
-                selected: selected,
+            border: Border.all(
+              color: Colors.white.withValues(alpha: selected ? .85 : .16),
+              width: selected ? 1.6 : 1,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: gradient[1].withValues(alpha: .35),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
               ),
-            ),
-            const SizedBox(width: 12),
-            _Reading(weather: w, condition: condition),
-          ],
+            ],
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: _CityInfo(
+                  city: city,
+                  condition: condition,
+                  selected: selected,
+                ),
+              ),
+              const SizedBox(width: 12),
+              _Reading(weather: w, condition: condition),
+            ],
+          ),
         ),
       ),
     );

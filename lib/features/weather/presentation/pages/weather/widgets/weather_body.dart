@@ -157,47 +157,38 @@ class _Content extends StatelessWidget {
 
     // The sky is painted by WeatherBody, behind this.
     return SafeArea(
-          child: ResponsiveBuilder(
-            mobile: (_) => WeatherMobileLayout(
-              onRefresh: refresh,
-              header: WeatherHeader(
-                cityName: cityName,
-                onCityTap: openCities,
-                onBellTap: openAlerts,
-                onSettingsTap: openSettings,
-                alertCount: alertCount,
-              ),
-              hero: hero,
-              metrics: metrics,
-              hourly: hourly,
-              daily: daily,
-            ),
-            tablet: (_) => WeatherTabletLayout(
-              onRefresh: refresh,
-              header: wideHeader,
-              hero: hero,
-              metrics: metrics,
-              hourly: hourly,
-              daily: daily,
-            ),
-            desktop: (_) => WeatherDesktopLayout(
-              onRefresh: refresh,
-              sidebar: WeatherSidebar(
-                cityName: cityName,
-                temperature: tempUnit.fromCelsius(hour.temperature),
-                condition: condition,
-                isNight: hour.isNight,
-                // Like the bell: nothing happens while alerts are off.
-                onAlertsTap: settings.weatherAlertsEnabled ? openAlerts : null,
-                onSettingsTap: openSettings,
-              ),
-              header: wideHeader,
-              hero: hero,
-              metrics: metrics,
-              hourly: hourly,
-              daily: daily,
-            ),
+      child: ResponsiveBuilder(
+        mobile: (_) => WeatherMobileLayout(
+          onRefresh: refresh,
+          header: WeatherHeader(
+            cityName: cityName,
+            onCityTap: openCities,
+            onBellTap: openAlerts,
+            onSettingsTap: openSettings,
+            alertCount: alertCount,
           ),
+          hero: hero,
+          metrics: metrics,
+          hourly: hourly,
+          daily: daily,
+        ),
+        tablet: (_) => WeatherTabletLayout(
+          onRefresh: refresh,
+          header: wideHeader,
+          hero: hero,
+          metrics: metrics,
+          hourly: hourly,
+          daily: daily,
+        ),
+        desktop: (_) => WeatherDesktopLayout(
+          onRefresh: refresh,
+          header: wideHeader,
+          hero: hero,
+          metrics: metrics,
+          hourly: hourly,
+          daily: daily,
+        ),
+      ),
     );
   }
 }
