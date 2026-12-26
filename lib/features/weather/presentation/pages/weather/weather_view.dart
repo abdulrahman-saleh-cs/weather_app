@@ -11,8 +11,6 @@ import 'package:weather_app/features/settings/settings.dart';
 import 'package:weather_app/features/weather/weather.dart';
 import 'package:weather_app/core/services/services.dart';
 
-import 'package:weather_app/features/device_widgets/device_widget_sync.dart';
-
 import 'widgets/auto_refresh.dart';
 import 'widgets/open_tapped_alert.dart';
 
@@ -192,16 +190,14 @@ class WeatherView extends StatelessWidget {
         ],
         // Refreshes the weather and alerts when the app comes back to the
         // foreground and every few minutes while it stays open.
-        child: DeviceWidgetSync(
-          child: AutoRefresh(
-            child: AnnotatedRegion<SystemUiOverlayStyle>(
-              value: const SystemUiOverlayStyle(
-                statusBarColor: Colors.transparent,
-                statusBarIconBrightness: Brightness.light,
-                statusBarBrightness: Brightness.dark,
-              ),
-              child: const Scaffold(body: WeatherBody()),
+        child: AutoRefresh(
+          child: AnnotatedRegion<SystemUiOverlayStyle>(
+            value: const SystemUiOverlayStyle(
+              statusBarColor: Colors.transparent,
+              statusBarIconBrightness: Brightness.light,
+              statusBarBrightness: Brightness.dark,
             ),
+            child: const Scaffold(body: WeatherBody()),
           ),
         ),
       ),
