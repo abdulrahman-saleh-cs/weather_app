@@ -122,3 +122,6 @@ app.*.symbols
 server.zip
 .idea/
 *.iml
+
+android/key.properties
+*.jks
