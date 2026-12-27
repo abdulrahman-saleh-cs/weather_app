@@ -1,53 +1,52 @@
 # Daycast
 
-Daycast is a weather app I built with Flutter. It works in English and Arabic.
+Daycast is a weather app I built with Flutter. It runs on Android, iPhone, Windows and the web, in English and Arabic.
 
-[Download for Android and Windows](https://github.com/abdulrahman-saleh-cs/weather_app/releases/latest)
+**[Download for Android and Windows](https://github.com/abdulrahman-saleh-cs/weather_app/releases/latest)**
+
+## Features
+
+- Current, hourly and daily weather, with city search, saved cities and your current location.
+- An animated sky, rain and snow that land on the cards, and weather sounds.
+- Alerts for rain, strong wind, heat or dust. I calculate them from the forecast, so they are not official warnings.
+- Saved weather when you are offline.
+- Full right-to-left layout in Arabic.
+- A short app tour for new users.
 
 ## Screenshots
 
-<img src="docs/screenshots/home.png" width="200"> <img src="docs/screenshots/arabic.png" width="200"> <img src="docs/screenshots/rain.png" width="200">
+### Phone
 
-<img src="docs/screenshots/cities.png" width="200"> <img src="docs/screenshots/alerts.png" width="200"> <img src="docs/screenshots/settings.png" width="200">
+<p>
+  <img src="docs/screenshots/home.png" width="240">
+  <img src="docs/screenshots/arabic.png" width="240">
+  <img src="docs/screenshots/rain.png" width="240">
+</p>
+<p>
+  <img src="docs/screenshots/cities.png" width="240">
+  <img src="docs/screenshots/alerts.png" width="240">
+  <img src="docs/screenshots/settings.png" width="240">
+</p>
 
-## Desktop and web
+### Desktop and web
 
-On a wide screen, Daycast uses a two-column layout with a refresh button and hover effects. With a mouse you delete a city with a button instead of swiping, and Esc goes back.
+| | English | Arabic |
+|---|---|---|
+| **Home** | <img src="docs/screenshots/windows.png" width="400"> | <img src="docs/screenshots/windows-arabic.png" width="400"> |
+| **Cities** | <img src="docs/screenshots/windows-cities.png" width="400"> | <img src="docs/screenshots/windows-arabic-cities.png" width="400"> |
 
-**Windows**
+<img src="docs/screenshots/web.png" width="600">
 
-<img src="docs/screenshots/windows.png" width="700">
-
-<img src="docs/screenshots/windows-cities.png" width="700">
-
-**Arabic (right-to-left)**
-
-<img src="docs/screenshots/windows-arabic.png" width="700">
-
-<img src="docs/screenshots/windows-arabic-cities.png" width="700">
-
-**Web**
-
-<img src="docs/screenshots/web.png" width="700">
-
-To build the web version:
-
-```bash
-flutter build web --release
-```
+*The web version.*
 
 ## Platforms
 
-- **Android:** main platform, with push notifications
-- **Windows:** desktop app
-- **Web:** runs in the browser with `flutter run -d edge`
-- **iPhone:** unsigned IPA built with GitHub Actions, no push notifications
-
-## What it does
-
-You can check the current, hourly and daily weather, search for cities and save them, or use your current location. If you lose your connection, the app can still show the weather it saved earlier that day.
-
-It also warns you about things like rain, strong wind, heat or dust. I calculate these alerts from the forecast, so they are not official warnings. On Android they can arrive as push notifications.
+| Platform | Notes |
+|---|---|
+| Android | Main platform, with push notifications |
+| Windows | Desktop app with a wide layout, hover effects and Esc to go back |
+| Web | Same wide layout in the browser |
+| iPhone | Unsigned IPA built with GitHub Actions, no push notifications |
 
 ## Built with
 
@@ -56,7 +55,7 @@ It also warns you about things like rain, strong wind, heat or dust. I calculate
 - Firebase for push notifications
 - Open-Meteo for weather data and BigDataCloud for place names
 
-The code is split by feature, and each feature has data, domain and presentation layers. For push alerts, a Dart script in `tool/` runs every hour on GitHub Actions, checks the forecast for saved cities and sends new alerts.
+The code is split by feature, with data, domain and presentation layers. For push alerts, a Dart script in `tool/` runs every hour on GitHub Actions, checks the forecast for saved cities and sends new alerts.
 
 ## Run it
 
@@ -67,21 +66,20 @@ flutter pub get
 flutter run
 ```
 
+Run the tests with `flutter test`.
+
 To use your own Firebase project, replace `android/app/google-services.json`, turn on Anonymous sign-in, Firestore and Cloud Messaging, and add a `FIREBASE_SERVICE_ACCOUNT` secret in GitHub.
 
-## Build for Windows
-
-You need Visual Studio with "Desktop development with C++".
+## Build it
 
 ```bash
+flutter build apk --release
 flutter build windows --release
+flutter build web --release
 ```
 
-The app is in `build/windows/x64/runner/Release/`. Share the whole folder, not only `Daycast.exe`.
-
-## Signing the Android release
-
-Create a keystore, then add `android/key.properties` with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`. Do not commit either file.
+- **Android:** to sign with your own key, add `android/key.properties` with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`. Do not commit it or the keystore.
+- **Windows:** you need Visual Studio with "Desktop development with C++". Share the whole `build/windows/x64/runner/Release/` folder, not only `Daycast.exe`.
 
 ## Not done yet
 
