@@ -1,4 +1,4 @@
-import 'package:weather_app/core/l10n/l10n.dart';
+﻿import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -37,7 +37,7 @@ class SavedCitiesList extends StatelessWidget {
             // The selected city cannot be removed, so it is not swipeable.
             final card = SwipeToDelete(
               key: ValueKey('${city.latitude},${city.longitude}'),
-              enabled: canRemove && !isSelected,
+              enabled: canRemove && !isSelected && !_hasMouse,
               onDelete: () => context.read<CitiesCubit>().remove(city),
               child: SavedCityCard(
                 city: city,
