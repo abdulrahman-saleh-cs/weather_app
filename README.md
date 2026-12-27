@@ -2,13 +2,20 @@
 
 Daycast is a weather app I built with Flutter. It works in English and Arabic.
 
-[Download the Android APK](https://github.com/abdulrahman-saleh-cs/weather_app/releases/latest)
+[Download for Android and Windows](https://github.com/abdulrahman-saleh-cs/weather_app/releases/latest)
 
 ## Screenshots
 
 <img src="docs/screenshots/home.png" width="200"> <img src="docs/screenshots/arabic.png" width="200"> <img src="docs/screenshots/rain.png" width="200">
 
 <img src="docs/screenshots/cities.png" width="200"> <img src="docs/screenshots/alerts.png" width="200"> <img src="docs/screenshots/settings.png" width="200">
+
+## Platforms
+
+- **Android:** main platform, with push notifications
+- **Windows:** desktop app
+- **Web:** runs in the browser with `flutter run -d edge`
+- **iPhone:** unsigned IPA built with GitHub Actions, no push notifications
 
 ## What it does
 
