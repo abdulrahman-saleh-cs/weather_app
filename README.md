@@ -20,6 +20,12 @@ On a wide screen, Daycast uses a two-column layout with a refresh button and hov
 
 <img src="docs/screenshots/windows-cities.png" width="700">
 
+**Arabic (right-to-left)**
+
+<img src="docs/screenshots/windows-arabic.png" width="700">
+
+<img src="docs/screenshots/windows-arabic-cities.png" width="700">
+
 **Web**
 
 <img src="docs/screenshots/web.png" width="700">
