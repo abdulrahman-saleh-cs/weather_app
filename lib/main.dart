@@ -3,6 +3,7 @@ import 'package:weather_app/features/tour/presentation/tour_cubit.dart';
 import 'package:weather_app/features/tour/presentation/tour_host.dart';
 import 'package:weather_app/features/push/push.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:weather_app/core/core.dart';
@@ -15,6 +16,18 @@ import 'package:weather_app/features/weather/presentation/pages/weather/weather.
 /// of whatever screen is showing.
 final GlobalKey<ScaffoldMessengerState> _messengerKey =
     GlobalKey<ScaffoldMessengerState>();
+
+/// Used by the Esc key to go back one screen.
+final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
+
+KeyEventResult _goBackOnEscape(FocusNode _, KeyEvent event) {
+  if (event is! KeyDownEvent ||
+      event.logicalKey != LogicalKeyboardKey.escape) {
+    return KeyEventResult.ignored;
+  }
+  _navigatorKey.currentState?.maybePop();
+  return KeyEventResult.handled;
+}
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -100,6 +113,7 @@ class MyApp extends StatelessWidget {
           builder: (context, language) => MaterialApp(
             debugShowCheckedModeBanner: false,
             scaffoldMessengerKey: _messengerKey,
+            navigatorKey: _navigatorKey,
             onGenerateTitle: (context) => context.l10n.appName,
             locale: Locale(language.languageCode),
             supportedLocales: AppLocalizations.supportedLocales,
@@ -125,7 +139,11 @@ class MyApp extends StatelessWidget {
                     inBackground: context.select(
                       (SettingsCubit c) => c.state.settings.soundsInBackground,
                     ),
-                    child: OpenSkySplash(child: child!),
+                    child: Focus(
+                      canRequestFocus: false,
+                      onKeyEvent: _goBackOnEscape,
+                      child: OpenSkySplash(child: child!),
+                    ),
                   ),
                 ),
               ),

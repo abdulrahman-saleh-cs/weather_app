@@ -409,14 +409,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsClearCacheNote =>
-      'يزيل الطقس المحفوظ على هذا الهاتف. تبقى مدنك. سيُطلب منك التأكيد.';
+      'يزيل الطقس المحفوظ على هذا الجهاز. تبقى مدنك. سيُطلب منك التأكيد.';
 
   @override
   String get clearCacheTitle => 'مسح البيانات المؤقتة؟';
 
   @override
   String get clearCacheBody =>
-      'سيؤدي هذا إلى إزالة الطقس المحفوظ على هذا الهاتف. تبقى مدنك وإشعاراتك وإعداداتك. يتم تحميل طقس جديد عند اتصالك بالإنترنت.';
+      'سيؤدي هذا إلى إزالة الطقس المحفوظ على هذا الجهاز. تبقى مدنك وإشعاراتك وإعداداتك. يتم تحميل طقس جديد عند اتصالك بالإنترنت.';
 
   @override
   String get settingsWeatherAlerts => 'تنبيهات الطقس';
@@ -449,7 +449,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get locationOffBody =>
-      'لعرض الطقس في مكانك، اسمح بالموقع لهذا التطبيق من إعدادات هاتفك.';
+      'لعرض الطقس في مكانك، اسمح بالموقع لهذا التطبيق من إعدادات جهازك.';
 
   @override
   String get notNow => 'ليس الآن';
@@ -936,5 +936,5 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsBackgroundSoundsNote =>
-      'استمرار الأصوات بعد الخروج من التطبيق. قد يوقفها الهاتف.';
+      'استمرار الأصوات بعد الخروج من التطبيق. قد يوقفها الجهاز.';
 }

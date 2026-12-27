@@ -287,9 +287,9 @@
     }
   },
   "settingsClearCache": "Clear cached data",
-  "settingsClearCacheNote": "Removes the weather saved on this phone. Your cities stay. You will be asked to confirm.",
+  "settingsClearCacheNote": "Removes the weather saved on this device. Your cities stay. You will be asked to confirm.",
   "clearCacheTitle": "Clear cached data?",
-  "clearCacheBody": "This removes the weather saved on this phone. Your cities, notifications and settings stay. Fresh weather loads when you are online.",
+  "clearCacheBody": "This removes the weather saved on this device. Your cities, notifications and settings stay. Fresh weather loads when you are online.",
   "settingsWeatherAlerts": "Weather alerts",
   "settingsWeatherAlertsNote": "Rain, wind, heat and other warnings from the forecast.",
   "pushBlockedNote": "Notifications are blocked for this app, so alerts only show when you open it.",
@@ -299,7 +299,7 @@
   "settingsVersion": "Version",
   "settingsWeatherData": "Weather data",
   "locationOffTitle": "Location is turned off for this app",
-  "locationOffBody": "To show the weather where you are, allow location for this app in your phone settings.",
+  "locationOffBody": "To show the weather where you are, allow location for this app in your device settings.",
   "notNow": "Not now",
   "openSettings": "Open Settings",
   "locationDenied": "Location permission was denied, so the switch stays off.",
@@ -573,5 +573,5 @@
   "tourReplayTitle": "Replay app tour",
   "tourReplayBody": "See the 4 tips again",
   "settingsBackgroundSounds": "Play in background",
-  "settingsBackgroundSoundsNote": "Keep the sounds after leaving the app. The phone may stop them."
+  "settingsBackgroundSoundsNote": "Keep the sounds after leaving the app. The device may stop them."
 }

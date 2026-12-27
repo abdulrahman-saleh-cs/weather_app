@@ -766,7 +766,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsClearCacheNote.
   ///
   /// In en, this message translates to:
-  /// **'Removes the weather saved on this phone. Your cities stay. You will be asked to confirm.'**
+  /// **'Removes the weather saved on this device. Your cities stay. You will be asked to confirm.'**
   String get settingsClearCacheNote;
 
   /// No description provided for @clearCacheTitle.
@@ -778,7 +778,7 @@ abstract class AppLocalizations {
   /// No description provided for @clearCacheBody.
   ///
   /// In en, this message translates to:
-  /// **'This removes the weather saved on this phone. Your cities, notifications and settings stay. Fresh weather loads when you are online.'**
+  /// **'This removes the weather saved on this device. Your cities, notifications and settings stay. Fresh weather loads when you are online.'**
   String get clearCacheBody;
 
   /// No description provided for @settingsWeatherAlerts.
@@ -838,7 +838,7 @@ abstract class AppLocalizations {
   /// No description provided for @locationOffBody.
   ///
   /// In en, this message translates to:
-  /// **'To show the weather where you are, allow location for this app in your phone settings.'**
+  /// **'To show the weather where you are, allow location for this app in your device settings.'**
   String get locationOffBody;
 
   /// No description provided for @notNow.
@@ -1696,7 +1696,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsBackgroundSoundsNote.
   ///
   /// In en, this message translates to:
-  /// **'Keep the sounds after leaving the app. The phone may stop them.'**
+  /// **'Keep the sounds after leaving the app. The device may stop them.'**
   String get settingsBackgroundSoundsNote;
 }
 

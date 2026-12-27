@@ -402,14 +402,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsClearCacheNote =>
-      'Removes the weather saved on this phone. Your cities stay. You will be asked to confirm.';
+      'Removes the weather saved on this device. Your cities stay. You will be asked to confirm.';
 
   @override
   String get clearCacheTitle => 'Clear cached data?';
 
   @override
   String get clearCacheBody =>
-      'This removes the weather saved on this phone. Your cities, notifications and settings stay. Fresh weather loads when you are online.';
+      'This removes the weather saved on this device. Your cities, notifications and settings stay. Fresh weather loads when you are online.';
 
   @override
   String get settingsWeatherAlerts => 'Weather alerts';
@@ -442,7 +442,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get locationOffBody =>
-      'To show the weather where you are, allow location for this app in your phone settings.';
+      'To show the weather where you are, allow location for this app in your device settings.';
 
   @override
   String get notNow => 'Not now';
@@ -938,5 +938,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsBackgroundSoundsNote =>
-      'Keep the sounds after leaving the app. The phone may stop them.';
+      'Keep the sounds after leaving the app. The device may stop them.';
 }
