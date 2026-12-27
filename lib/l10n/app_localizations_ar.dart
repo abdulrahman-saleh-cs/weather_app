@@ -12,6 +12,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appName => 'Daycast';
 
   @override
+  String get refreshFailed => 'تعذّر التحديث. تحقق من اتصالك بالإنترنت.';
+
+  @override
   String get retry => 'إعادة المحاولة';
 
   @override

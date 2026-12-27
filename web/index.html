@@ -16,18 +16,18 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="Daycast, a weather app in English and Arabic.">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="weather_app">
+  <meta name="apple-mobile-web-app-title" content="Daycast">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png">
 
-  <title>weather_app</title>
+  <title>Daycast</title>
   <link rel="manifest" href="manifest.json">
   <style id="splash-screen-style">
     html {
@@ -86,6 +86,22 @@
       bottom: 0;
       right: 0;
     }
+
+    #loading {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(#0a0e25, #3b2f7f);
+    }
+    #loading img {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      animation: pulse 1.4s ease-in-out infinite alternate;
+    }
+    @keyframes pulse { to { transform: scale(1.08); opacity: .75; } }
   </style>
   <script id="splash-screen-script">
     function removeSplashFromWeb() {
@@ -97,6 +113,12 @@
   <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
 </head>
 <body>
+  <div id="loading"><img src="icons/Icon-192.png" alt="Loading Daycast"></div>
+  <script>
+    window.addEventListener("flutter-first-frame", function () {
+      document.getElementById("loading")?.remove();
+    });
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

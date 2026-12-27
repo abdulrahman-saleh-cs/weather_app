@@ -6,8 +6,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:weather_app/core/weather_ui/weather_ui.dart';
 
-import 'tour_cubit.dart';
-import 'tour_target.dart';
+import 'package:weather_app/features/tour/presentation/manager/tour_cubit.dart';
+import 'package:weather_app/features/tour/presentation/widgets/tour_target.dart';
 
 /// Dims the screen, cuts a spotlight around one control and explains it.
 class CoachOverlay extends StatefulWidget {

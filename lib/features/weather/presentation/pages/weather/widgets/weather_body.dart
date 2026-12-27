@@ -1,5 +1,5 @@
-import 'package:weather_app/features/tour/presentation/tour_cubit.dart';
-import 'package:weather_app/features/tour/presentation/tour_target.dart';
+import 'package:weather_app/features/tour/presentation/manager/tour_cubit.dart';
+import 'package:weather_app/features/tour/presentation/widgets/tour_target.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -141,9 +141,21 @@ class _Content extends StatelessWidget {
     void openSettings() => SettingsView.open(context);
     final alerts = context.read<AlertsCubit>();
     // Pull-to-refresh and the refresh button reload the alerts too.
-    Future<void> refresh() {
+    Future<void> refresh() async {
       alerts.refresh();
-      return cubit.refresh();
+      final messenger = ScaffoldMessenger.of(context);
+      final message = context.l10n.refreshFailed;
+      if (await cubit.refresh()) return;
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            behavior: SnackBarBehavior.floating,
+            width: 420,
+            backgroundColor: const Color(0xFF1F2447),
+            content: Text(message, style: const TextStyle(color: Colors.white)),
+          ),
+        );
     }
 
     final wideHeader = WeatherHeader(

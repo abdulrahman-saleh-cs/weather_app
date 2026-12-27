@@ -8,7 +8,6 @@ export 'location/location.dart';
 export 'params/params.dart';
 export 'platform/platform.dart';
 export 'responsive/responsive.dart';
-export 'services/services.dart';
 export 'sky/sky.dart';
 export 'splash/splash.dart';
 export 'theme/theme.dart';

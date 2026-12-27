@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import 'tour_cubit.dart';
+import 'package:weather_app/features/tour/presentation/manager/tour_cubit.dart';
 
 /// Marks a control the tour can point at. It changes nothing on screen.
 class TourTarget extends StatefulWidget {

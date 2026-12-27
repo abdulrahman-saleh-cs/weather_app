@@ -1,6 +1,7 @@
 {
   "@@locale": "ar",
   "appName": "Daycast",
+  "refreshFailed": "تعذّر التحديث. تحقق من اتصالك بالإنترنت.",
   "retry": "إعادة المحاولة",
   "back": "رجوع",
   "cancel": "إلغاء",

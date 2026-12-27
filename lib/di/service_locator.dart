@@ -1,6 +1,6 @@
-import 'package:weather_app/features/tour/data/tour_repository_impl.dart';
-import 'package:weather_app/features/tour/domain/tour_repository.dart';
-import 'package:weather_app/features/tour/presentation/tour_cubit.dart';
+import 'package:weather_app/features/tour/data/repositories/tour_repository_impl.dart';
+import 'package:weather_app/features/tour/domain/repositories/tour_repository.dart';
+import 'package:weather_app/features/tour/presentation/manager/tour_cubit.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';

@@ -1,6 +1,7 @@
+import 'package:weather_app/di/service_locator.dart';
 import 'package:weather_app/core/weather_ui/hover_effect.dart';
-import 'package:weather_app/features/tour/presentation/tour_cubit.dart';
-import 'package:weather_app/features/tour/presentation/tour_host.dart';
+import 'package:weather_app/features/tour/presentation/manager/tour_cubit.dart';
+import 'package:weather_app/features/tour/presentation/widgets/tour_host.dart';
 import 'package:weather_app/features/push/push.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

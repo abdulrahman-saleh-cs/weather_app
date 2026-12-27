@@ -104,6 +104,12 @@ abstract class AppLocalizations {
   /// **'Daycast'**
   String get appName;
 
+  /// No description provided for @refreshFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t refresh. Check your internet connection.'**
+  String get refreshFailed;
+
   /// No description provided for @retry.
   ///
   /// In en, this message translates to:

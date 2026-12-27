@@ -8,7 +8,9 @@ class PushRepositoryImpl implements PushRepository {
 
   PushRepositoryImpl({required this.remote});
 
-  void _log(String message) => debugPrint('[push] $message');
+  void _log(String message) {
+    if (kDebugMode) debugPrint('[push] $message');
+  }
 
   @override
   Future<bool> start() async {

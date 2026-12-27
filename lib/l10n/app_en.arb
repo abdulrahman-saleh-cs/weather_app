@@ -1,6 +1,7 @@
 {
   "@@locale": "en",
   "appName": "Daycast",
+  "refreshFailed": "Couldn't refresh. Check your internet connection.",
   "retry": "Retry",
   "back": "Back",
   "cancel": "Cancel",

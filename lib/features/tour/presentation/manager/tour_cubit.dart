@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../domain/tour_repository.dart';
+import 'package:weather_app/features/tour/domain/repositories/tour_repository.dart';
 
 /// The highlighted controls, in the order they are explained.
 enum TourStep { city, hourly, alerts, settings }

@@ -1,12 +1,12 @@
 {
-    "name": "weather_app",
-    "short_name": "weather_app",
+    "name": "Daycast",
+    "short_name": "Daycast",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#3F6FB5",
     "theme_color": "#3F6FB5",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "description": "A weather app in English and Arabic.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

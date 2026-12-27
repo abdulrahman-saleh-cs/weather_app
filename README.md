@@ -36,6 +36,20 @@ flutter run
 
 To use your own Firebase project, replace `android/app/google-services.json`, turn on Anonymous sign-in, Firestore and Cloud Messaging, and add a `FIREBASE_SERVICE_ACCOUNT` secret in GitHub.
 
+## Build for Windows
+
+You need Visual Studio with "Desktop development with C++".
+
+```bash
+flutter build windows --release
+```
+
+The app is in `build/windows/x64/runner/Release/`. Share the whole folder, not only `Daycast.exe`.
+
+## Signing the Android release
+
+Create a keystore, then add `android/key.properties` with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`. Do not commit either file.
+
 ## Not done yet
 
 - Push notifications don't work on iOS.

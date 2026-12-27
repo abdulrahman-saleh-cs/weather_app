@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:weather_app/core/databases/api/api.dart';
 import 'package:weather_app/core/errors/errors.dart';
 import 'package:weather_app/core/l10n/l10n.dart';
-import 'package:weather_app/core/services/service_locator.dart' as locator;
+import 'package:weather_app/di/service_locator.dart' as locator;
 
 /// Answers every request with [_answer], so nothing goes on the network.
 class _FakeAdapter implements HttpClientAdapter {

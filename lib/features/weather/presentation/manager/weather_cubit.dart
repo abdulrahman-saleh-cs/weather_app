@@ -31,9 +31,10 @@ class WeatherCubit extends Cubit<WeatherState> {
   }
 
   /// Pull-to-refresh: keeps the current screen visible while loading.
-  Future<void> refresh() async {
-    if (_lastParams == null) return;
-    await _load(showError: state is! WeatherSuccess);
+  /// Returns false when no fresh weather could be loaded.
+  Future<bool> refresh() async {
+    if (_lastParams == null) return true;
+    return _load(showError: state is! WeatherSuccess);
   }
 
   /// Automatic refresh (the app comes back to the foreground, or a timer):
@@ -53,15 +54,15 @@ class WeatherCubit extends Cubit<WeatherState> {
     await getWeather(lat: p.lat, lon: p.lon, cityName: p.cityName);
   }
 
-  Future<void> _load({
+  Future<bool> _load({
     required bool showError,
     bool keepSelectedHour = false,
   }) async {
     final id = ++_requestId;
     final result = await _getWeatherUseCase(_lastParams!);
     // A newer request (for example another city) replaced this one.
-    if (isClosed || id != _requestId) return;
-    result.fold(
+    if (isClosed || id != _requestId) return true;
+    return result.fold(
       (failure) {
         if (showError) {
           emit(
@@ -71,6 +72,7 @@ class WeatherCubit extends Cubit<WeatherState> {
             ),
           );
         }
+        return false;
       },
       (weather) {
         final current = state;
@@ -80,7 +82,7 @@ class WeatherCubit extends Cubit<WeatherState> {
         if (fromSavedCopy &&
             current is WeatherSuccess &&
             current.weather.cityName == weather.cityName) {
-          return;
+          return false;
         }
         // A saved copy is not "loaded": the next automatic refresh tries again.
         _lastLoaded = fromSavedCopy ? null : DateTime.now();
@@ -97,6 +99,7 @@ class WeatherCubit extends Cubit<WeatherState> {
             updatedAt: weather.savedAt ?? _lastLoaded,
           ),
         );
+        return !fromSavedCopy;
       },
     );
   }

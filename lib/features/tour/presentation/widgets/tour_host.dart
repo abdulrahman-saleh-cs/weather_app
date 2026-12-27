@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'coach_overlay.dart';
-import 'tour_cubit.dart';
-import 'tour_target.dart';
+import 'package:weather_app/features/tour/presentation/widgets/coach_overlay.dart';
+import 'package:weather_app/features/tour/presentation/manager/tour_cubit.dart';
+import 'package:weather_app/features/tour/presentation/widgets/tour_target.dart';
 
 /// Lays the tour over the home screen, once everything it points at exists.
 class TourHost extends StatefulWidget {

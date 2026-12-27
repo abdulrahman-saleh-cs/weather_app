@@ -12,6 +12,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'Daycast';
 
   @override
+  String get refreshFailed =>
+      'Couldn\'t refresh. Check your internet connection.';
+
+  @override
   String get retry => 'Retry';
 
   @override

@@ -2,7 +2,7 @@ import 'package:weather_app/core/weather_ui/hover_effect.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/l10n/l10n.dart';
-import 'package:weather_app/features/tour/presentation/tour_cubit.dart';
+import 'package:weather_app/features/tour/presentation/manager/tour_cubit.dart';
 
 import 'settings_row.dart';
 import 'settings_section.dart';

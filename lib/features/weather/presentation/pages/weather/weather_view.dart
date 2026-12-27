@@ -1,3 +1,4 @@
+import 'package:weather_app/di/service_locator.dart';
 import 'package:weather_app/features/push/push.dart';
 import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -9,7 +10,6 @@ import 'package:weather_app/features/cities/presentation/manager/country_names_a
 import 'package:weather_app/features/notifications/notifications.dart';
 import 'package:weather_app/features/settings/settings.dart';
 import 'package:weather_app/features/weather/weather.dart';
-import 'package:weather_app/core/services/services.dart';
 
 import 'widgets/auto_refresh.dart';
 import 'widgets/open_tapped_alert.dart';
