@@ -10,6 +10,26 @@ Daycast is a weather app I built with Flutter. It works in English and Arabic.
 
 <img src="docs/screenshots/cities.png" width="200"> <img src="docs/screenshots/alerts.png" width="200"> <img src="docs/screenshots/settings.png" width="200">
 
+## Desktop and web
+
+On a wide screen, Daycast uses a two-column layout with a refresh button and hover effects. With a mouse you delete a city with a button instead of swiping, and Esc goes back.
+
+**Windows**
+
+<img src="docs/screenshots/windows.png" width="700">
+
+<img src="docs/screenshots/windows-cities.png" width="700">
+
+**Web**
+
+<img src="docs/screenshots/web.png" width="700">
+
+To build the web version:
+
+```bash
+flutter build web --release
+```
+
 ## Platforms
 
 - **Android:** main platform, with push notifications
