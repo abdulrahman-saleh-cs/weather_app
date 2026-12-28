@@ -1,3 +1,4 @@
+import 'package:weather_app/core/weather_ui/degrees.dart';
 import 'package:flutter/material.dart';
 import 'package:weather_app/core/theme/theme.dart';
 import 'package:weather_app/core/weather_ui/weather_ui.dart';
@@ -39,7 +40,7 @@ class ForecastDayRow extends StatelessWidget {
         SizedBox(
           width: 34,
           child: Text(
-            '$minTemperature°',
+            degrees(minTemperature),
             textAlign: TextAlign.right,
             style: const TextStyle(fontSize: 15, color: Colors.white60),
           ),
@@ -94,7 +95,7 @@ class ForecastDayRow extends StatelessWidget {
         SizedBox(
           width: 34,
           child: Text(
-            '$maxTemperature°',
+            degrees(maxTemperature),
             style: const TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,

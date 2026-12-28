@@ -1,3 +1,4 @@
+import 'package:weather_app/core/weather_ui/degrees.dart';
 import 'package:weather_app/core/weather_ui/hover_effect.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -58,7 +59,7 @@ class HourlyForecastCard extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: () => onSelected(realIndex),
         child: HourlyItemWidget(
-          temperature: '${unit.fromCelsius(hour.temperature)}°',
+          temperature: degrees(unit.fromCelsius(hour.temperature)),
           condition: hour.conditionAt(),
           isNight: hour.isNight,
           time: position == 0

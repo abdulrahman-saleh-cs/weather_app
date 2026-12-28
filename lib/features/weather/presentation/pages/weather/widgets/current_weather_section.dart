@@ -1,3 +1,4 @@
+import 'package:weather_app/core/weather_ui/degrees.dart';
 import 'package:weather_app/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:weather_app/core/weather_ui/weather_ui.dart';
@@ -48,11 +49,14 @@ class CurrentWeatherSection extends StatelessWidget {
           duration: const Duration(milliseconds: 350),
           curve: Curves.easeOutCubic,
           builder: (_, v, _) => Row(
+            // A temperature reads left to right in Arabic too: -7°.
+            textDirection: TextDirection.ltr,
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 '${v.round()}',
+                textDirection: TextDirection.ltr,
                 style: TextStyle(
                   fontSize: m.tempFontSize,
                   fontWeight: FontWeight.w700,
@@ -87,9 +91,9 @@ class CurrentWeatherSection extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            _Pill(Icons.arrow_upward_rounded, '$maxDegree°', Accent.amber),
+            _Pill(Icons.arrow_upward_rounded, degrees(maxDegree), Accent.amber),
             const SizedBox(width: 8),
-            _Pill(Icons.arrow_downward_rounded, '$minDegree°', Accent.ice),
+            _Pill(Icons.arrow_downward_rounded, degrees(minDegree), Accent.ice),
           ],
         ),
       ],

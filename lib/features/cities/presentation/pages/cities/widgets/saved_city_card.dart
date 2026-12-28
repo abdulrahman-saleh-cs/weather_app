@@ -1,3 +1,4 @@
+import 'package:weather_app/core/weather_ui/degrees.dart';
 import 'package:weather_app/core/weather_ui/hover_effect.dart';
 import 'package:weather_app/features/cities/presentation/manager/country_names_ar.dart';
 import '../../../manager/manager.dart';
@@ -202,7 +203,7 @@ class _Reading extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                w == null ? '--°' : '${unit.fromCelsius(w.temperature)}°',
+                w == null ? '--°' : degrees(unit.fromCelsius(w.temperature)),
                 style: const TextStyle(
                   fontSize: 40,
                   fontWeight: FontWeight.w600,

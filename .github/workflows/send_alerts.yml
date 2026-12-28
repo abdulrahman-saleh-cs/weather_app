@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  actions: write # for the step that keeps the schedule on
 
 # Never two runs at the same time: they could send the same alert twice.
 concurrency:
@@ -19,6 +20,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # GitHub switches off schedules in a public repository after 60 days
+      # without activity. Enabling the workflow again restarts that count.
+      - name: Keep the schedule on
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/send_alerts.yml/enable"
+
       - name: Checkout repository
         uses: actions/checkout@v5
 
