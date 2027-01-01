@@ -6,7 +6,6 @@ import 'hourly_forecast_entity.dart';
 class WeatherEntity extends Equatable {
   final String cityName;
   final double temperature;
-  final String condition;
   final double tempMax;
   final double tempMin;
   final int humidity;
@@ -25,7 +24,6 @@ class WeatherEntity extends Equatable {
   const WeatherEntity({
     required this.cityName,
     required this.temperature,
-    required this.condition,
     required this.tempMax,
     required this.tempMin,
     required this.humidity,
@@ -43,7 +41,6 @@ class WeatherEntity extends Equatable {
   List<Object?> get props => [
     cityName,
     temperature,
-    condition,
     tempMax,
     tempMin,
     humidity,

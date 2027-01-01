@@ -9,12 +9,6 @@ class ServerException implements Exception {
   ServerException(this.errorModel);
 }
 
-/// Exception thrown when a local caching error occurs.
-class CacheException implements Exception {
-  final String errorMessage;
-  CacheException({required this.errorMessage});
-}
-
 class BadCertificateException extends ServerException {
   BadCertificateException(super.errorModel);
 }

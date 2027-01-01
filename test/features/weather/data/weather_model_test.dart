@@ -9,7 +9,7 @@ void main() {
 
     expect(weather.cityName, 'Tripoli');
     expect(weather.temperature, 12.5);
-    expect(weather.condition, 'Rain');
+    expect(weather.weatherCode, 61);
     expect(weather.tempMax, 18.6);
     expect(weather.tempMin, 8.4);
     expect(weather.humidity, 60);

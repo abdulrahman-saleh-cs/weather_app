@@ -28,13 +28,6 @@ class _Remote implements WeatherRemoteDataSource {
     if (error != null) throw error!;
     return weatherJson();
   }
-
-  @override
-  Future<WeatherModel> getWeather({
-    required double lat,
-    required double lon,
-    required String cityName,
-  }) => throw UnimplementedError();
 }
 
 class _Local implements WeatherLocalDataSource {
