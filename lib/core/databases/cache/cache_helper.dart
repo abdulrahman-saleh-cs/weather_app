@@ -31,7 +31,4 @@ class CacheHelper {
 
   /// Removes the data associated with the given [key].
   Future<bool> removeData({required String key}) => _prefs.remove(key);
-
-  /// Clears all data from the cache.
-  Future<bool> clearData() => _prefs.clear();
 }

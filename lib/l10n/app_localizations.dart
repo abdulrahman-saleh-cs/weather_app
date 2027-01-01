@@ -302,12 +302,6 @@ abstract class AppLocalizations {
   /// **'Current location'**
   String get currentLocation;
 
-  /// No description provided for @currentCity.
-  ///
-  /// In en, this message translates to:
-  /// **'Current city'**
-  String get currentCity;
-
   /// No description provided for @nextForecast.
   ///
   /// In en, this message translates to:
@@ -439,18 +433,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All clear'**
   String get alertsAllClear;
-
-  /// No description provided for @alertsNoneFor.
-  ///
-  /// In en, this message translates to:
-  /// **'No alerts for {city} in the next two days.'**
-  String alertsNoneFor(String city);
-
-  /// No description provided for @alertsPlanAround.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{One thing to plan around in {city} over the next two days.} other{{count} things to plan around in {city} over the next two days.}}'**
-  String alertsPlanAround(int count, String city);
 
   /// No description provided for @basedOnForecast.
   ///

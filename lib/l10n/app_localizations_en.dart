@@ -112,9 +112,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get currentLocation => 'Current location';
 
   @override
-  String get currentCity => 'Current city';
-
-  @override
   String get nextForecast => 'Next Forecast';
 
   @override
@@ -181,22 +178,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alertsAllClear => 'All clear';
-
-  @override
-  String alertsNoneFor(String city) {
-    return 'No alerts for $city in the next two days.';
-  }
-
-  @override
-  String alertsPlanAround(int count, String city) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count things to plan around in $city over the next two days.',
-      one: 'One thing to plan around in $city over the next two days.',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get basedOnForecast => 'Based on the forecast, not official warnings.';

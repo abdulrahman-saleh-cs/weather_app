@@ -34,7 +34,6 @@
   "errorTimeout": "The connection timed out",
   "errorUnexpected": "An unexpected error occurred",
   "currentLocation": "Current location",
-  "currentCity": "Current city",
   "nextForecast": "Next Forecast",
   "humidity": "Humidity",
   "wind": "Wind",
@@ -67,25 +66,6 @@
     }
   },
   "alertsAllClear": "All clear",
-  "alertsNoneFor": "No alerts for {city} in the next two days.",
-  "@alertsNoneFor": {
-    "placeholders": {
-      "city": {
-        "type": "String"
-      }
-    }
-  },
-  "alertsPlanAround": "{count, plural, =1{One thing to plan around in {city} over the next two days.} other{{count} things to plan around in {city} over the next two days.}}",
-  "@alertsPlanAround": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "city": {
-        "type": "String"
-      }
-    }
-  },
   "basedOnForecast": "Based on the forecast, not official warnings.",
   "severityNotice": "Good to know",
   "severityCaution": "Be careful",

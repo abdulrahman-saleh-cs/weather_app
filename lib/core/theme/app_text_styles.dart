@@ -32,10 +32,4 @@ class AppTextStyles {
     fontSize: 14,
     fontWeight: FontWeight.w700,
   );
-
-  static TextStyle bodyMediumMuted = TextStyle(
-    color: AppColors.white.withValues(alpha: 0.5),
-    fontSize: 18,
-    fontWeight: FontWeight.w400,
-  );
 }
