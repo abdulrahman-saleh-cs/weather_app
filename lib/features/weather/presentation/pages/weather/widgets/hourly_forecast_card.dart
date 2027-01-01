@@ -1,5 +1,6 @@
 import 'package:weather_app/core/weather_ui/degrees.dart';
 import 'package:weather_app/core/weather_ui/hover_effect.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:weather_app/core/core.dart';
@@ -76,92 +77,162 @@ class HourlyForecastCard extends StatelessWidget {
     );
 
     return WeatherDataCard(
-      child: Column(
-        spacing: AppDimensions.p10,
-        children: [
-          _HourlyHeader(date: cityNow),
-          if (slots == null)
-            _ScrollableHours(
-              itemCount: indexes.length,
-              itemBuilder: (position) =>
-                  _tile(context, indexes, position, unit),
-            )
-          else
-            _SpreadHours(
-              slots: slots,
-              itemCount: indexes.length,
-              itemBuilder: (position) =>
-                  _tile(context, indexes, position, unit, width: null),
-            ),
-        ],
+      child: _ScrollableHours(
+        date: cityNow,
+        slots: slots,
+        itemCount: indexes.length,
+        itemBuilder: (position) => _tile(
+          context,
+          indexes,
+          position,
+          unit,
+          width: slots == null ? 66 : null,
+        ),
       ),
     );
   }
 }
 
 class _HourlyHeader extends StatelessWidget {
-  const _HourlyHeader({required this.date});
+  const _HourlyHeader({required this.date, this.arrows});
 
   final DateTime date;
+  final Widget? arrows;
 
   @override
   Widget build(BuildContext context) => Row(
-    mainAxisAlignment: MainAxisAlignment.spaceBetween,
     children: [
       Text(context.l10n.today, style: AppTextStyles.titleLarge),
+      const Spacer(),
       Text(
         formatDate(context, 'MMM d', date),
         style: AppTextStyles.bodyMedium,
       ),
+      ?arrows,
     ],
   );
 }
 
-/// Mobile: horizontally scrolling list.
-class _ScrollableHours extends StatelessWidget {
-  const _ScrollableHours({required this.itemCount, required this.itemBuilder});
-  final int itemCount;
-  final Widget Function(int position) itemBuilder;
-
-  @override
-  Widget build(BuildContext context) => SizedBox(
-    height: HourlyForecastCard._listHeight,
-    child: ListView.separated(
-      clipBehavior: Clip.none,
-      scrollDirection: Axis.horizontal,
-      itemCount: itemCount,
-      separatorBuilder: (_, _) => const SizedBox(width: 8),
-      itemBuilder: (_, position) => itemBuilder(position),
-    ),
-  );
-}
-
-/// Tablet / desktop: a fixed number of equal slots filling the card.
-/// Unused slots stay empty so tiles keep the same width late in the day.
-class _SpreadHours extends StatelessWidget {
-  const _SpreadHours({
+/// The header and the horizontally scrolling list of hours.
+///
+/// Phones use narrow tiles. Tablet and desktop ([slots] is set) fit [slots]
+/// tiles in the card and show two arrows in the header to reach the rest.
+class _ScrollableHours extends StatefulWidget {
+  const _ScrollableHours({
+    required this.date,
     required this.slots,
     required this.itemCount,
     required this.itemBuilder,
   });
-  final int slots;
+
+  final DateTime date;
+  final int? slots;
   final int itemCount;
   final Widget Function(int position) itemBuilder;
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-    height: HourlyForecastCard._listHeight,
-    child: Row(
-      spacing: 8,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (var position = 0; position < slots; position++)
-          Expanded(
-            child: position < itemCount
-                ? itemBuilder(position)
-                : const SizedBox.shrink(),
-          ),
-      ],
-    ),
+  State<_ScrollableHours> createState() => _ScrollableHoursState();
+}
+
+class _ScrollableHoursState extends State<_ScrollableHours> {
+  static const double _gap = 8;
+
+  /// Room around the tiles, so the selected one (moved up a little) and the
+  /// hovered one (a little bigger) are not cut off.
+  static const _edge = EdgeInsets.symmetric(horizontal: 2, vertical: 8);
+
+  final _controller = ScrollController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  /// Moves one full page of tiles: [direction] is 1 (later) or -1 (earlier).
+  void _page(int direction) {
+    final position = _controller.position;
+    final step = position.viewportDimension - _edge.horizontal + _gap;
+    _controller.animateTo(
+      (position.pixels + step * direction).clamp(0, position.maxScrollExtent),
+      duration: const Duration(milliseconds: 350),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  Widget _arrow(IconData icon, int direction, bool enabled) => IconButton(
+    onPressed: enabled ? () => _page(direction) : null,
+    icon: Icon(icon, size: 16),
+    color: Colors.white,
+    disabledColor: Colors.white30,
+    visualDensity: VisualDensity.compact,
+    padding: EdgeInsets.zero,
+    constraints: const BoxConstraints.tightFor(width: 28, height: 28),
   );
+
+  Widget _arrows() => ListenableBuilder(
+    listenable: _controller,
+    builder: (context, _) {
+      final position = _controller.hasClients ? _controller.position : null;
+      final atStart = position == null || position.pixels <= 0;
+      final atEnd =
+          position != null && position.pixels >= position.maxScrollExtent;
+
+      return Padding(
+        padding: const EdgeInsetsDirectional.only(start: 12),
+        child: Row(
+          spacing: 4,
+          children: [
+            _arrow(Icons.arrow_back_ios_new, -1, !atStart),
+            _arrow(Icons.arrow_forward_ios, 1, !atEnd),
+          ],
+        ),
+      );
+    },
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final slots = widget.slots;
+    final wide = slots != null;
+
+    return Column(
+      children: [
+        _HourlyHeader(date: widget.date, arrows: wide ? _arrows() : null),
+        SizedBox(
+          height: HourlyForecastCard._listHeight + _edge.vertical,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final tileWidth = wide
+                  ? (constraints.maxWidth -
+                            _edge.horizontal -
+                            _gap * (slots - 1)) /
+                        slots
+                  : null;
+
+              // A mouse cannot drag a list by default, so it is allowed here.
+              return ScrollConfiguration(
+                behavior: ScrollConfiguration.of(
+                  context,
+                ).copyWith(dragDevices: PointerDeviceKind.values.toSet()),
+                child: ListView.separated(
+                  controller: _controller,
+                  // Wide screens: tiles must not draw over the next column.
+                  clipBehavior: wide ? Clip.hardEdge : Clip.none,
+                  padding: _edge,
+                  scrollDirection: Axis.horizontal,
+                  itemCount: widget.itemCount,
+                  separatorBuilder: (_, _) => const SizedBox(width: _gap),
+                  itemBuilder: (_, position) => SizedBox(
+                    width: tileWidth,
+                    child: widget.itemBuilder(position),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
 }
