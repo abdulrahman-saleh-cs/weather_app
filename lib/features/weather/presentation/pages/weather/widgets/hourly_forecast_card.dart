@@ -30,16 +30,11 @@ class HourlyForecastCard extends StatelessWidget {
   final DateTime cityNow;
   static const double _listHeight = 150;
 
-  int _hourOf(HourlyForecastEntity h) => int.parse(h.time.split(':').first);
-
-  /// Indexes (into [hours]) of the current hour and every hour after it.
+  /// Indexes (into [hours]) of the current hour and the 23 hours after it.
+  /// [hours] starts at midnight today and continues into tomorrow.
   List<int> get _upcomingIndexes {
-    final nowHour = cityNow.hour;
-    final indexes = [
-      for (var i = 0; i < hours.length; i++)
-        if (_hourOf(hours[i]) >= nowHour) i,
-    ];
-    return indexes.isEmpty ? List.generate(hours.length, (i) => i) : indexes;
+    final start = cityNow.hour < hours.length ? cityNow.hour : 0;
+    return [for (var i = start; i < hours.length && i < start + 24; i++) i];
   }
 
   /// One tappable hour. [position] is its place in the visible list.
@@ -115,7 +110,7 @@ class _HourlyHeader extends StatelessWidget {
     children: [
       Text(context.l10n.today, style: AppTextStyles.titleLarge),
       Text(
-        formatDate(context, 'MMM, d', date),
+        formatDate(context, 'MMM d', date),
         style: AppTextStyles.bodyMedium,
       ),
     ],

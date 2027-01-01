@@ -18,7 +18,7 @@ void main() {
     expect(weather.isDay, isTrue);
     expect(weather.utcOffsetSeconds, 7200);
     expect(weather.savedAt, isNull);
-    expect(weather.hourlyForecast, hasLength(24));
+    expect(weather.hourlyForecast, hasLength(48));
     expect(weather.dailyForecast, hasLength(2));
     expect(weather.dailyForecast.first.maxTemp, 19);
     expect(weather.dailyForecast.first.minTemp, 8);
@@ -36,6 +36,8 @@ void main() {
     expect(hours[7].isDay, isTrue);
     expect(hours[8].temperature, 10);
     expect(hours[8].weatherCode, 0);
+    // The same hour tomorrow keeps its forecast.
+    expect(hours[31].temperature, 10);
   });
 
   test('a missing chance of rain does not break the parsing', () {

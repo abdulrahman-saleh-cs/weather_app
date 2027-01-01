@@ -71,11 +71,15 @@ class WeatherModel extends WeatherEntity {
       current['time'].toString().split('T').last.split(':').first,
     );
 
-    return List.generate(24, (i) {
+    // Today and tomorrow, so there are always 24 hours ahead of "now".
+    final count = times.length < 48 ? times.length : 48;
+
+    return List.generate(count, (i) {
       final time = times[i].toString().split('T').last;
       // The slot of the current hour uses the live reading, which is newer
       // than the hourly forecast (they can disagree around sunrise and sunset).
-      final isNow = int.tryParse(time.split(':').first) == nowHour;
+      // The list starts at midnight today, so today's index equals the hour.
+      final isNow = i == nowHour;
       final temp = (isNow ? current['temperature_2m'] : temps[i]) as num;
       final code = (isNow ? current['weather_code'] : codes[i]) as int;
       final day = (isNow ? current['is_day'] : isDay[i]) == 1;
