@@ -39,13 +39,10 @@ class _SwipeToDeleteState extends State<SwipeToDelete>
     damping: 28,
   );
 
-  late final AnimationController _slide = AnimationController.unbounded(
-    vsync: this,
-  );
-  late final AnimationController _exit = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 520),
-  );
+  // Created in initState: a row removed before it ever used them must not
+  // create them for the first time inside dispose.
+  late final AnimationController _slide;
+  late final AnimationController _exit;
 
   late final Animation<double> _fade = Tween<double>(
     begin: 1,
@@ -69,6 +66,16 @@ class _SwipeToDeleteState extends State<SwipeToDelete>
 
   double get _commitDistance =>
       math.max(_revealWidth * 1.4, _cardWidth * _commitFraction);
+
+  @override
+  void initState() {
+    super.initState();
+    _slide = AnimationController.unbounded(vsync: this);
+    _exit = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 520),
+    );
+  }
 
   @override
   void dispose() {
