@@ -13,6 +13,11 @@ class LocationRepositoryImpl implements LocationRepository {
   /// answers, so this is what keeps the app from waiting forever.
   static const _timeout = Duration(seconds: 8);
 
+  /// Web only: how long to wait for an answer to the browser's question. It
+  /// can be ignored or closed, and the home screen waits for this step. A
+  /// phone's dialog has to be answered, so there is no limit there.
+  static const _webAnswerTimeout = Duration(seconds: 15);
+
   /// How long to wait for the city name. It is only a label, so the app does
   /// not wait long for it.
   static const _nameTimeout = Duration(seconds: 4);
@@ -71,7 +76,10 @@ class LocationRepositoryImpl implements LocationRepository {
       var permission = await service.checkPermission();
       _log('permission: $permission (ask: $ask)');
       if (permission == DevicePermission.denied && ask) {
-        permission = await service.requestPermission();
+        final answer = service.requestPermission();
+        permission = await (kIsWeb
+            ? answer.timeout(_webAnswerTimeout)
+            : answer);
         _log('permission after asking: $permission');
       }
       switch (permission) {
