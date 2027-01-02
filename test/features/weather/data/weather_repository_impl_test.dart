@@ -65,7 +65,7 @@ final _savedAt = DateTime(2026, 12, 1, 6);
 WeatherSnapshot _snapshot() =>
     WeatherSnapshot(json: weatherJson(), savedAt: _savedAt);
 
-ServerException _serverError() => BadResponseException(
+ServerException _serverError() => ServerException(
   ErrorModel(status: 400, errorMessage: 'Latitude out of range'),
 );
 

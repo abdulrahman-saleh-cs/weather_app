@@ -10,111 +10,35 @@ class ServerException implements Exception {
   ServerException(this.errorModel);
 }
 
-class BadCertificateException extends ServerException {
-  BadCertificateException(super.errorModel);
-}
+/// Turns a DioException into a [ServerException] with a message and a type.
+Never handleDioException(DioException e) {
+  final (message, type) = switch (e.type) {
+    DioExceptionType.connectionError => (
+      'No internet connection',
+      FailureType.noInternet,
+    ),
+    DioExceptionType.connectionTimeout => (
+      'Connection timeout',
+      FailureType.timeout,
+    ),
+    DioExceptionType.receiveTimeout => ('Receive timeout', FailureType.timeout),
+    DioExceptionType.sendTimeout => ('Send timeout', FailureType.timeout),
+    DioExceptionType.badCertificate => ('Bad certificate', FailureType.server),
+    DioExceptionType.cancel => ('Request cancelled', FailureType.server),
+    DioExceptionType.badResponse => ('Server error', FailureType.server),
+    DioExceptionType.unknown || DioExceptionType.transformTimeout => (
+      'Something went wrong',
+      FailureType.unexpected,
+    ),
+  };
 
-class ConnectionTimeoutException extends ServerException {
-  ConnectionTimeoutException(super.errorModel);
-}
-
-class BadResponseException extends ServerException {
-  BadResponseException(super.errorModel);
-}
-
-class ReceiveTimeoutException extends ServerException {
-  ReceiveTimeoutException(super.errorModel);
-}
-
-class ConnectionErrorException extends ServerException {
-  ConnectionErrorException(super.errorModel);
-}
-
-class SendTimeoutException extends ServerException {
-  SendTimeoutException(super.errorModel);
-}
-
-class UnauthorizedException extends ServerException {
-  UnauthorizedException(super.errorModel);
-}
-
-class ForbiddenException extends ServerException {
-  ForbiddenException(super.errorModel);
-}
-
-class NotFoundException extends ServerException {
-  NotFoundException(super.errorModel);
-}
-
-class ConflictException extends ServerException {
-  ConflictException(super.errorModel);
-}
-
-class CancelException extends ServerException {
-  CancelException(super.errorModel);
-}
-
-class UnknownException extends ServerException {
-  UnknownException(super.errorModel);
-}
-
-/// Dispatches DioExceptions to specific custom exception classes.
-void handleDioException(DioException e) {
-  switch (e.type) {
-    case DioExceptionType.connectionError:
-      throw ConnectionErrorException(_handleError(e, "No internet connection", type: FailureType.noInternet));
-    case DioExceptionType.badCertificate:
-      throw BadCertificateException(_handleError(e, "Bad certificate"));
-    case DioExceptionType.connectionTimeout:
-      throw ConnectionTimeoutException(_handleError(e, "Connection timeout", type: FailureType.timeout));
-    case DioExceptionType.receiveTimeout:
-      throw ReceiveTimeoutException(_handleError(e, "Receive timeout", type: FailureType.timeout));
-    case DioExceptionType.sendTimeout:
-      throw SendTimeoutException(_handleError(e, "Send timeout", type: FailureType.timeout));
-    case DioExceptionType.cancel:
-      throw CancelException(_handleError(e, "Request cancelled"));
-    case DioExceptionType.badResponse:
-      _handleBadResponse(e);
-      break;
-    case DioExceptionType.unknown:
-    case DioExceptionType.transformTimeout:
-      throw UnknownException(_handleError(e, "Something went wrong", type: FailureType.unexpected));
-  }
-}
-
-/// Creates an ErrorModel from a DioException, with or without a response.
-///
-/// [defaultMsg] is used instead of Dio's own long message. [type] decides which
-/// translation is shown (see `localizedError`).
-ErrorModel _handleError(
-  DioException e,
-  String defaultMsg, {
-  FailureType type = FailureType.server,
-}) {
-  return ErrorModel.fromResponse(
-    e.response?.data,
-    status: e.response?.statusCode ?? 500,
-    fallbackMessage: defaultMsg,
-    type: type,
+  // The server's own reason replaces [message] when the answer has one.
+  throw ServerException(
+    ErrorModel.fromResponse(
+      e.response?.data,
+      status: e.response?.statusCode ?? 500,
+      fallbackMessage: message,
+      type: type,
+    ),
   );
-}
-
-void _handleBadResponse(DioException e) {
-  final model = _handleError(e, "Server error");
-  switch (e.response?.statusCode) {
-    case 400:
-      throw BadResponseException(model);
-    case 401:
-      throw UnauthorizedException(model);
-    case 403:
-      throw ForbiddenException(model);
-    case 404:
-      throw NotFoundException(model);
-    case 409:
-      throw ConflictException(model);
-    case 504:
-      throw BadResponseException(model);
-    default:
-      throw UnknownException(model);
-  }
 }

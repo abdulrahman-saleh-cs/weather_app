@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // One record per phone. A phone can only touch its own record.
+    match /devices/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(
+             ['token', 'language', 'temperatureUnit', 'windUnit',
+              'enabled', 'cities', 'platform', 'updatedAt'])
+        && request.resource.data.cities.size() <= 20;
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+             ['token', 'language', 'temperatureUnit', 'windUnit',
+              'enabled', 'cities', 'platform', 'updatedAt'])
+        && request.resource.data.cities.size() <= 20;
+    }
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -73,17 +73,17 @@ void main() {
   });
 
   test('a timeout ends in the translated timeout message', () async {
-    final cases = {
-      DioExceptionType.connectionTimeout: isA<ConnectionTimeoutException>(),
-      DioExceptionType.receiveTimeout: isA<ReceiveTimeoutException>(),
-      DioExceptionType.sendTimeout: isA<SendTimeoutException>(),
-    };
+    const types = [
+      DioExceptionType.connectionTimeout,
+      DioExceptionType.receiveTimeout,
+      DioExceptionType.sendTimeout,
+    ];
 
-    for (final MapEntry(key: type, value: matcher) in cases.entries) {
+    for (final type in types) {
       final error = await _errorOf(_failingWith(type));
       final message = error.errorModel.errorMessage;
 
-      expect(error, matcher);
+      expect(error.errorModel.type, FailureType.timeout);
       expect(localizedError(english, error.errorModel.type, message), english.errorTimeout);
       expect(localizedError(arabic, error.errorModel.type, message), arabic.errorTimeout);
     }
@@ -94,7 +94,7 @@ void main() {
       _failingWith(DioExceptionType.connectionError),
     );
 
-    expect(error, isA<ConnectionErrorException>());
+    expect(error.errorModel.type, FailureType.noInternet);
     expect(
       localizedError(
         arabic,
@@ -114,7 +114,6 @@ void main() {
       ),
     );
 
-    expect(error, isA<BadResponseException>());
     expect(error.errorModel.status, 400);
     expect(error.errorModel.errorMessage, 'Latitude out of range');
   });
@@ -124,7 +123,6 @@ void main() {
       _answering(502, '<html>Bad gateway</html>', 'text/html'),
     );
 
-    expect(error, isA<UnknownException>());
     expect(error.errorModel.status, 502);
     expect(error.errorModel.errorMessage, 'Server error');
   });

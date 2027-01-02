@@ -16,7 +16,7 @@ class CacheHelper {
   String? getString({required String key}) => _prefs.getString(key);
 
   /// Saves [value] associated with [key] to local storage.
-  /// Supports bool, String, int, double, and List<String>.
+  /// Supports bool, String, int, double, and `List<String>`.
   Future<bool> saveData({required String key, required Object value}) async {
     if (value is bool) return _prefs.setBool(key, value);
     if (value is String) return _prefs.setString(key, value);
