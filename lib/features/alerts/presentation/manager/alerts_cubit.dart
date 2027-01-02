@@ -62,6 +62,7 @@ class AlertsCubit extends Cubit<AlertsState> {
             state.copyWith(
               status: AlertsStatus.failed,
               errMessage: failure.errMessage,
+              errorType: failure.type,
             ),
           );
         }

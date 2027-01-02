@@ -2,6 +2,7 @@ library;
 
 import 'package:dio/dio.dart';
 import 'error_model.dart';
+import 'failure.dart';
 
 /// Exception thrown when a server-side error occurs.
 class ServerException implements Exception {
@@ -61,15 +62,15 @@ class UnknownException extends ServerException {
 void handleDioException(DioException e) {
   switch (e.type) {
     case DioExceptionType.connectionError:
-      throw ConnectionErrorException(_handleError(e, "No internet connection"));
+      throw ConnectionErrorException(_handleError(e, "No internet connection", type: FailureType.noInternet));
     case DioExceptionType.badCertificate:
       throw BadCertificateException(_handleError(e, "Bad certificate"));
     case DioExceptionType.connectionTimeout:
-      throw ConnectionTimeoutException(_handleError(e, "Connection timeout"));
+      throw ConnectionTimeoutException(_handleError(e, "Connection timeout", type: FailureType.timeout));
     case DioExceptionType.receiveTimeout:
-      throw ReceiveTimeoutException(_handleError(e, "Receive timeout"));
+      throw ReceiveTimeoutException(_handleError(e, "Receive timeout", type: FailureType.timeout));
     case DioExceptionType.sendTimeout:
-      throw SendTimeoutException(_handleError(e, "Send timeout"));
+      throw SendTimeoutException(_handleError(e, "Send timeout", type: FailureType.timeout));
     case DioExceptionType.cancel:
       throw CancelException(_handleError(e, "Request cancelled"));
     case DioExceptionType.badResponse:
@@ -77,19 +78,24 @@ void handleDioException(DioException e) {
       break;
     case DioExceptionType.unknown:
     case DioExceptionType.transformTimeout:
-      throw UnknownException(_handleError(e, "Something went wrong"));
+      throw UnknownException(_handleError(e, "Something went wrong", type: FailureType.unexpected));
   }
 }
 
 /// Creates an ErrorModel from a DioException, with or without a response.
 ///
-/// [defaultMsg] is used instead of Dio's own long message, because these short
-/// texts are the ones that get translated (see `localizedError`).
-ErrorModel _handleError(DioException e, String defaultMsg) {
+/// [defaultMsg] is used instead of Dio's own long message. [type] decides which
+/// translation is shown (see `localizedError`).
+ErrorModel _handleError(
+  DioException e,
+  String defaultMsg, {
+  FailureType type = FailureType.server,
+}) {
   return ErrorModel.fromResponse(
     e.response?.data,
     status: e.response?.statusCode ?? 500,
     fallbackMessage: defaultMsg,
+    type: type,
   );
 }
 

@@ -171,6 +171,7 @@ class CitiesCubit extends Cubit<CitiesState> {
             results: const [],
             searchStatus: SearchStatus.failure,
             errorMessage: failure.errMessage,
+            errorType: failure.type,
           ),
         ),
         (cities) => emit(

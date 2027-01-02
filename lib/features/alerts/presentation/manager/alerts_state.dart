@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:weather_app/core/errors/failure.dart';
 import 'package:weather_app/features/alerts/domain/entities/entities.dart';
 
 enum AlertsStatus { loading, ready, failed }
@@ -10,6 +11,7 @@ class AlertsState extends Equatable {
     this.alerts = const [],
     this.utcOffsetSeconds = 0,
     this.errMessage = '',
+    this.errorType = FailureType.unexpected,
   });
 
   final AlertsStatus status;
@@ -17,6 +19,7 @@ class AlertsState extends Equatable {
   final List<AlertEntity> alerts;
   final int utcOffsetSeconds;
   final String errMessage;
+  final FailureType errorType;
 
   /// Current date and time in the alerts' city (not on the phone).
   DateTime get cityNow =>
@@ -31,13 +34,18 @@ class AlertsState extends Equatable {
     ];
   }
 
-  AlertsState copyWith({AlertsStatus? status, String? errMessage}) =>
+  AlertsState copyWith({
+    AlertsStatus? status,
+    String? errMessage,
+    FailureType? errorType,
+  }) =>
       AlertsState(
         status: status ?? this.status,
         cityName: cityName,
         alerts: alerts,
         utcOffsetSeconds: utcOffsetSeconds,
         errMessage: errMessage ?? this.errMessage,
+        errorType: errorType ?? this.errorType,
       );
 
   @override
@@ -47,5 +55,6 @@ class AlertsState extends Equatable {
     alerts,
     utcOffsetSeconds,
     errMessage,
+    errorType,
   ];
 }

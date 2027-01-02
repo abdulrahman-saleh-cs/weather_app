@@ -13,7 +13,7 @@ class SettingsRepositoryImpl implements SettingsRepository {
     required this.appInfoDataSource,
   });
 
-  static const _cacheFailure = Failure(
+  static const _cacheFailure = Failure(type: FailureType.unexpected,
     errMessage: 'Could not access saved settings',
     code: 'cache',
   );
@@ -76,7 +76,7 @@ class SettingsRepositoryImpl implements SettingsRepository {
     }
   }
 
-  static const _versionFailure = Failure(
+  static const _versionFailure = Failure(type: FailureType.unexpected,
     errMessage: 'Could not read the app version',
     code: 'app_info',
   );

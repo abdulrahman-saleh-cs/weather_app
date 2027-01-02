@@ -68,6 +68,7 @@ class WeatherCubit extends Cubit<WeatherState> {
           emit(
             WeatherFailure(
               failure.errMessage,
+              type: failure.type,
               cityName: _lastParams?.cityName ?? '',
             ),
           );

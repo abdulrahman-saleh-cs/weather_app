@@ -30,7 +30,13 @@ class SearchResultsList extends StatelessWidget {
           case SearchStatus.loading:
             return const Center(child: OrbitingSunLoader());
           case SearchStatus.failure:
-            return _Message(localizedError(context.l10n, state.errorMessage));
+            return _Message(
+              localizedError(
+                context.l10n,
+                state.errorType,
+                state.errorMessage,
+              ),
+            );
           case SearchStatus.success:
             if (state.results.isEmpty) {
               return _Message(context.l10n.noCitiesFound);

@@ -37,7 +37,11 @@ class NotificationsForecastBanner extends StatelessWidget {
                   Expanded(
                     child: Text(
                       context.l10n.forecastCheckFailed(
-                        localizedError(context.l10n, state.errMessage),
+                        localizedError(
+                          context.l10n,
+                          state.errorType,
+                          state.errMessage,
+                        ),
                       ),
                       style: const TextStyle(
                         fontSize: 13,

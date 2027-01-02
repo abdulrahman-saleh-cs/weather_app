@@ -9,7 +9,7 @@ class NotificationRepositoryImpl implements NotificationRepository {
 
   NotificationRepositoryImpl({required this.localDataSource});
 
-  static const _cacheFailure = Failure(
+  static const _cacheFailure = Failure(type: FailureType.unexpected,
     errMessage: 'Could not access saved notifications',
     code: 'cache',
   );

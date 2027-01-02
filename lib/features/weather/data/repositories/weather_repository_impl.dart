@@ -24,7 +24,7 @@ class WeatherRepositoryImpl implements WeatherRepository {
     if (!await networkInfo.isConnected) {
       return await _saved(lat, lon, cityName) ??
           const Left<Failure, WeatherEntity>(
-            Failure(errMessage: 'No internet connection', code: '0'),
+            Failure(type: FailureType.noInternet,errMessage: 'No internet connection', code: '0'),
           );
     }
     try {
@@ -35,7 +35,7 @@ class WeatherRepositoryImpl implements WeatherRepository {
     } on ServerException catch (e) {
       return await _saved(lat, lon, cityName) ??
           Left<Failure, WeatherEntity>(
-            Failure(
+            Failure(type: e.errorModel.type,
               errMessage: e.errorModel.errorMessage,
               code: e.errorModel.status.toString(),
             ),
@@ -43,7 +43,7 @@ class WeatherRepositoryImpl implements WeatherRepository {
     } catch (e) {
       return await _saved(lat, lon, cityName) ??
           const Left<Failure, WeatherEntity>(
-            Failure(errMessage: 'An unexpected error occurred', code: '500'),
+            Failure(type: FailureType.unexpected,errMessage: 'An unexpected error occurred', code: '500'),
           );
     }
   }

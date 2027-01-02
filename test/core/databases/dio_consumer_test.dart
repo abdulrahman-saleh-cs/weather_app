@@ -84,8 +84,8 @@ void main() {
       final message = error.errorModel.errorMessage;
 
       expect(error, matcher);
-      expect(localizedError(english, message), english.errorTimeout);
-      expect(localizedError(arabic, message), arabic.errorTimeout);
+      expect(localizedError(english, error.errorModel.type, message), english.errorTimeout);
+      expect(localizedError(arabic, error.errorModel.type, message), arabic.errorTimeout);
     }
   });
 
@@ -96,7 +96,11 @@ void main() {
 
     expect(error, isA<ConnectionErrorException>());
     expect(
-      localizedError(arabic, error.errorModel.errorMessage),
+      localizedError(
+        arabic,
+        error.errorModel.type,
+        error.errorModel.errorMessage,
+      ),
       arabic.errorNoInternet,
     );
   });

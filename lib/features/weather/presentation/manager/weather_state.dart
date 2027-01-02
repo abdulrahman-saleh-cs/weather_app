@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:weather_app/core/errors/failure.dart';
 import 'package:weather_app/features/weather/domain/entities/entities.dart';
 
 abstract class WeatherState extends Equatable {
@@ -40,11 +41,16 @@ class WeatherSuccess extends WeatherState {
 
 class WeatherFailure extends WeatherState {
   final String errMessage;
+  final FailureType type;
 
   /// The city that could not be loaded.
   final String cityName;
-  const WeatherFailure(this.errMessage, {this.cityName = ''});
+  const WeatherFailure(
+    this.errMessage, {
+    this.type = FailureType.unexpected,
+    this.cityName = '',
+  });
 
   @override
-  List<Object?> get props => [errMessage, cityName];
+  List<Object?> get props => [errMessage, type, cityName];
 }

@@ -31,7 +31,7 @@ class GetAlerts {
           );
         } catch (_) {
           return const Left(
-            Failure(errMessage: 'Could not work out the alerts', code: '500'),
+            Failure(type: FailureType.unexpected,errMessage: 'Could not work out the alerts', code: '500'),
           );
         }
       },

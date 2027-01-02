@@ -15,7 +15,7 @@ class CityRepositoryImpl implements CityRepository {
     required this.networkInfo,
   });
 
-  static const _cacheFailure = Failure(
+  static const _cacheFailure = Failure(type: FailureType.unexpected,
     errMessage: 'Could not access saved cities',
     code: 'cache',
   );
@@ -24,21 +24,21 @@ class CityRepositoryImpl implements CityRepository {
   Future<Either<Failure, T>> _remote<T>(Future<T> Function() call) async {
     if (!await networkInfo.isConnected) {
       return const Left(
-        Failure(errMessage: 'No internet connection', code: '0'),
+        Failure(type: FailureType.noInternet,errMessage: 'No internet connection', code: '0'),
       );
     }
     try {
       return Right(await call());
     } on ServerException catch (e) {
       return Left(
-        Failure(
+        Failure(type: e.errorModel.type,
           errMessage: e.errorModel.errorMessage,
           code: e.errorModel.status.toString(),
         ),
       );
     } catch (_) {
       return const Left(
-        Failure(errMessage: 'An unexpected error occurred', code: '500'),
+        Failure(type: FailureType.unexpected,errMessage: 'An unexpected error occurred', code: '500'),
       );
     }
   }

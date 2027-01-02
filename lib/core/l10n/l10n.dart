@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
+import 'package:weather_app/core/errors/failure.dart';
 import 'package:weather_app/l10n/app_localizations.dart';
 
 export 'package:weather_app/l10n/app_localizations.dart';
@@ -60,20 +61,15 @@ String formatDate(BuildContext context, String pattern, DateTime date) {
   return westernDigits(DateFormat(pattern, locale).format(date));
 }
 
-/// A message for a failure. The known messages are translated; any other
-/// message is shown as it is in English, and replaced by a general one in
-/// Arabic (the service's own texts are English only).
-String localizedError(AppLocalizations l, String message) {
-  switch (message) {
-    case 'No internet connection':
-      return l.errorNoInternet;
-    case 'Connection timeout':
-    case 'Receive timeout':
-    case 'Send timeout':
-      return l.errorTimeout;
-    case 'An unexpected error occurred':
-    case 'Something went wrong':
-      return l.errorUnexpected;
-  }
-  return l.localeName == 'ar' ? l.errorUnexpected : message;
-}
+/// The translated message for a failure. [message] is only used for an answer
+/// of the server: its texts are English only, so Arabic shows a general one.
+String localizedError(
+  AppLocalizations l,
+  FailureType type,
+  String message,
+) => switch (type) {
+  FailureType.noInternet => l.errorNoInternet,
+  FailureType.timeout => l.errorTimeout,
+  FailureType.server => l.localeName == 'ar' ? l.errorUnexpected : message,
+  FailureType.unexpected => l.errorUnexpected,
+};

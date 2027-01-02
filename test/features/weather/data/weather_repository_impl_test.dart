@@ -124,16 +124,16 @@ void main() {
 
     await expectFailure(
       _load(local: _Local(), online: false),
-      const Failure(errMessage: 'No internet connection', code: '0'),
+      const Failure(type: FailureType.noInternet,errMessage: 'No internet connection', code: '0'),
     );
     await expectFailure(
       _load(local: _Local(), error: _serverError()),
-      const Failure(errMessage: 'Latitude out of range', code: '400'),
+      const Failure(type: FailureType.server,errMessage: 'Latitude out of range', code: '400'),
     );
     // A saved copy that cannot be read counts as none.
     await expectFailure(
       _load(local: _Local(broken: true), error: _serverError()),
-      const Failure(errMessage: 'Latitude out of range', code: '400'),
+      const Failure(type: FailureType.server,errMessage: 'Latitude out of range', code: '400'),
     );
   });
 }

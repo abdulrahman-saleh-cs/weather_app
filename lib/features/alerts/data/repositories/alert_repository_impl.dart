@@ -22,19 +22,19 @@ class AlertRepositoryImpl implements AlertRepository {
         return Right(await remoteDataSource.getSources(lat: lat, lon: lon));
       } on ServerException catch (e) {
         return Left(
-          Failure(
+          Failure(type: e.errorModel.type,
             errMessage: e.errorModel.errorMessage,
             code: e.errorModel.status.toString(),
           ),
         );
       } catch (_) {
         return const Left(
-          Failure(errMessage: 'An unexpected error occurred', code: '500'),
+          Failure(type: FailureType.unexpected,errMessage: 'An unexpected error occurred', code: '500'),
         );
       }
     } else {
       return const Left(
-        Failure(errMessage: 'No internet connection', code: '0'),
+        Failure(type: FailureType.noInternet,errMessage: 'No internet connection', code: '0'),
       );
     }
   }
