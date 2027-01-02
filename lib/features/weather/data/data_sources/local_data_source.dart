@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:sqflite/sqflite.dart';
+import 'package:weather_app/core/databases/cache/cache_helper.dart';
 
 /// The last weather answer of the selected city, with the moment it was saved.
 class WeatherSnapshot {
@@ -27,37 +27,16 @@ abstract class WeatherLocalDataSource {
 }
 
 class WeatherLocalDataSourceImpl implements WeatherLocalDataSource {
-  static const _table = 'weather_snapshot';
+  WeatherLocalDataSourceImpl({required this.cache});
+
+  /// shared_preferences works on every platform of the app, web and Windows
+  /// included, and one saved answer does not need a database.
+  final CacheHelper cache;
+
+  static const _key = 'weather_snapshot';
 
   /// Two coordinates closer than this are the same place.
   static const _samePlace = 0.01;
-
-  Future<Database>? _opened;
-
-  Future<Database> _database() async {
-    try {
-      return await (_opened ??= _open());
-    } catch (_) {
-      _opened = null; // try again next time
-      rethrow;
-    }
-  }
-
-  Future<Database> _open() async {
-    final dir = await getDatabasesPath();
-    return openDatabase(
-      '$dir/weather_cache.db',
-      version: 1,
-      onCreate: (db, _) => db.execute(
-        'CREATE TABLE $_table ('
-        'id INTEGER PRIMARY KEY CHECK (id = 1), '
-        'lat REAL NOT NULL, '
-        'lon REAL NOT NULL, '
-        'saved_at INTEGER NOT NULL, '
-        'json TEXT NOT NULL)',
-      ),
-    );
-  }
 
   @override
   Future<void> save({
@@ -65,14 +44,16 @@ class WeatherLocalDataSourceImpl implements WeatherLocalDataSource {
     required double lon,
     required Map<String, dynamic> json,
   }) async {
-    final db = await _database();
-    await db.insert(_table, {
-      'id': 1, // one row: replaced every time
-      'lat': lat,
-      'lon': lon,
-      'saved_at': DateTime.now().millisecondsSinceEpoch,
-      'json': jsonEncode(json),
-    }, conflictAlgorithm: ConflictAlgorithm.replace);
+    // One value, replaced every time.
+    await cache.saveData(
+      key: _key,
+      value: jsonEncode({
+        'lat': lat,
+        'lon': lon,
+        'saved_at': DateTime.now().millisecondsSinceEpoch,
+        'json': json,
+      }),
+    );
   }
 
   @override
@@ -80,26 +61,24 @@ class WeatherLocalDataSourceImpl implements WeatherLocalDataSource {
     required double lat,
     required double lon,
   }) async {
-    final db = await _database();
-    final rows = await db.query(_table, where: 'id = 1', limit: 1);
-    if (rows.isEmpty) return null;
-    final row = rows.first;
-    if (((row['lat'] as num) - lat).abs() > _samePlace ||
-        ((row['lon'] as num) - lon).abs() > _samePlace) {
+    final text = cache.getString(key: _key);
+    if (text == null) return null;
+    final saved = jsonDecode(text) as Map<String, dynamic>;
+    if (((saved['lat'] as num) - lat).abs() > _samePlace ||
+        ((saved['lon'] as num) - lon).abs() > _samePlace) {
       return null;
     }
-    final json = jsonDecode(row['json'] as String) as Map<String, dynamic>;
+    final json = saved['json'] as Map<String, dynamic>;
     if (!_isSameCityDay(json, DateTime.now().toUtc())) return null;
     return WeatherSnapshot(
       json: json,
-      savedAt: DateTime.fromMillisecondsSinceEpoch(row['saved_at'] as int),
+      savedAt: DateTime.fromMillisecondsSinceEpoch(saved['saved_at'] as int),
     );
   }
 
   @override
   Future<void> clear() async {
-    final db = await _database();
-    await db.delete(_table);
+    await cache.removeData(key: _key);
   }
 
   /// Old weather is wrong weather: it is only used when it was loaded on the

@@ -45,7 +45,7 @@ void setUp() {
     () => WeatherRemoteDataSourceImpl(api: getIt()),
   );
   getIt.registerLazySingleton<WeatherLocalDataSource>(
-    () => WeatherLocalDataSourceImpl(),
+    () => WeatherLocalDataSourceImpl(cache: getIt()),
   );
 
   //! Features - Cities

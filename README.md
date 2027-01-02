@@ -51,7 +51,7 @@ Daycast is a weather app I built with Flutter. It runs on Android, iPhone, Windo
 ## Built with
 
 - Flutter, with Cubit for state management and get_it for dependency injection
-- dio for requests, sqflite and shared_preferences for local storage
+- dio for requests, shared_preferences for local storage
 - Firebase for push notifications
 - Open-Meteo for weather data and BigDataCloud for place names
 
